@@ -2851,7 +2851,7 @@ const sdsAdmin = () => `<section class="card pad"><p class="eyebrow">Spieler des
   <p class="sub">Erscheint auf der Spielseite für alle eingecheckten Fans, sobald ihr sie startet. Wer abgestimmt hat, sieht die Frage nicht mehr. Das Ergebnis kommt auf die Spieltagsgrafik.</p>
   <div class="tg-row"><div><b>Abstimmung läuft</b><span>${S.sdsOn ? 'Fans können abstimmen' : 'Nicht gestartet, auf der Spielseite unsichtbar'}</span></div><button class="tg" role="switch" aria-checked="${S.sdsOn}" data-act="sds-on" aria-label="Abstimmung Spieler des Spiels"><i></i></button></div></section>`;
 function pollAdmin(){
-  const P = S.polls.at(-1);
+  const P = S.polls.slice(-1)[0];
   if (P && !S.pollForm){ const n = P.v.reduce((a, b) => a + b, 0);
     return `<section class="card pad"><p class="eyebrow">Umfrage · ${P.open ? 'läuft im Platz-Chat' : 'beendet'}</p><h2 class="sec-t">${esc(P.q)}</h2>${pollRes(P)}
       <p class="sub" style="margin-top:8px">${n} Stimmen von Fans am Platz${P.wand ? ' · läuft auch auf der Leinwand' : ''}</p>
@@ -2866,13 +2866,13 @@ function pollAdmin(){
     <p class="note">Die Umfrage erscheint sofort im Platz-Chat. Ihr beendet sie, wann ihr wollt, dann sehen alle das Ergebnis.</p></section>`;
 }
 function pollTick(){
-  const P = S.polls.at(-1); if (!P || !P.open || P.ticks++ > 24){ clearInterval(R.pollIv); R.pollIv = null; return; }
+  const P = S.polls.slice(-1)[0]; if (!P || !P.open || P.ticks++ > 24){ clearInterval(R.pollIv); R.pollIv = null; return; }
   const w = P.o.map((_, i) => 1 + hsh(P.q + i) * 3), tot = w.reduce((a, b) => a + b, 0);
   for (let k = 0; k < 1 + Math.floor(Math.random() * 3); k++){ let x = Math.random() * tot, i = 0; while ((x -= w[i]) > 0) i++; P.v[i]++; }
   if (['spiel', 'verein'].includes(current())) keepRender();
 }
 function wandCard(){
-  const P = S.polls.at(-1), L = [...(P && P.wand ? [{k:'poll', l:P.open ? 'Umfrage · jetzt abstimmen' : 'Umfrage · Ergebnis', m:'poll', t:P.q}] : []),
+  const P = S.polls.slice(-1)[0], L = [...(P && P.wand ? [{k:'poll', l:P.open ? 'Umfrage · jetzt abstimmen' : 'Umfrage · Ergebnis', m:'poll', t:P.q}] : []),
     ...CSUG().filter(x => ['auto','posted'].includes(csState(x)) && csOn(x.k, 'wand')),
     ...(S.sponAt.wand ? [{k:'spon', l:'Sponsor des Spieltags', m:'spon', t:sponMsgT()}] : [])];
   if (!L.length) return `<section class="card pad"><p class="eyebrow">Leinwand am Platz</p><h2 class="sec-t">Noch nichts auf der Leinwand</h2><p class="sub">Schickt einen Vorschlag mit dem Ziel „Leinwand“, dann läuft er hier.</p></section>`;
@@ -3688,7 +3688,7 @@ const nextDate = a => a.dates.find(d => d[0] >= C_TODAY);
 const cDay = d => new Date(d[0]).toLocaleDateString('de-DE', {day:'numeric', month:'numeric'});
 function superfans(ak){
   const a = ARTISTS[ak], past = a.dates.filter(d => d[0] < C_TODAY), fr = ['du', ...Object.keys(PEOPLE).filter(k => PEOPLE[k].f || past.some(d => d[4].includes(k)))];
-  const rows = fr.map(k => { const war = past.filter(d => k === 'du' ? d[3] === 'war' : d[4].includes(k)); return {k, n:war.length, last:war.at(-1)}; })
+  const rows = fr.map(k => { const war = past.filter(d => k === 'du' ? d[3] === 'war' : d[4].includes(k)); return {k, n:war.length, last:war.slice(-1)[0]}; })
     .sort((x, y) => y.n - x.n), me = rows.findIndex(r => r.k === 'du') + 1;
   return `<section class="card pad"><p class="eyebrow">Superfans · ${a.n}</p><h2 class="sec-t">Du bist auf Platz ${me}</h2>
     <table class="lb sfan"><thead><tr><th>#</th><th>Name</th><th>Konzerte</th><th>Zuletzt</th></tr></thead><tbody>
@@ -3923,7 +3923,7 @@ function pastCard(ak, d){
     ${war ? '' : '<p class="note">Du warst nicht eingecheckt. Über den Song des Abends stimmen nur Fans ab, die da waren.</p>'}</section>`;
 }
 function konzEvScreen(){
-  const ak = S.kev && ARTISTS[S.kev.k] ? S.kev.k : 'keller', a = ARTISTS[ak], d = a.dates.find(x => S.kev && x[0] === S.kev.d) || nextDate(a) || a.dates.at(-1);
+  const ak = S.kev && ARTISTS[S.kev.k] ? S.kev.k : 'keller', a = ARTISTS[ak], d = a.dates.find(x => S.kev && x[0] === S.kev.d) || nextDate(a) || a.dates.slice(-1)[0];
   return `<div class="stack">${d[0] < C_TODAY ? pastCard(ak, d) + sdaCard(ak, d) : nextCard(ak, d) + buddyCard(ak, d)}</div>`;
 }
 // ---------- Konzert-Album: Hallen, Tickets, Fotos ----------
@@ -4473,16 +4473,16 @@ function career(id, club, pos){
       note: i >= 6 ? (2 + 1.6 * r(se + 'n')).toFixed(1).replace('.', ',') : '–', cur}; });
   rows.forEach(x => x.pl = tabPl(sk, x.k, x.se, x.cur));
   const f = CAR_FIX[id];
-  if (f){ rows.at(-1).g = f.cur; const pr = rows.slice(0, -1), want = f.g - f.cur, sum = pr.reduce((t, x) => t + x.g, 0);
+  if (f){ rows.slice(-1)[0].g = f.cur; const pr = rows.slice(0, -1), want = f.g - f.cur, sum = pr.reduce((t, x) => t + x.g, 0);
     pr.forEach(x => x.g = Math.round(x.g * want / sum)); pr.reduce((m, x) => x.g > m.g ? x : m).g += want - pr.reduce((t, x) => t + x.g, 0); }
-  if (id === 'du') Object.assign(rows.at(-1), {sp:12, g:3, v:5});  // wie in „Saison 2026/27“ unten
+  if (id === 'du') Object.assign(rows.slice(-1)[0], {sp:12, g:3, v:5});  // wie in „Saison 2026/27“ unten
   const tot = rows.reduce((t, x) => ({sp:t.sp + x.sp, g:t.g + x.g, v:t.v + x.v}), {sp:0, g:0, v:0});
   return {sk, rows, youth, tot, clubs:[...new Set(rows.map(x => x.k))]};
 }
 function careerHTML(id, club, pos){
   const C = career(id, club, pos), {sk, rows, tot} = C, u = LG[sk].u, rk = racket(sk), t = S.carTab, sz = t === 'saison';
   const vl = rk ? '' : sk === 'basketball' ? 'Ast' : 'Vorl.';
-  const stn = rows.reduce((L, x) => { const l = L.at(-1); if (l && l.k === x.k){ l.to = x.se; l.sp += x.sp; l.g += x.g; l.v += x.v; l.cur = x.cur; } else L.push({...x, from:x.se, to:x.se}); return L; }, []);
+  const stn = rows.reduce((L, x) => { const l = L.slice(-1)[0]; if (l && l.k === x.k){ l.to = x.se; l.sp += x.sp; l.g += x.g; l.v += x.v; l.cur = x.cur; } else L.push({...x, from:x.se, to:x.se}); return L; }, []);
   const span = x => x.cur ? `seit ${x.from.slice(0, 4)}` : `${x.from.slice(0, 4)}–20${x.to.slice(5)}`;
   const td = x => `<td>${x.sp}</td><td>${x.g}</td>${vl ? `<td>${x.v}</td>` : ''}`;
   const body = sz ? [...rows].reverse().map(x => `<tr class="${x.cur ? 'me' : ''}"><td>${x.se}${x.se === '2020/21' ? '*' : ''}</td><td>${crest(x.k,20)}<span>${CLUBS[x.k].ab}</span></td>${td(x)}<td class="pl${x.pl === 1 ? ' p1' : x.pl <= 3 ? ' p3' : ''}">${x.pl}.</td><td>${x.note}</td></tr>`).join('')
@@ -4687,7 +4687,7 @@ function arenaErf(){
   const all = Object.values(STK), got = all.filter(vis).length; if (got / all.length >= .5) L.push({id:'album', i:'book', cat:'Album', c:'#B7791F', big:`${got}/${all.length}`, bigS:'Sticker eingeklebt', t:`${got} von ${all.length} Stickern`, d:'Album · mehr als die Hälfte eingeklebt', txt:`${got} von ${all.length} Stickern im Album. Wer tauscht mit mir?`});
   return L;
 }
-const namen = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' und ' + L.at(-1) : L.join('');
+const namen = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' und ' + L.slice(-1)[0] : L.join('');
 const tagLine = (L, x) => L && L.length ? `<p class="tagged">${ic('users',14)} mit ${namen(L.map(k => `<b>${PEOPLE[k].n}</b>`))}${x ? '' : ''}</p>` : '';
 function tagSheet(){
   const L = Object.keys(PEOPLE).filter(k => k !== 'du').sort((a, b) => !!PEOPLE[b].f - !!PEOPLE[a].f);
@@ -4729,7 +4729,7 @@ function trainerTab(){
       <label for="tr-team">Mannschaft<select id="tr-team"><option>1. Mannschaft</option><option>2. Mannschaft</option><option>A-Jugend</option><option>D-Jugend</option><option>Frauen</option></select></label>
       <button class="btn" data-act="tr-save">Speichern und vom Verein bestätigen lassen</button></div></section>`;
   const c = CLUBS[t.club], row = lgTable('fussball').find(r => r.k === t.club), rk = lgRank('fussball', t.club), n = row.w + row.d + row.l;
-  const kader = PL.filter(x => x.club === t.club).map(x => ({x, r:career(x.id, x.club, POS[x.pos]).rows.at(-1)})).sort((a, b) => b.r.g - a.r.g || b.r.sp - a.r.sp);
+  const kader = PL.filter(x => x.club === t.club).map(x => ({x, r:career(x.id, x.club, POS[x.pos]).rows.slice(-1)[0]})).sort((a, b) => b.r.g - a.r.g || b.r.sp - a.r.sp);
   const tr = S.trZu;
   return `<section class="card pad"><div class="act-h">${crest(t.club,44)}<div class="who"><b>Trainer · ${t.team}</b><span>${c.n}</span></div></div>
       <p class="${t.ok ? 'cs-ok' : 'note'}">${t.ok ? ic('check',15) + ' Vom Verein bestätigt' : 'Wartet auf Bestätigung durch den Verein. Bis dahin sieht nur du diese Seite.'}</p></section>
@@ -5192,7 +5192,7 @@ document.addEventListener('click', e => {
     S.polls.push({q, o, v:o.map(() => 0), mine:null, open:true, wand:$('#poll-wand').checked, ticks:0}); S.pollForm = false;
     S.chat.push(['?', S.polls.length - 1, new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'})]);
     clearInterval(R.pollIv); R.pollIv = setInterval(pollTick, 1200); render(); toast('Umfrage läuft im Platz-Chat'); }
-  else if (a === 'poll-end'){ S.polls.at(-1).open = false; render(); toast('Umfrage beendet. Alle sehen jetzt das Ergebnis.'); }
+  else if (a === 'poll-end'){ S.polls.slice(-1)[0].open = false; render(); toast('Umfrage beendet. Alle sehen jetzt das Ergebnis.'); }
   else if (a === 'poll-v'){ const P = S.polls[+b.dataset.p]; if (!P.open || P.mine != null) return; P.mine = +b.dataset.i; P.v[P.mine]++; keepRender(); toast('Danke für deine Stimme. Das Ergebnis zeigt der Verein auf der Leinwand.'); }
   else if (a === 'arena-k'){ S.arenaK = b.dataset.k; render(); }
   else if (a === 'arena-cat'){ const c = b.dataset.c; S.arenaCat = c; S.elf.pick = null; if (c !== 'musik') setSport(c); render(); }
@@ -5456,5 +5456,10 @@ window.addEventListener('hashchange', () => { S.sheet = null; const m = $('#main
 render();
 </script>
 
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=c2ce90db7e'));</script>
+<style>#inst{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:999;padding:12px 22px;border:0;border-radius:999px;background:#1B7A3D;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.28)}</style>
+<script>addEventListener('beforeinstallprompt', e => { e.preventDefault(); if (document.getElementById('inst')) return;
+  const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'App installieren';
+  b.onclick = () => { b.remove(); e.prompt(); }; document.body.append(b); });
+addEventListener('appinstalled', () => document.getElementById('inst')?.remove());</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=5a73183b21'));</script>
 </body></html>
