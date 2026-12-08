@@ -1510,7 +1510,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const km = n => n.toLocaleString('de-DE', {minimumFractionDigits:1, maximumFractionDigits:1});
 
 const IC = {
-  duel:'<path d="M10.5 6.5H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h.4L2 18h3.3l1.5-7.5h3.7z"/><path d="M6.9 10.5c0 1.6.9 2.5 2.2 2.5"/><g transform="translate(24 0) scale(-1 1)"><path d="M10.5 6.5H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h.4L2 18h3.3l1.5-7.5h3.7z"/><path d="M6.9 10.5c0 1.6.9 2.5 2.2 2.5"/></g>',
+  duel:'<path d="M7 17Q15 12.5 20.5 3.5"/><path d="M5 15l4 4"/><path d="M7 17l-3.5 3.5"/><path d="M9 19q-3.5 2.5-5.5 1.5"/><g transform="translate(24 0) scale(-1 1)"><path d="M7 17Q15 12.5 20.5 3.5"/><path d="M5 15l4 4"/><path d="M7 17l-3.5 3.5"/><path d="M9 19q-3.5 2.5-5.5 1.5"/></g>',
   ticket:'<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/>',
   screen:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
   tennis:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/>',
@@ -3966,7 +3966,7 @@ function arenaSport(){
     <section class="card pad"><div class="arena-grid">${tiles.map(([t, l, i, sub]) => `<button class="arena-t" data-act="arena" data-t="${t}">${ic(i,22)}<b>${l}</b><span>${sub}</span></button>`).join('')}</div></section>
   </div>`;
 }
-// Legendenelf: Vereinslegenden aufstellen, Punkte gibt es für ihre Berühmtheit in der Woche (Erwähnungen, Stimmen, Applaus)
+// Legendenelf: Vereinslegenden aufstellen; je größer der Legendenstatus, desto mehr Punkte
 const LEGENDS = [['Horst Kammerer','Sturm','1968–1981','312 Tore, Aufstieg 1974',96], ['Werner Dietz','Tor','1972–1986','41 gehaltene Elfmeter',88],
   ['Günter Saalfeld','Abwehr','1965–1979','Kapitän der Meisterelf',84], ['Rudi Pfeiffer','Mittelfeld','1979–1992','Freistoßkönig vom Hang',91],
   ['Klaus Brenner','Sturm','1983–1995','27 Derbytore',93], ['Manfred Ott','Abwehr','1970–1984','Nie vom Platz gestellt',72],
@@ -3974,23 +3974,23 @@ const LEGENDS = [['Horst Kammerer','Sturm','1968–1981','312 Tore, Aufstieg 197
   ['Peter Wolf','Abwehr','1990–2004','420 Spiele, Vereinsrekord',81], ['Thomas Kern','Mittelfeld','1998–2010','Kreispokalsieger 2003',75],
   ['Bernd Fuchs','Abwehr','1976–1988','Kopfballungeheuer',70], ['Andreas Weiß','Tor','1999–2012','Drei Elfer im Pokalfinale gehalten',83],
   ['Markus Ebner','Sturm','2005–2016','Fallrückzieher des Jahres 2011',77], ['Dieter Kraus','Mittelfeld','1962–1975','Gründer der Jugendabteilung',68]];
-const legPts = x => Math.round(x[4] / 8) + x[4] * 7 % 5;
+const legPts = x => Math.round(x[4] * x[4] / 400);
 const hk997 = k => { let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) % 997; return h; };
 const elfSeg = () => `<section class="card pad"><div class="seg" role="tablist" aria-label="Art der Elf" style="margin-top:0">${[['punkt','Punktelf'],['leg','Legendenelf']].map(([k, l]) => `<button role="tab" aria-selected="${S.elfMode === k}" data-act="elf-mode" data-k="${k}">${l}</button>`).join('')}</div>
-  <p class="sub" style="margin-top:10px">${S.elfMode === 'leg' ? 'Die größten Namen der Vereinsgeschichte. Punkte gibt es für ihre Berühmtheit: wie oft Fans sie in der Woche erwähnen, wählen und beklatschen.' : 'Spielt am Spieltag mit: Deine Spieler sammeln Punkte im echten Spiel.'}</p></section>`;
+  <p class="sub" style="margin-top:10px">${S.elfMode === 'leg' ? 'Die größten Namen der Vereinsgeschichte. Je größer der Legendenstatus, desto mehr Punkte.' : 'Spielt am Spieltag mit: Deine Spieler sammeln Punkte im echten Spiel.'}</p></section>`;
 function legendTab(){
   const sel = S.leg, tot = sel.reduce((n, i) => n + legPts(LEGENDS[i]), 0);
   const T = [['freunde', 'Freunde'], ['verein', CLUBS.svf.s], ['kreis', SP.fussball.lg]], q = T.some(x => x[0] === S.tblL) ? S.tblL : 'freunde';
   const {rows:L, size} = ligaRows(q === 'verein' ? 'svf' : q, 'elf');
-  const R = L.map(r => { const w = r.me ? tot : (q === 'kreis' ? 150 : 40) + hk997(r.k) % 45; return {...r, w, s:w * 13 + hk997(r.k) % 60}; });
+  const R = L.map(r => { const w = r.me ? tot : (q === 'kreis' ? 175 : 90) + hk997(r.k) % 60; return {...r, w, s:w * 13 + hk997(r.k) % 60}; });
   const rows = R.filter(r => !r.gap).sort((a, b) => b.w - a.w).map((r, i) => ({...r, rank:i + 1}));
   if (q === 'kreis') rows.push({...R.find(r => r.gap), rank:Math.max(4, 900 - tot * 5)});
   return `<section class="card pad"><p class="eyebrow">Legendenelf · ${CLUBS.svf.s}</p><h2 class="sec-t">${sel.length} von 11 Legenden · ${tot} Punkte diese Woche</h2>
       <div class="bar"><i style="width:${Math.round(sel.length / 11 * 100)}%"></i></div>
       ${LEGENDS.map((x, i) => { const on = sel.includes(i);
-        return `<div class="lgd${on ? ' on' : ''}">${ini(x[0], CLUBS.svf.c1, 40)}<div class="tx"><b>${x[0]}</b><span>${x[1]} · ${x[2]} · ${x[3]}</span><div class="fame" title="Berühmtheit ${x[4]} von 100"><i style="width:${x[4]}%"></i></div></div>
+        return `<div class="lgd${on ? ' on' : ''}">${ini(x[0], CLUBS.svf.c1, 40)}<div class="tx"><b>${x[0]}</b><span>${x[1]} · ${x[2]} · ${x[3]}</span><div class="fame" title="Legendenstatus ${x[4]} von 100"><i style="width:${x[4]}%"></i></div></div>
           <div class="lgd-p"><b>${legPts(x)}</b><span>Pkt</span></div><button class="fol" data-act="leg" data-i="${i}" aria-pressed="${on}">${on ? ic('check',14) + 'Drin' : 'Aufstellen'}</button></div>`; }).join('')}
-      <p class="note">Der Balken zeigt die Berühmtheit. Wer in der Woche oft im Platz-Chat genannt, gewählt oder beklatscht wird, bringt mehr Punkte.</p></section>
+      <p class="note">Der Balken zeigt den Legendenstatus. Je größer die Legende, desto mehr Punkte, die ganz Großen zählen überproportional.</p></section>
     <section class="card pad"><p class="eyebrow">Tabelle · Legendenelf</p>
       <div class="seg s3 tbl-s" role="tablist" aria-label="Tabelle" style="margin-top:8px">${T.map(([x, l]) => `<button role="tab" aria-selected="${q === x}" data-act="tbl-l" data-t="${x}">${esc(l)}</button>`).join('')}</div>
       <table class="lb"><thead><tr><th>#</th><th>Name</th><th>Woche</th><th>Saison</th></tr></thead><tbody>
@@ -5457,10 +5457,14 @@ window.addEventListener('hashchange', () => { S.sheet = null; const m = $('#main
 render();
 </script>
 
-<style>#inst{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:999;padding:12px 22px;border:0;border-radius:999px;background:#1B7A3D;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.28)}</style>
+<style>#inst{position:fixed;left:50%;max-width:calc(100% - 24px);bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:999;padding:12px 22px;border:0;border-radius:999px;background:#1B7A3D;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.28)}</style>
 <script>addEventListener('beforeinstallprompt', e => { e.preventDefault(); if (document.getElementById('inst')) return;
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'App installieren';
   b.onclick = () => { b.remove(); e.prompt(); }; document.body.append(b); });
-addEventListener('appinstalled', () => document.getElementById('inst')?.remove());</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=319ef08906'));</script>
+addEventListener('appinstalled', () => document.getElementById('inst')?.remove());
+// iPhone kennt keinen Installieren-Knopf: einmal zeigen, wie es über Safari geht
+if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('stp-ios')) {
+  const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'Als App: unten auf Teilen, dann „Zum Home-Bildschirm“  ✕';
+  b.onclick = () => { b.remove(); localStorage.setItem('stp-ios', '1'); }; document.body.append(b); }</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=3159384c53'));</script>
 </body></html>
