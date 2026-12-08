@@ -1449,6 +1449,7 @@ label.up{display:flex;align-items:center;justify-content:center;gap:6px;cursor:p
 @media (prefers-reduced-motion:reduce){.stk.glitz .art::after{animation:none;background-position:40% 0}.stk-big.pop{animation:none}}
 /* Saison-Rückblick als Story */
 .toast{z-index:70}
+[hidden]{display:none !important}
 #rb{position:fixed;inset:0;z-index:60;background:#000;display:flex;justify-content:center}
 .rb{--rbi:#fff;position:relative;width:100%;max-width:480px;height:100%;color:var(--rbi);overflow:hidden;display:flex;flex-direction:column;
   padding:calc(env(safe-area-inset-top,0px) + 14px) 24px calc(env(safe-area-inset-bottom,0px) + 32px);
@@ -5461,5 +5462,5 @@ render();
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'App installieren';
   b.onclick = () => { b.remove(); e.prompt(); }; document.body.append(b); });
 addEventListener('appinstalled', () => document.getElementById('inst')?.remove());</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=5a73183b21'));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=319ef08906'));</script>
 </body></html>
