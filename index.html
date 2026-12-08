@@ -5457,7 +5457,7 @@ window.addEventListener('hashchange', () => { S.sheet = null; const m = $('#main
 render();
 </script>
 
-<style>#inst{position:fixed;left:50%;max-width:calc(100% - 24px);bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:999;padding:12px 22px;border:0;border-radius:999px;background:#1B7A3D;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.28)}</style>
+<style>#inst{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;bottom:calc(84px + env(safe-area-inset-bottom));z-index:999;padding:12px 22px;border:0;border-radius:999px;background:#1B7A3D;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.28)}</style>
 <script>addEventListener('beforeinstallprompt', e => { e.preventDefault(); if (document.getElementById('inst')) return;
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'App installieren';
   b.onclick = () => { b.remove(); e.prompt(); }; document.body.append(b); });
