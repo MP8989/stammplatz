@@ -2759,9 +2759,9 @@ const CSUG = () => { const full = kpc('bier') >= 1, rest = Math.max(0, KASSE_P.b
    t:'Spieler des Spiels: Max Wenzel. 31 % der Fans am Platz haben für ihn gestimmt. Zwei Tore im Derby, mehr geht nicht.'},
   {k:'duell', l:'Fan-Duell und Zuschauer', when:'nach Abpfiff', reach:1100, m:'duell',
    t:'412 Zuschauer am Hang und das Fan-Duell mit 118 zu 52 Check-ins gewonnen. Ihr seid der Wahnsinn!'},
-  {k:'kasse', l:'Bierfass-Aktion', when:full ? 'Ziel erreicht' : 'läuft noch', reach:900, m:'kasse',
-   t:full ? `Das Fass ist voll! ${S.kBy.bier} Fans haben ${eur(S.kHave.bier)} für die Mannschaft gesammelt. Prost und danke!`
-     : `Noch ${eur(rest)} bis zum vollen Fass für die Mannschaft. Mitmachen geht mit einem Tipp auf der Spielseite.`}]; };
+  {k:'kasse', l:'Bier-Aktion', when:full ? 'Ziel erreicht' : 'läuft noch', reach:900, m:'kasse',
+   t:full ? `Das Glas ist voll! ${S.kBy.bier} Fans haben ${eur(S.kHave.bier)} für die Mannschaft gesammelt. Prost und danke!`
+     : `Noch ${eur(rest)} bis zum vollen Glas für die Mannschaft. Mitmachen geht mit einem Tipp auf der Spielseite.`}]; };
 const tipGfx = () => `<div class="gfx"><div class="lbl">SO TIPPEN UNSERE FANS · HEUTE 15:00</div><div class="row">${crest('svf',36)}<div class="big" style="font-size:20px">gegen</div>${crest('asv',36)}</div>
   ${[['Sieg SV', TIPV.h], ['Unentschieden', TIPV.d], ['Sieg Kleinreuth', TIPV.a]].map(([l, v]) => `<div class="tv"><span>${l}</span><i><u style="width:${v}%"></u></i><b>${v} %</b></div>`).join('')}
   <div class="sc">${TIPV.n} Tipps · am häufigsten ${TIPV.top} (${TIPV.topN}-mal)</div></div>`;
@@ -3060,7 +3060,7 @@ const msgT = ([k, club, here, t, time]) => k === 'du'
 /* ---------- Spendenaktion beim Spiel ---------- */
 // Der Verein legt fest, wofür gesammelt wird. Jede Spende erscheint im Platz-Chat, Glas oder Sparschwein füllen sich.
 const KASSE_P = {
-  bier:{t:'Ein Fass Bier für die Mannschaft', d:'Nach dem Abpfiff im Sportheim: 30 Liter für Spieler, Trainer und Betreuer.', goal:60, v:'glas', u:'Das Glas'},
+  bier:{t:'Ein Bier für die Mannschaft', d:'Nach dem Abpfiff im Sportheim: eine Runde für Spieler, Trainer und Betreuer.', goal:60, v:'glas', u:'Das Glas'},
   kasse:{t:'Mannschaftskasse für die Abschlussfahrt', d:'Die Erste fährt im Mai nach Hamburg. Jeder Euro hilft.', goal:250, v:'schwein', u:'Das Sparschwein'},
   jugend:{t:'Neue Bälle für die D-Jugend', d:'Zwölf Spielbälle für die Saison. Die Jungs bedanken sich mit einem Mannschaftsfoto.', goal:150, v:'schwein', u:'Das Sparschwein'}};
 function kasseViz(v, pc, s = 96){
@@ -3085,7 +3085,7 @@ function kasseCard(){
   const k = S.kasse, P = KASSE_P[k], pc = kpc(k);
   return `<section class="card pad" id="kasse"><p class="eyebrow">Spendenaktion · ${CLUBS[sp().h].s}</p><h2 class="sec-t">${P.t}</h2>
     <div class="k-row">${kasseViz(P.v, pc)}<div class="k-tx"><b>${eur(S.kHave[k])}</b><span>von ${eur(P.goal)} · ${S.kBy[k]} Fans haben gespendet</span><p class="sub">${P.d}</p></div></div>
-    ${pc >= 1 ? `<p class="note">${P.v === 'glas' ? 'Das Fass ist voll!' : 'Ziel erreicht!'} Die Mannschaft sagt Danke. Was jetzt noch kommt, geht in die Vereinskasse.</p>` : ''}
+    ${pc >= 1 ? `<p class="note">${P.v === 'glas' ? 'Das Glas ist voll!' : 'Ziel erreicht!'} Die Mannschaft sagt Danke. Was jetzt noch kommt, geht in die Vereinskasse.</p>` : ''}
     <div class="amts k-amts">${[2,5,10,20].map(n => `<button data-act="k-give" data-n="${n}">${n} €</button>`).join('')}</div>
     <p class="sub">Ein Tipp genügt. Jede Spende erscheint im Platz-Chat. Im Prototyp wird nichts abgebucht.</p></section>`;
 }
@@ -3101,7 +3101,7 @@ function kGive(who, n){
   const was = kpc(k), hm = new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
   S.kHave[k] += n; S.kBy[k]++;
   S.chat.push(['$', who, n, k, kpc(k), hm]);
-  if (was < 1 && kpc(k) >= 1) S.chat.push(['kai', 'svf', true, KASSE_P[k].v === 'glas' ? 'Das Fass ist voll! Danke an alle, die Mannschaft freut sich aufs Sportheim.' : 'Ziel erreicht! Danke an alle, die gespendet haben.', hm]);
+  if (was < 1 && kpc(k) >= 1) S.chat.push(['kai', 'svf', true, KASSE_P[k].v === 'glas' ? 'Das Glas ist voll! Danke an alle, die Mannschaft freut sich aufs Sportheim.' : 'Ziel erreicht! Danke an alle, die gespendet haben.', hm]);
   if (current() === 'spiel') keepRender();
 }
 const donMsg = ([, who, n, k, pc, time]) => `<div class="msg don">${av(who,32)}<div class="bub"><div class="mh"><b>${who === 'du' ? 'Du' : PEOPLE[who].n}</b><span class="here">Spende</span></div><p>${n} € für „${KASSE_P[k].t}“</p><small>${time} · ${KASSE_P[k].u} ist jetzt zu ${Math.round(pc * 100)} % voll</small></div>${kasseViz(KASSE_P[k].v, pc, 40)}</div>`;
@@ -5486,5 +5486,5 @@ addEventListener('appinstalled', () => document.getElementById('inst')?.remove()
 if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('stp-ios')) {
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'Als App: unten auf Teilen, dann „Zum Home-Bildschirm“  ✕';
   b.onclick = () => { b.remove(); localStorage.setItem('stp-ios', '1'); }; document.body.append(b); }</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=50f12e0189'));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=4393075ae3'));</script>
 </body></html>
