@@ -449,7 +449,7 @@ hr.hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .sw-b{width:32px;height:32px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;display:grid;place-items:center;padding:0}
 .sw-b[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
 .pf-bio{margin:8px 0 0;font-size:15px;line-height:1.45}
-.pf-mom{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}.pf-mom svg{flex:none;color:var(--accent);margin-top:1px}.pf-mom b{margin-right:4px}
+.pf-more{display:block;width:100%;margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:none;font:600 14.5px var(--f-body);color:var(--ink);cursor:pointer}
 .vit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .vt{--c:#B7791F;display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;color:#fff;background:linear-gradient(150deg,var(--c),#0B1220 110%);min-width:0}
 .vt .vt-i{background:rgba(255,255,255,.18);color:#fff}
@@ -2006,8 +2006,8 @@ const aufstM = id => TM.find(m => Object.values(AUFST[m.id]).some(l => l.include
 const REG_AKTIV = false;
 const DEMO_KONTO = {vorname:'Alex', nachname:'Rauh', handle:'alex.am.hang', email:'alex.rauh@example.test', jahr:'1991', plz:'', ort:'Frankenhöhe', sport:['fussball','handball'], kuenstler:['Kellerband'], rollen:['fan'], sicht:'oeffentlich', eltern:false, standort:true, news:true, agb:'2026-12', angelegt:'2025-08-02T18:00:00.000Z'};
 const LV0 = {spieler:['wenzel','lang'], band:['keller','flut']};
-const PF0 = {cov:'stadion', col:'', satz:'Seit der E-Jugend am Hang. Bratwurst mit Senf, nie mit Ketchup.', sp:'wenzel', band:'keller', mom:'Derby 2025: 3:2 in der Nachspielzeit, Block B stand Kopf', vit:['t0','tipp-rank']};
-const S = {ort:null, tips:{}, fc:{}, vg:{}, solo:{}, bud:{}, sda:{}, rate:{}, postTkt:null, postAud:'Alle', tktWeg:{}, vvA:{}, kaTab:'sticker', konto:null, altKonto:null, loginOpen:false, regVia:null, regOpen:false, regEdit:false, regDel:false, cmOpen:{}, kudos:{}, mine:null, sk:null, cAuto:'voll', cAutoOk:false, filter:'Alle', joined:{nov:true, friend:false, away:true}, follow:{hsg:true}, clubSel:'svf', evCi:{}, elfMode:'punkt', leg:[0,1,2,3,4,7], legPick:null, albTab:'sticker', sdsOn:true, chatF:'alle', role:'admin', clubFol:false, skDon:true, antrTab:'freunde', fReq:{nina:'in', paul:'in', ines:'in', mia:'out'}, arenaK:null, arenaCat:null, wx:{spieler:{st:'zu', liga:'Kreisliga', km:'30', ab:'Sommer 2027', f:'Mittelfeld'}, trainer:{st:'zu', liga:'Kreisklasse', km:'30', ab:'Sommer 2027', f:'Herren'}}, lfForm:null, erfForm:null, lfN:3,
+const PF0 = {cov:'stadion', col:'', satz:'Seit der E-Jugend am Hang. Bratwurst mit Senf, nie mit Ketchup.', sp:'wenzel', band:'keller', vit:['t0','tipp-rank']};
+const S = {ort:null, tips:{}, fc:{}, vg:{}, solo:{}, bud:{}, sda:{}, rate:{}, postTkt:null, postAud:'Alle', tktWeg:{}, vvA:{}, kaTab:'sticker', konto:null, altKonto:null, loginOpen:false, regVia:null, regOpen:false, regEdit:false, regDel:false, cmOpen:{}, kudos:{}, mine:null, sk:null, cAuto:'voll', cAutoOk:false, filter:'Alle', joined:{nov:true, friend:false, away:true}, follow:{hsg:true}, clubSel:'svf', evCi:{}, elfMode:'punkt', leg:[0,1,2,3,4,7], legPick:null, pfAll:{}, albTab:'sticker', sdsOn:true, chatF:'alle', role:'admin', clubFol:false, skDon:true, antrTab:'freunde', fReq:{nina:'in', paul:'in', ines:'in', mia:'out'}, arenaK:null, arenaCat:null, wx:{spieler:{st:'zu', liga:'Kreisliga', km:'30', ab:'Sommer 2027', f:'Mittelfeld'}, trainer:{st:'zu', liga:'Kreisklasse', km:'30', ab:'Sommer 2027', f:'Herren'}}, lfForm:null, erfForm:null, lfN:3,
   lauf:[{id:'l1', r:'spieler', club:'TSV Kieferngrund', team:'Jugend und 1. Mannschaft', von:2007, bis:2015}, {id:'l2', r:'spieler', club:'SV Frankenhöhe 1920', team:'2. Mannschaft', von:2015, bis:2019}],
   erf:[{t:'Meister', st:'l1', y:2012}, {t:'Torschützenkönig', st:'l1', y:2013}, {t:'Aufstieg', st:'l2', y:2017}], kelf:{}, kelfPick:null, kev:null, bingo:{}, tblL:'freunde', usug:{}, usI:0, polls:[], pollTpl:'tor', pollForm:false, spon:'brunner', sponFmt:'anim', sponAt:{spiel:1, wand:1, chat:1, feed:1}, trainer:null, trZu:{}, carTab:'saison', grz:null, tip:null, vote:null, replies:0,
   evt:{}, sort:'top', sport:'fussball', elfs:{}, reports:[], reporter:0, mode:(() => { try { return localStorage.getItem('stp-mode') || 'gross'; } catch (e){ return 'gross'; } })(), theme:(() => { try { return localStorage.getItem('stp-theme') || 'hell'; } catch (e){ return 'hell'; } })(), clubC:(() => { try { const v = localStorage.getItem('stp-club'); return v == null ? 'svf' : v; } catch (e){ return 'svf'; } })(), auto:{aufst:true, tor:true, grafik:true, sds:false, tipps:true}, chan:{ig:true, fb:true, wa:false, web:true}, heftUp:'', ivq:[], ivv:{}, spAmt:10, donated:0, sheet:null, comments:{}, q:'', qf:'Alles', seenNotif:false, gImg:'fanblock', cart:0, cartSum:0, shopView:'fan', shopProds:{schal:true, shirt:true, tasse:true, muetze:false}, margin:5, shopLive:false, game:'elf', ligaTab:'ligen', ligaL:'freunde', tips:{}, story:null, alb:{}, albPage:'kreis', albTeam:'svf', lastPl:null, helf:{}, pushAud:'alle', pushes:[], claimClub:'svf', duels:[{id:'d1', who:'tobi', kind:'tipp', sp:'fussball', st:'run', stake:1}, {id:'d2', who:'flo', kind:'nx', sp:'fussball', st:'in', stake:1}, {id:'d3', who:'jonas', kind:'nx', sp:'fussball', konz:'keller', cd:'2026-11-28', st:'in', stake:2}], dBil:{tobi:[4,1,2], lena:[2,0,1], flo:[1,0,2]}, nxW:0, duelN:3, ld:null, lgSp:null, lgTab:'tab', lgMd:15, artist:'keller', cTab:'tour', goC:{}, claims:{lang:'ok', brandl:'ok', wenzel:'ok', yilmaz:'ok', frank:'ok', vogel:'ok', dorn:'req', huber:'req'}, away:'a1', rideReq:{}, myRide:{}, seek:{}, rSeats:3, rCost:3, randT:{}, autoTip:false, clubAbt:'alle', joker:null, gInv:{}, grp:null, grpInv:false,
@@ -4425,27 +4425,28 @@ const SCREENS = {
         ${S.pf.satz ? `<p class="pf-bio">${esc(S.pf.satz)}</p>` : ''}
         <div class="follow"><span><b>112</b> Follower</span><span><b>87</b> folgt</span><span><b>${P.grounds}</b> Stadien</span></div>
         <div class="fav">${myClubs().map(k => `<button data-act="fav-club" data-k="${k}">${crest(k,20)} ${k === 'svf' ? CLUBS.svf.n : CLUBS[k].s}${TICKETS[0].club === k ? ic('ticket',14) : ''}</button>`).join('')}${(x => x ? `<button data-act="pstk" data-id="${x.id}">${ini(x.n, CLUBS[x.club].c1, 24)} Lieblingsspieler: ${esc(x.n)}</button>` : '')(PLD[S.pf.sp])}${(a => a ? `<button data-act="go-art" data-k="${S.pf.band}">${ini(a.n, a.c, 24)} Lieblingsband: ${esc(a.n)}</button>` : '')(ARTISTS[S.pf.band])}</div>
-        ${S.pf.mom ? `<p class="pf-mom">${ic('star',16)}<span><b>Mein Moment</b> ${esc(S.pf.mom)}</span></p>` : ''}
-        ${vitrine()}
       </div></section>`;
     if (S.profTab === 'spieler') return `<div class="stack" style="${pfStyle()}">${head}${laufCard('spieler')}${pokaleRow('spieler')}${playerTab()}${wxCard('spieler')}</div>`;
     if (S.profTab === 'trainer') return `<div class="stack" style="${pfStyle()}">${head}${laufCard('trainer')}${pokaleRow('trainer')}${trainerTab()}${wxCard('trainer')}</div>`;
-    const nL = r => S.lauf.filter(l => l.r === r).length;
-    const laufTeaser = `<section class="card pad"><p class="eyebrow">Sportliche Laufbahn</p><h2 class="sec-t">${nL('spieler') + nL('trainer') ? `${nL('spieler')} ${nL('spieler') === 1 ? 'Station' : 'Stationen'} als Spieler · ${nL('trainer')} als Trainer` : 'Wo hast du gespielt oder trainiert?'}</h2>
-      <p class="sub">Vereine, Mannschaften und Jahre, dazu Erfolge wie Meister oder Aufstieg. Wie ein Lebenslauf, nur für den Sport.</p>
-      <div class="gbtns"><button class="btn sm" data-act="lf-open" data-r="spieler">${ic('plus',16)} Als Spieler</button><button class="btn sm ghost" data-act="lf-open" data-r="trainer">${ic('plus',16)} Als Trainer</button></div></section>`;
-    return `<div class="stack" style="${pfStyle()}">${head}${laufTeaser}${liveCard()}
-      ${rankCard()}
-      ${helfCard()}
-      <section class="card pad"><p class="eyebrow">Saison 2026</p>
+    const more = (k, l) => `<button class="pf-more" data-act="pf-all" data-k="${k}" aria-expanded="${!!S.pfAll[k]}">${S.pfAll[k] ? 'Weniger anzeigen' : l}</button>`;
+    const LF = S.lauf.slice().sort((a, b) => (b.bis || 9999) - (a.bis || 9999) || b.von - a.von);
+    const laufTeaser = `<section class="card pad"><div class="side-h"><h2 class="sec-t">Sportliche Laufbahn</h2><button class="ib" data-act="lf-open" data-r="spieler" aria-label="Station hinzufügen" title="Station hinzufügen">${ic('plus',20)}</button></div>
+      ${LF.length ? LF.slice(0, 2).map(l => `<div class="tl">${ic('shield',18)}<div class="tx"><b>${esc(l.club)}</b><span>${lfRole(l.r)}${l.team ? ' · ' + esc(l.team) : ''}<br>${l.von}–${l.bis || 'heute'}</span></div></div>`).join('')
+        : '<p class="sub">Wo hast du gespielt oder trainiert? Vereine, Mannschaften und Jahre, dazu Erfolge wie Meister oder Aufstieg.</p><div class="gbtns"><button class="btn sm" data-act="lf-open" data-r="spieler">Als Spieler</button><button class="btn sm ghost" data-act="lf-open" data-r="trainer">Als Trainer</button></div>'}
+      ${LF.length > 2 ? `<button class="pf-more" data-act="proftab" data-t="${LF[0].r}">Alle ${LF.length} Stationen anzeigen</button>` : ''}</section>`;
+    const erfolge = `<section class="card pad"><div class="side-h"><h2 class="sec-t">Erfolge</h2><button class="lnk" data-act="pf-open" style="color:var(--accent);font-weight:600;font-size:13px">Auswahl ändern</button></div>
+      ${vitrine() || '<p class="sub">Wähl bis zu drei Pokale oder Arena-Erfolge, die hier oben stehen.</p>'}
+      ${S.pfAll.tro ? `<p class="eyebrow" style="margin-top:18px">Trophäenschrank</p>${troShelf(FAN_TIT.du)}<p class="eyebrow" style="margin-top:18px">Abzeichen</p>
+        <div class="tro">${tro.map(([i,t,on]) => `<div class="${on?'':'off'}"><div class="md">${ic(i,26)}</div>${t}</div>`).join('')}</div>` : ''}
+      ${more('tro', 'Alle Trophäen und Abzeichen anzeigen')}</section>`;
+    const saisonC = `<section class="card pad"><h2 class="sec-t">Saison 2026</h2>
         <div class="tot"><div><span>Events</span><b>${P.games}</b></div><div><span>Fan-Kilometer</span><b>${km(P.km)}</b></div><div><span>Stadien und Hallen</span><b>${P.grounds}</b></div><div><span>Tore gesehen</span><b>${P.goals}</b></div></div>
-      </section>
-      <section class="card pad"><p class="eyebrow">Trophäenschrank</p>
-        ${troShelf(FAN_TIT.du)}<p class="eyebrow" style="margin-top:18px">Abzeichen</p>
-        <div class="tro">${tro.map(([i,t,on]) => `<div class="${on?'':'off'}"><div class="md">${ic(i,26)}</div>${t}</div>`).join('')}</div>
-      </section>
+        ${more('rank', 'Punkte und Ranking anzeigen')}</section>`;
+    return `<div class="stack" style="${pfStyle()}">${head}${laufTeaser}${erfolge}${liveCard()}
+      ${saisonC}${S.pfAll.rank ? rankCard() : ''}
+      ${helfCard()}
       ${rbTeaser()}
-      <section class="card pad" id="darstellung"><p class="eyebrow">Darstellung</p>
+      <section class="card pad" id="darstellung"><h2 class="sec-t">Darstellung</h2>${S.pfAll.set ? `
         ${[['Version', 'mode', 'm', [['schlank','Schlank'],['gross','Groß']], S.mode, 'Schlank zeigt nur das Wichtigste, Groß alle Funktionen.'],
            ['Design', 'theme', 't', [['hell','Hell'],['dunkel','Dunkel'],['auto','Wie Gerät']], S.theme, 'Dunkel blendet abends unter Flutlicht und in der Halle weniger.']]
           .map(([l, act, d, opts, cur, h]) => `<div class="set-r"><b>${l}</b><div class="chips" role="group" aria-label="${l}">${opts.map(([v, t]) => `<button class="chip" data-act="${act}" data-${d}="${v}" aria-pressed="${cur === v}">${t}</button>`).join('')}</div></div><p class="sub">${h}</p>`).join('')}
@@ -4453,7 +4454,7 @@ const SCREENS = {
         <div class="set-r"><b>Farben</b></div>
         <div class="chips wrap" role="group" aria-label="Farben" style="margin-top:8px">${[['', 'Stammplatz'], ...CLUBC.map(k => [k, CLUBS[k].s])].map(([k, l]) => `<button class="chip" data-act="clubc" data-k="${k}" aria-pressed="${S.clubC === k}">${k ? crest(k,16) : '<span class="cc-dot"></span>'}${l}</button>`).join('')}</div>
         <p class="sub">Die App übernimmt die Farbe deines Vereins: Knöpfe, Markierungen, Live-Leiste. Zum Vorführen bei anderen Vereinen kannst du hier umschalten.</p>
-      </section>
+      ` : '<p class="sub">Version, Design, Rollen und Farben</p>'}${more('set', 'Einstellungen anzeigen')}</section>
     </div>`;
   }}
 };
@@ -4548,7 +4549,7 @@ const COVERS = [['stadion','Stadion'], ['flut','Flutlicht'], ['farbe','Akzentfar
 const ACC = [['','Vereinsfarbe'], ['#2563EB','Blau'], ['#1B7A3D','Grün'], ['#B3202A','Rot'], ['#6D3FC0','Lila'], ['#0F766E','Petrol'], ['#C2410C','Orange'], ['#A16207','Gold']];
 const pfCov = () => S.pf.cov === 'foto' && !S.pf.foto ? 'stadion' : S.pf.cov;
 const pfSave = () => { try { localStorage.setItem('stp-pf', JSON.stringify({...S.pf, foto:undefined})); } catch (e){} };
-const pfSync = () => { [['satz','pf-satz'], ['sp','pf-sp'], ['band','pf-band'], ['mom','pf-mom']].forEach(([k, id]) => { const n = $('#' + id); if (n) S.pf[k] = n.value.trim(); }); pfSave(); };
+const pfSync = () => { [['satz','pf-satz'], ['sp','pf-sp'], ['band','pf-band']].forEach(([k, id]) => { const n = $('#' + id); if (n) S.pf[k] = n.value.trim(); }); pfSave(); };
 function pfStyle(){
   let c = S.pf.col; if (!c) return '';
   const card = getComputedStyle(document.documentElement).getPropertyValue('--card').trim() || '#FFFFFF', dk = lum(card) < .2;
@@ -4573,8 +4574,7 @@ function pfSheet(){
     <div class="form">
       <label for="pf-satz">Über dich<input id="pf-satz" maxlength="120" value="${esc(f.satz)}" placeholder="Ein Satz, der zu dir passt"></label>
       <label for="pf-sp">Lieblingsspieler<select id="pf-sp"><option value="">Keiner</option>${sp.map(x => `<option value="${x.id}"${f.sp === x.id ? ' selected' : ''}>${esc(x.n)} · ${esc(CLUBS[x.club].s)}</option>`).join('')}</select></label>
-      <label for="pf-band">Lieblingsband<select id="pf-band"><option value="">Keine</option>${Object.entries(ARTISTS).map(([k, a]) => `<option value="${k}"${f.band === k ? ' selected' : ''}>${esc(a.n)}</option>`).join('')}</select></label>
-      <label for="pf-mom">Mein Moment<input id="pf-mom" maxlength="90" value="${esc(f.mom)}" placeholder="Zum Beispiel: Aufstieg 2024, Platzsturm am Hang"></label></div>
+      <label for="pf-band">Lieblingsband<select id="pf-band"><option value="">Keine</option>${Object.entries(ARTISTS).map(([k, a]) => `<option value="${k}"${f.band === k ? ' selected' : ''}>${esc(a.n)}</option>`).join('')}</select></label></div>
     <p class="eyebrow" style="margin-top:16px">Vitrine · ${n} von 3</p><p class="sub">Bis zu drei Pokale oder Arena-Erfolge stehen oben in deinem Profil.</p>
     ${V.map(x => { const on = f.vit.includes(x.id); return `<div class="sugg"><span class="vt-i" style="--c:${x.c}">${ic(x.i,18)}</span><div class="tx"><b>${esc(x.t)}</b><span class="mut">${esc(x.d)}</span></div><button class="fol" data-act="pf-vit" data-id="${x.id}" aria-pressed="${on}">${on ? ic('check',14) + 'Drin' : 'Zeigen'}</button></div>`; }).join('')}
     <div class="gbtns" style="margin-top:16px"><button class="btn" data-act="pf-save">Fertig</button><button class="btn ghost" data-act="edit-prof">Kontodaten ändern</button></div></div>`;
@@ -4622,9 +4622,10 @@ function helfCard(){
     ${ok < 10 ? `<div class="bar"><i style="width:${ok * 10}%"></i></div><p class="note" style="margin-top:6px">Noch ${10 - ok} Stunden bis zum Abzeichen „Ehrenamt“.</p>` : '<p class="sub">Abzeichen „Ehrenamt“ freigeschaltet.</p>'}
     ${S.hstReq.map(q => `<div class="hst-q"><p>${av(q.who,28)} <span><b>${first(q.who)}</b> bittet dich: ${q.h} Std. ${q.n} am ${q.d} bestätigen. Ihr wart in derselben Schicht eingetragen.</span></p>
       <div class="gbtns" style="margin-top:8px"><button class="btn sm" data-act="hst-ok" data-id="${q.id}">Bestätigen</button><button class="btn sm ghost" data-act="hst-no" data-id="${q.id}">War nicht dabei</button></div></div>`).join('')}
-    ${S.hst.slice().reverse().map(row).join('')}
-    ${plan.map(([id, n]) => `<div class="tl">${ic('calendar',18)}<div class="tx"><b>${n} · ${HSTD[id]} Std.</b><span>Geplant: ${HELF_SPIEL}<br>Zählt nach der Schicht, sobald jemand bestätigt</span></div></div>`).join('')}
-    <p class="note">Bestätigen kann nur, wer in derselben Schicht eingetragen war, oder ein Admin des Vereins. Sich selbst bestätigen geht nicht.</p></section>`;
+    ${S.hst.slice().reverse().slice(0, S.pfAll.helf ? 99 : 2).map(row).join('')}
+    ${(S.pfAll.helf ? plan : []).map(([id, n]) => `<div class="tl">${ic('calendar',18)}<div class="tx"><b>${n} · ${HSTD[id]} Std.</b><span>Geplant: ${HELF_SPIEL}<br>Zählt nach der Schicht, sobald jemand bestätigt</span></div></div>`).join('')}
+    ${S.pfAll.helf ? '<p class="note">Bestätigen kann nur, wer in derselben Schicht eingetragen war, oder ein Admin des Vereins. Sich selbst bestätigen geht nicht.</p>' : ''}
+    ${S.hst.length > 2 || plan.length ? `<button class="pf-more" data-act="pf-all" data-k="helf" aria-expanded="${!!S.pfAll.helf}">${S.pfAll.helf ? 'Weniger anzeigen' : 'Alle Einsätze anzeigen'}</button>` : ''}</section>`;
 }
 function pokaleRow(r){
   const L = S.erf.map((e, i) => ({...e, i})).filter(e => lfSt(e.st).r === r).sort((a, b) => b.y - a.y);
@@ -4931,7 +4932,7 @@ function stopRec(){ clearInterval(R.iv); R.iv = null; R.st = 'save'; if (S.ld &&
 // Neu zeichnen, ohne dass halb getippte Eingaben verloren gehen
 function keepRender(){
   const a = document.activeElement, id = a && a.id, v = a && a.value;
-  const vals = ['reg-vn','reg-nn','reg-h','reg-mail','reg-j','reg-plz','reg-ort','ev-name','poll-q','poll-o0','poll-o1','poll-o2','poll-o3','chat-in','tip-h','tip-g','post-text','post-aud','dm-in','g-name','g-desc','g-type','g-vis','t-m1-h','t-m1-g','t-m2-h','t-m2-g','t-m3-h','t-m3-g','t-m5-h','t-m5-g','t-m6-h','t-m6-g','t-m7-h','t-m7-g','t-m8-h','t-m8-g','t-m9-h','t-m9-g','q','cm-in','iv-in','ride-from','ride-at','push-txt','pp-q','pp-o0','pp-o1','pp-o2','pp-o3','pp-d','pf-satz','pf-sp','pf-band','pf-mom','lv-q'].map(i => [i, document.getElementById(i)?.value]);
+  const vals = ['reg-vn','reg-nn','reg-h','reg-mail','reg-j','reg-plz','reg-ort','ev-name','poll-q','poll-o0','poll-o1','poll-o2','poll-o3','chat-in','tip-h','tip-g','post-text','post-aud','dm-in','g-name','g-desc','g-type','g-vis','t-m1-h','t-m1-g','t-m2-h','t-m2-g','t-m3-h','t-m3-g','t-m5-h','t-m5-g','t-m6-h','t-m6-g','t-m7-h','t-m7-g','t-m8-h','t-m8-g','t-m9-h','t-m9-g','q','cm-in','iv-in','ride-from','ride-at','push-txt','pp-q','pp-o0','pp-o1','pp-o2','pp-o3','pp-d','pf-satz','pf-sp','pf-band','lv-q'].map(i => [i, document.getElementById(i)?.value]);
   render();
   vals.forEach(([i,val]) => { const n = document.getElementById(i); if (n && val != null) n.value = val; });
   if (id){ const n = document.getElementById(id); if (n){ n.focus(); if (v != null) n.value = v; } }
@@ -5224,6 +5225,7 @@ document.addEventListener('click', e => {
     else if (n >= legMax(pos)) return toast(pos === 'Tor' ? 'Im Tor steht schon jemand. Nimm ihn erst raus.' : `${pos}: ${legMax(pos)} Plätze sind voll. Nimm erst jemanden raus.`);
     else { S.leg.push(i); if (n + 1 >= legMax(pos)) S.legPick = null; }
     keepRender(); }
+  else if (a === 'pf-all'){ S.pfAll[b.dataset.k] = !S.pfAll[b.dataset.k]; render(); }
   else if (a === 'leg-slot'){ S.legPick = b.dataset.p || null; render(); }
   else if (a === 'alb-tab'){ S.albTab = b.dataset.k; render(); }
   else if (a === 'sds-on'){ S.sdsOn = !S.sdsOn; render(); toast(S.sdsOn ? 'Abstimmung gestartet' : 'Abstimmung beendet'); }
@@ -5425,7 +5427,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'pf-foto' && e.target.files && e.target.files.length){ const f = e.target.files[0];
     if (!/^image\//.test(f.type)){ toast('Bitte ein Bild wählen'); return; }
     if (S.pf.foto) URL.revokeObjectURL(S.pf.foto); S.pf.foto = URL.createObjectURL(f); S.pf.cov = 'foto'; pfSave(); keepRender(); toast('Titelbild gesetzt. Das Foto bleibt auf deinem Gerät.'); return; }
-  if (/^pf-(satz|sp|band|mom)$/.test(e.target.id)){ pfSync(); return; }
+  if (/^pf-(satz|sp|band)$/.test(e.target.id)){ pfSync(); return; }
   if (e.target.id === 'spon-file' && e.target.files && e.target.files.length){ const f = e.target.files[0];
     if (!/^video\//.test(f.type)){ toast('Bitte eine Videodatei wählen'); return; }
     if (R.vidUrl) URL.revokeObjectURL(R.vidUrl); R.vidUrl = URL.createObjectURL(f); S.sponFile = f.name; render(); toast('Video geladen. Es bleibt auf deinem Gerät, bis du speicherst.'); return; }
@@ -5485,5 +5487,5 @@ addEventListener('appinstalled', () => document.getElementById('inst')?.remove()
 if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('stp-ios')) {
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'Als App: unten auf Teilen, dann „Zum Home-Bildschirm“  ✕';
   b.onclick = () => { b.remove(); localStorage.setItem('stp-ios', '1'); }; document.body.append(b); }</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=794456575d'));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=aac65ecc8a'));</script>
 </body></html>
