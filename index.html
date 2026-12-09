@@ -450,6 +450,7 @@ hr.hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .sw-b[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
 .pf-bio{margin:8px 0 0;font-size:15px;line-height:1.45}
 .inf-r{margin-top:14px}.inf-r>span{display:block;font-size:12.5px;font-weight:700;color:var(--mute)}.inf-r .fav{margin-top:6px}
+.k-go{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none}.k-go span{flex:1;min-width:0}.k-go b{display:block;font-size:14.5px}.k-go small{display:block;font-size:13px;color:var(--mute)}.k-go>svg:last-child{color:var(--mute)}
 .pf-more{display:block;width:100%;margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:none;font:600 14.5px var(--f-body);color:var(--ink);cursor:pointer}
 .vit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .vt{--c:#B7791F;display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;color:#fff;background:linear-gradient(150deg,var(--c),#0B1220 110%);min-width:0}
@@ -3041,15 +3042,6 @@ function autoClap(){
     else if (A.likers.length === 1) toast(`${first(A.likers[0])} applaudiert für deinen Spieltag`);
   }, 900);
 }
-function liveCard(){
-  const m = matchState();
-  return `<a class="card pad live" href="#spiel">
-    <div class="live-top">${m.live ? '<span class="pulse"></span>' : ''}${m.st} · ${sp().lg} · ${sp().venue}</div>
-    ${scoreline([sp().h, m.h, m.g, sp().g, 'Fan-Duell: Check-ins heute'])}
-    ${duelBar(fansSvf(), 41, sp().h, sp().g)}
-    <div class="live-f"><span>${big() ? (S.chat.length + 307) + ' Nachrichten im Platz-Chat · ' : 'Spieler des Spiels wählen · '}Spieltagstipp ${getTipM(sp().mid) ? 'abgegeben' : 'offen'}</span>${ic('chev',18)}</div>
-  </a>`;
-}
 function fdmCard(p){
   return `<article class="card">
     <div class="act-h pad">${crest('svf',40)}<div class="who"><b>${CLUBS.svf.n}</b><span>Verein · Montag, 9:00</span></div></div>
@@ -3090,7 +3082,7 @@ const kpc = k => Math.min(1, S.kHave[k] / KASSE_P[k].goal);
 function kasseCard(){
   if (!S.kasse) return '';
   const k = S.kasse, P = KASSE_P[k], pc = kpc(k);
-  return `<section class="card pad"><p class="eyebrow">Spendenaktion · ${CLUBS[sp().h].s}</p><h2 class="sec-t">${P.t}</h2>
+  return `<section class="card pad" id="kasse"><p class="eyebrow">Spendenaktion · ${CLUBS[sp().h].s}</p><h2 class="sec-t">${P.t}</h2>
     <div class="k-row">${kasseViz(P.v, pc)}<div class="k-tx"><b>${eur(S.kHave[k])}</b><span>von ${eur(P.goal)} · ${S.kBy[k]} Fans haben gespendet</span><p class="sub">${P.d}</p></div></div>
     ${pc >= 1 ? `<p class="note">${P.v === 'glas' ? 'Das Fass ist voll!' : 'Ziel erreicht!'} Die Mannschaft sagt Danke. Was jetzt noch kommt, geht in die Vereinskasse.</p>` : ''}
     <div class="amts k-amts">${[2,5,10,20].map(n => `<button data-act="k-give" data-n="${n}">${n} €</button>`).join('')}</div>
@@ -4831,6 +4823,7 @@ function voCard(){
     <p class="eyebrow" style="margin-top:14px">Fan-Duell · Check-ins heute</p>${duelBar(fansSvf(), 41, sp().h, sp().g)}
     <p class="sub" style="margin-top:8px">${ci ? 'Du bist eingecheckt.' : `Check-in ab ${m2hm(hm2m(t) - 30)}, also 30 Minuten vor Anpfiff. ${sp().ci === 'qr' ? 'In der Halle per QR-Code am Eingang.' : 'Dein Standort bestätigt, dass du da bist.'}`}
       <a href="#spiel" style="color:var(--you);font-weight:600;text-decoration:none">Spielseite mit Tipp und Umfragen</a></p>
+    ${S.kasse ? `<a class="k-go" href="#spiel" data-act="go-kasse">${kasseViz(KASSE_P[S.kasse].v, kpc(S.kasse), 40)}<span><b>${KASSE_P[S.kasse].t}</b><small>${eur(S.kHave[S.kasse])} von ${eur(KASSE_P[S.kasse].goal)} · jetzt mitspenden</small></span>${ic('chev',18)}</a>` : ''}
     <div class="gbtns">${ortBtn(sp().venue, 'Platz-Steckbrief: Anfahrt, Parken, Kiosk')}</div></section></div>`;
 }
 function recScreen(){
@@ -5230,6 +5223,7 @@ document.addEventListener('click', e => {
     else if (n >= legMax(pos)) return toast(pos === 'Tor' ? 'Im Tor steht schon jemand. Nimm ihn erst raus.' : `${pos}: ${legMax(pos)} Plätze sind voll. Nimm erst jemanden raus.`);
     else { S.leg.push(i); if (n + 1 >= legMax(pos)) S.legPick = null; }
     keepRender(); }
+  else if (a === 'go-kasse'){ setTimeout(() => document.getElementById('kasse')?.scrollIntoView({block:'start'}), 80); }
   else if (a === 'pf-all'){ S.pfAll[b.dataset.k] = !S.pfAll[b.dataset.k]; render(); }
   else if (a === 'leg-slot'){ S.legPick = b.dataset.p || null; render(); }
   else if (a === 'alb-tab'){ S.albTab = b.dataset.k; render(); }
@@ -5491,5 +5485,5 @@ addEventListener('appinstalled', () => document.getElementById('inst')?.remove()
 if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('stp-ios')) {
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'Als App: unten auf Teilen, dann „Zum Home-Bildschirm“  ✕';
   b.onclick = () => { b.remove(); localStorage.setItem('stp-ios', '1'); }; document.body.append(b); }</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=dd92a2a933'));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=15aa7443ee'));</script>
 </body></html>
