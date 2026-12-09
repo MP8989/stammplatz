@@ -4433,7 +4433,7 @@ const SCREENS = {
     const laufTeaser = `<section class="card pad"><div class="side-h"><h2 class="sec-t">Sportliche Laufbahn</h2><button class="ib" data-act="lf-open" data-r="spieler" aria-label="Station hinzufügen" title="Station hinzufügen">${ic('plus',20)}</button></div>
       ${LF.length ? LF.slice(0, 2).map(l => `<div class="tl">${ic('shield',18)}<div class="tx"><b>${esc(l.club)}</b><span>${lfRole(l.r)}${l.team ? ' · ' + esc(l.team) : ''}<br>${l.von}–${l.bis || 'heute'}</span></div></div>`).join('')
         : '<p class="sub">Wo hast du gespielt oder trainiert? Vereine, Mannschaften und Jahre, dazu Erfolge wie Meister oder Aufstieg.</p><div class="gbtns"><button class="btn sm" data-act="lf-open" data-r="spieler">Als Spieler</button><button class="btn sm ghost" data-act="lf-open" data-r="trainer">Als Trainer</button></div>'}
-      ${LF.length > 2 ? `<button class="pf-more" data-act="proftab" data-t="${LF[0].r}">Alle ${LF.length} Stationen anzeigen</button>` : ''}</section>`;
+      ${LF.length ? `<button class="pf-more" data-act="proftab" data-t="${LF[0].r}">${LF.length > 2 ? `Alle ${LF.length} Stationen anzeigen` : 'Laufbahn und Pokale ansehen'}</button>` : ''}</section>`;
     const erfolge = `<section class="card pad"><div class="side-h"><h2 class="sec-t">Erfolge</h2><button class="lnk" data-act="pf-open" style="color:var(--accent);font-weight:600;font-size:13px">Auswahl ändern</button></div>
       ${vitrine() || '<p class="sub">Wähl bis zu drei Pokale oder Arena-Erfolge, die hier oben stehen.</p>'}
       ${S.pfAll.tro ? `<p class="eyebrow" style="margin-top:18px">Trophäenschrank</p>${troShelf(FAN_TIT.du)}<p class="eyebrow" style="margin-top:18px">Abzeichen</p>
@@ -5487,5 +5487,5 @@ addEventListener('appinstalled', () => document.getElementById('inst')?.remove()
 if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('stp-ios')) {
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'Als App: unten auf Teilen, dann „Zum Home-Bildschirm“  ✕';
   b.onclick = () => { b.remove(); localStorage.setItem('stp-ios', '1'); }; document.body.append(b); }</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=aac65ecc8a'));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=cde96124a2'));</script>
 </body></html>
