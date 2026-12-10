@@ -1131,6 +1131,7 @@ a.pill{text-decoration:none;color:var(--ink)}
 .stk.miss b{color:var(--mute)}
 .stk.silber{border:2px solid #B8BEC6;background:linear-gradient(160deg,#F7F8FA,#D9DEE4)}
 .stk.gold{border:2px solid #D4A72C;background:linear-gradient(160deg,#FFF7DC,#EBCB6E)}
+.stk.wap .art{display:grid;place-items:center}
 .stk.glitz{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#FF7AD9,#7AD7FF,#FFE27A,#FF7AD9) border-box}
 .stk.glitz .art::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.6) 42%,rgba(255,120,220,.38) 50%,rgba(90,200,255,.42) 58%,transparent 75%);background-size:250% 250%;mix-blend-mode:screen;animation:holo 3.5s linear infinite}
 @keyframes holo{from{background-position:100% 0}to{background-position:-150% 0}}
@@ -2557,11 +2558,15 @@ function pstkSheet(s_){
       : !S.player && !S.claims[x.id] ? `<p class="sub" style="margin-top:12px;text-align:center">Bist du das? <button class="lnk" style="color:var(--you);font-weight:700" data-act="claim-go" data-id="${x.id}">Profil beanspruchen</button></p>` : ''}</div>`;
 }
 const PL_CLUBS = [...new Set(PL.map(x => x.club))];
+const clubSeen = k => PL.some(x => x.club === k && x.seen) || Object.values(STK).some(x => x.k === k && vis(x));
+const wapHTML = k => clubSeen(k)
+  ? `<button class="stk glitz wap" data-act="wap" data-k="${k}" aria-label="Wappen ${CLUBS[k].n}"><span class="art" style="background:${CLUBS[k].c1}"><span class="no">Wappen</span>${crest(k, 46)}</span><b>${CLUBS[k].s}</b><small><span class="tier">Glitzer</span></small></button>`
+  : `<button class="stk miss wap" data-act="wap" data-k="${k}" aria-label="Wappen ${CLUBS[k].n} fehlt"><span class="art"><span class="no">Wappen</span>${ic('shield', 26)}</span><b>${CLUBS[k].s}</b><small>einmal live sehen</small></button>`;
 function plSection(){
-  const k = S.albTeam, pls = PL.filter(x => x.club === k), got = pls.filter(x => x.seen).length;
-  return `<section class="card pad"><h2 class="sec-t">Spieler</h2><p class="sub">Die Sticker entstehen automatisch aus der Aufstellung jedes Spiels. Eingeklebt wird, wer gespielt hat, während du eingecheckt warst. Nur wer hier klebt, darf in dein Team in der Fan-Liga.</p>
-    <div class="chips tchips" style="margin-top:12px">${PL_CLUBS.map(c => { const l = PL.filter(x => x.club === c); return `<button class="chip" data-act="alb-team" data-id="${c}" aria-pressed="${k === c}">${crest(c,16)}${CLUBS[c].s} ${l.filter(x => x.seen).length}/${l.length}</button>`; }).join('')}</div>
-    <div class="alb-grid">${pls.map(x => pstkHTML(x)).join('')}</div>
+  const k = S.albTeam, pls = PL.filter(x => x.club === k), got = pls.filter(x => x.seen).length, nW = PL_CLUBS.filter(clubSeen).length;
+  return `<section class="card pad"><h2 class="sec-t">Vereine und Spieler · ${nW} von ${PL_CLUBS.length} Wappen</h2><p class="sub">Wie bei Panini: Jeder Verein hat eine Seite mit Wappen und Kader. Das Wappen klebt, sobald du den Verein einmal live gesehen hast. Spieler kleben, wenn sie gespielt haben, während du eingecheckt warst. Nur wer hier klebt, darf in dein Team in der Fan-Liga.</p>
+    <div class="chips tchips" style="margin-top:12px">${PL_CLUBS.map(c => { const l = PL.filter(x => x.club === c); return `<button class="chip" data-act="alb-team" data-id="${c}" aria-pressed="${k === c}">${crest(c,16)}${CLUBS[c].s} ${l.filter(x => x.seen).length}/${l.length}${clubSeen(c) ? ' ' + ic('star',12) : ''}</button>`; }).join('')}</div>
+    <div class="alb-grid">${wapHTML(k)}${pls.map(x => pstkHTML(x)).join('')}</div>
     <p class="note">${got === pls.length ? `Mannschaft komplett! Deine Belohnung: ein Mannschaftsfoto von ${CLUBS[k].s} mit Unterschriften.` : `${got} von ${pls.length} Spielern eingeklebt. Für die komplette Mannschaft gibt es ein Mannschaftsfoto mit Unterschriften.`}</p></section>`;
 }
 function albumAward(){
@@ -2598,7 +2603,7 @@ function stickerAlbum(){
       <p class="note">Sticker gibt es nur vor Ort: Wer eincheckt, klebt den Platz ein. Kaufen oder tauschen geht nicht, deshalb ist jedes Album echt.</p></section>
     ${S.sk && S.sk.st === 'shared' ? `<section class="card pad"><p class="eyebrow">Deine Spieltagskarten</p><h2 class="sec-t">1 Karte · ${autoTier(S.sk.n)[2]}</h2>${skCard(S.sk.n)}
       <p class="note">Jeder geteilte Spieltag wird eine Karte. Applaus macht sie wertvoller: ab 10 Silber, ab 25 Gold.</p></section>` : ''}
-    <div class="sportbar" role="group" aria-label="Albumseite wählen">${ALB.map(x => `<button class="chip" data-act="alb-pg" data-id="${x.id}" aria-pressed="${S.albPage === x.id}">${x.g ? ic('star',14) : ''}${x.n} ${x.st.filter(vis).length}/${x.st.length}</button>`).join('')}<button class="chip" data-act="alb-pg" data-id="spieler" aria-pressed="${S.albPage === 'spieler'}">${ic('user',14)}Spieler ${PL.filter(x => x.seen).length}/${PL.length}</button></div>
+    <div class="sportbar" role="group" aria-label="Albumseite wählen">${ALB.map(x => `<button class="chip" data-act="alb-pg" data-id="${x.id}" aria-pressed="${S.albPage === x.id}">${x.g ? ic('star',14) : ''}${x.n} ${x.st.filter(vis).length}/${x.st.length}</button>`).join('')}<button class="chip" data-act="alb-pg" data-id="spieler" aria-pressed="${S.albPage === 'spieler'}">${ic('shield',14)}Vereine ${PL_CLUBS.filter(clubSeen).length}/${PL_CLUBS.length}</button></div>
     ${pg ? `<section class="card pad"><h2 class="sec-t">${pg.n}</h2><p class="sub">${pg.d}</p>
       ${pg.sp ? `<div class="ad" style="margin-top:12px"><span class="logo">H</span><div><small>PRÄSENTIERT VON ${pg.sp.toUpperCase()}</small><p>Wer alle sechs Plätze schafft, holt sich die Belohnung am Ausschank.</p></div></div>` : ''}
       <div class="alb-grid">${pg.st.map(x => stkHTML(x)).join('')}</div>
@@ -5224,6 +5229,7 @@ document.addEventListener('click', e => {
     else if (n >= legMax(pos)) return toast(pos === 'Tor' ? 'Im Tor steht schon jemand. Nimm ihn erst raus.' : `${pos}: ${legMax(pos)} Plätze sind voll. Nimm erst jemanden raus.`);
     else { S.leg.push(i); if (n + 1 >= legMax(pos)) S.legPick = null; }
     keepRender(); }
+  else if (a === 'wap'){ const k = b.dataset.k; toast(clubSeen(k) ? `Wappen ${CLUBS[k].n} klebt im Album` : `Das Wappen von ${CLUBS[k].s} klebt, sobald du bei einem Spiel eingecheckt bist`); }
   else if (a === 'go-kasse'){ setTimeout(() => document.getElementById('kasse')?.scrollIntoView({block:'start'}), 80); }
   else if (a === 'pf-all'){ S.pfAll[b.dataset.k] = !S.pfAll[b.dataset.k]; render(); }
   else if (a === 'leg-slot'){ S.legPick = b.dataset.p || null; render(); }
@@ -5486,5 +5492,5 @@ addEventListener('appinstalled', () => document.getElementById('inst')?.remove()
 if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('stp-ios')) {
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'Als App: unten auf Teilen, dann „Zum Home-Bildschirm“  ✕';
   b.onclick = () => { b.remove(); localStorage.setItem('stp-ios', '1'); }; document.body.append(b); }</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=4393075ae3'));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=a8a1d5c241'));</script>
 </body></html>
