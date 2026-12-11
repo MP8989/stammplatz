@@ -3324,7 +3324,7 @@ const nxOpts = d => { if (d.konz) return ARTISTS[d.konz].set.map((x, i) => ['s' 
   const m = nxM(d), top = c => PL.filter(x => x.club === c && x.pos !== 'TW').sort((a, b) => b.pts - a.pts).slice(0, 3).map(x => [x.id, x.n, c]);
   return [...top(m.h), ...top(m.g), ...(EVN[d.sp] || []).map(([k, l]) => ['x:' + k, l])]; };
 const nxRes = d => { const L = nxOpts(d); return L[Math.floor(hsh(d.id + 'nx') * L.length)]; };   // Demo-Ergebnis
-const nxOpp = d => { const L = nxOpts(d); return (!d.konz && DUEL_RIV.includes(d.who) ? L[3] : L[(d.who.charCodeAt(0) + d.who.length) % L.length])[0]; };
+const nxOpp = d => { if (d.opp) return d.opp; const L = nxOpts(d).filter(o => o[0] !== d.pick); return (!d.konz && DUEL_RIV.includes(d.who) ? L[3] : L[(d.who.charCodeAt(0) + d.who.length) % L.length])[0]; };
 const nxPts = (d, pick) => { const r = nxRes(d), o = nxOpts(d).find(x => x[0] === pick); return !o ? 0 : o[0] === r[0] ? 10 : o[2] && o[2] === r[2] ? 5 : 0; };
 const nxName = (d, id) => { if (id === 't') return d.txt || '–'; const o = nxOpts(d).find(x => x[0] === id); return !o ? '–' : o[2] ? `${o[1]} (${CLUBS[o[2]].ab})` : o[1]; };
 const nxSay = (d, id) => { if (id === 't') return d.txt || '–'; const o = nxOpts(d).find(x => x[0] === id); if (!o) return '–';
@@ -3426,7 +3426,8 @@ const duelBusy = (s_, x, k) => S.duels.some(d => d.who === x && d.kind === k && 
 const duelOk = (s_, x, k) => !!x && !duelBusy(s_, x, k) && (!!s_.konz || k === 'nx' || DUEL_FR.includes(x));
 function duelSheet(s_){
   const st = s_.step || 1, who = s_.who, pool = s_.konz ? KONZ_FR : [...DUEL_FR, ...DUEL_RIV], K = duelKinds(s_);
-  const steps = `<ol class="dstep" aria-label="Schritte">${['Person', 'Spiel', 'Einsatz'].map((l, i) => { const n = i + 1;
+  const SL = s_.kind === 'nx' ? ['Person', 'Spiel', 'Ereignis', 'Einsatz'] : ['Person', 'Spiel', 'Einsatz'], lab = SL[st - 1] || 'Einsatz';
+  const steps = `<ol class="dstep" aria-label="Schritte">${SL.map((l, i) => { const n = i + 1;
     return `<li class="${n === st ? 'on' : n < st ? 'ok' : ''}"${n === st ? ' aria-current="step"' : ''}>${n < st ? `<button data-act="duel-step" data-s="${n}">${ic('check',13)} ${l}</button>` : `<span>${n}</span>${l}`}</li>`; }).join('')}</ol>`;
   let body;
   if (st === 1) body = `<p class="eyebrow">Wen forderst du heraus?</p>
@@ -3434,10 +3435,16 @@ function duelSheet(s_){
   else if (st === 2) body = `<div class="d-sum">${av(who,36)}<div><b>Gegen ${PEOPLE[who].n}</b><span>Bilanz: ${bil(who)}</span></div></div>
     <p class="eyebrow" style="margin-top:14px">Welches Spiel?</p>
     ${K.map(([k, l]) => { const ok = duelOk(s_, who, k); return `<button class="dk-o" data-act="duel-kind" data-k="${k}" aria-pressed="${s_.kind === k}"${ok ? '' : ' disabled'}><b>${s_.kind === k ? ic('check',15) + ' ' : ''}${l}</b><span>${ok ? duelDesc(s_, k) : duelBusy(s_, who, k) ? `Läuft mit ${first(who)} schon.` : 'Nur mit Freunden: Dafür braucht ihr beide ein Tippspiel oder eine Top-Elf.'}</span></button>`; }).join('')}
-    <button class="btn" style="margin-top:14px;width:100%" data-act="duel-step" data-s="3"${duelOk(s_, who, s_.kind) ? '' : ' disabled'}>Weiter zum Einsatz</button>`;
+    <button class="btn" style="margin-top:14px;width:100%" data-act="duel-step" data-s="3"${duelOk(s_, who, s_.kind) ? '' : ' disabled'}>${s_.kind === 'nx' ? 'Weiter zum Ereignis' : 'Weiter zum Einsatz'}</button>`;
+  else if (lab === 'Ereignis'){ const dx = {sp:nxSp(S.sport), who, txt:s_.txt, pick:s_.pick}, m = nxM(dx);
+    body = `<div class="d-sum">${av(who,36)}<div><b>Gegen ${PEOPLE[who].n}</b><span>${CLUBS[m.h].s} – ${CLUBS[m.g].s} · ${m.l.split(' · ')[1]}</span></div></div>
+    <div class="form nx-f"><label for="dn-s">Was passiert als Nächstes?<select id="dn-s" data-dnx="1"><option value="">Vorschlag wählen …</option>${nxOpts(dx).map(o => `<option value="${o[0]}"${s_.pick === o[0] ? ' selected' : ''}>${esc(nxSay(dx, o[0]))}</option>`).join('')}<option value="t"${s_.pick === 't' ? ' selected' : ''}>Eigener Satz (unten eintragen)</option></select></label>
+      <label for="dn-t">Oder selbst formulieren<input id="dn-t" data-dnt="1" maxlength="80" placeholder="z. B. Wenzel trifft per Kopf" value="${esc(s_.txt || '')}"></label></div>
+    <p class="sub" style="margin-top:8px">${first(who)} tippt danach etwas anderes. Wer richtig liegt, gewinnt.</p>
+    <button class="btn" style="margin-top:14px;width:100%" data-act="duel-step" data-s="4">Weiter zum Einsatz</button>`; }
   else body = `<p class="eyebrow">Worum spielt ihr?</p>
     <div class="chips wrap">${STAKES.map((t, i) => `<button class="chip" data-act="duel-stake" data-i="${i}" aria-pressed="${s_.stake === i}">${t[0]}</button>`).join('')}</div>
-    <div class="d-sum" style="margin-top:14px">${av(who,36)}<div><b>${first(who)} · ${K.find(x => x[0] === s_.kind)[1]}</b><span>Einsatz: ${STAKES[s_.stake][0]}</span></div></div>
+    <div class="d-sum" style="margin-top:14px">${av(who,36)}<div><b>${first(who)} · ${K.find(x => x[0] === s_.kind)[1]}</b><span>${s_.kind === 'nx' ? `Dein Tipp: ${esc(nxSay({sp:nxSp(S.sport), txt:s_.txt}, s_.pick))}<br>` : ''}Einsatz: ${STAKES[s_.stake][0]}</span></div></div>
     <button class="btn" style="margin-top:14px;width:100%" data-act="duel-send">${first(who)} herausfordern</button>
     <p class="sub" style="margin-top:8px">Ohne Geld: Es geht um Ehre, Bratwurst oder Bier. Höchstens 3 eigene offene Duelle. Wer ablehnt, wird nicht benachrichtigt, du siehst nur „abgelehnt“.</p>`;
   return `<div class="sheet" role="dialog" aria-modal="true" aria-label="Zum Duell herausfordern"><div class="grab"></div><h3>Zum Duell herausfordern</h3>${steps}${body}</div>`;
@@ -4859,7 +4866,9 @@ document.addEventListener('click', e => {
   if (a === 'ld-ans'){ const st = S.ld && S.ld.q.find(x => x.s === 'open' && x.me == null); if (!st) return; st.me = +b.dataset.i; ldCheck(); keepRender(); return; }
   if (a === 'duel-new'){ if (duelOpen() >= 3){ toast('Du hast schon 3 eigene Duelle offen. Erst eins abschließen.'); return; } const kz = b.dataset.konz || null; S.sheet = {t:'duel', step:1, kind:kz ? 'nx' : 'tipp', konz:kz, who:null, stake:0}; render(); return; }
   if (a === 'duel-kind'){ S.sheet.kind = b.dataset.k; render(); return; }
-  if (a === 'duel-step'){ S.sheet.step = +b.dataset.s; render(); return; }
+  if (a === 'duel-step'){ const s_ = S.sheet, n = +b.dataset.s;
+    if (s_.kind === 'nx' && n === 4 && !(s_.pick && (s_.pick !== 't' || (s_.txt || '').trim()))){ toast('Wähl einen Vorschlag oder schreib deinen Tipp hin'); return; }
+    s_.step = n; render(); return; }
   if (a === 'duel-who'){ const s_ = S.sheet, x = b.dataset.k; s_.who = x;
     if (!duelOk(s_, x, s_.kind)) s_.kind = duelKinds(s_).map(k => k[0]).find(k => duelOk(s_, x, k)); s_.step = 2; render(); return; }
   if (a === 'duel-stake'){ S.sheet.stake = +b.dataset.i; render(); return; }
@@ -4867,10 +4876,11 @@ document.addEventListener('click', e => {
     const src = a === 'duel-send' ? S.sheet : S.duels.find(x => x.id === b.dataset.id);
     if (duelOpen() >= 3){ toast('Du hast schon 3 eigene Duelle offen. Erst eins abschließen.'); return; }
     const d = {id:'d' + (++S.duelN), who:src.who, kind:src.kind, sp:a === 'duel-send' ? (src.kind === 'nx' ? nxSp(S.sport) : S.sport) : src.sp, konz:src.konz || null, cd:src.konz ? (nextDate(ARTISTS[src.konz]) || [src.cd])[0] : null, st:'out', stake:src.stake};
+    if (d.kind === 'nx' && a === 'duel-send'){ d.pick = src.pick; d.txt = src.pick === 't' ? src.txt : ''; d.opp = nxOpp(d); }
     S.duels.unshift(d); S.sheet = null; render(); toast(`${first(d.who)} ist herausgefordert`);
-    setTimeout(() => { if (d.st !== 'out') return; d.st = 'run'; if (['arena','liga','duelle'].includes(current())) render(); toast(`${first(d.who)} nimmt dein Duell an`); }, 2500);
+    setTimeout(() => { if (d.st !== 'out') return; d.st = 'run'; if (d.kind === 'nx' && !d.opp) d.opp = nxOpp(d); if (['arena','liga','duelle'].includes(current())) render(); toast(`${first(d.who)} nimmt dein Duell an`); }, 2500);
     return; }
-  if (a === 'duel-yes'){ const d = S.duels.find(x => x.id === b.dataset.id); d.st = 'run'; render(); toast(d.kind === 'elf' ? 'Angenommen. Stell jetzt deine Top-Elf auf.' : d.kind === 'nx' ? `Angenommen. Tipp jetzt ${d.konz ? 'das nächste Lied' : 'das nächste Ereignis'}.` : 'Angenommen. Tipp jetzt den Spieltag.'); return; }
+  if (a === 'duel-yes'){ const d = S.duels.find(x => x.id === b.dataset.id); d.st = 'run'; if (d.kind === 'nx' && !d.opp) d.opp = nxOpp(d); render(); toast(d.kind === 'elf' ? 'Angenommen. Stell jetzt deine Top-Elf auf.' : d.kind === 'nx' ? `Angenommen. Tipp jetzt ${d.konz ? 'das nächste Lied' : 'das nächste Ereignis'}.` : 'Angenommen. Tipp jetzt den Spieltag.'); return; }
   if (a === 'duel-no'){ const d = S.duels.find(x => x.id === b.dataset.id); S.duels = S.duels.filter(x => x !== d); render(); toast(d.st === 'in' ? 'Abgelehnt' : 'Herausforderung zurückgezogen'); return; }
   if (a === 'nx-pick'){ const d = S.duels.find(x => x.id === b.dataset.id); if (b.dataset.p !== nxOpp(d)) d.pick = b.dataset.p; render(); return; }
   if (a === 'duel-tips'){ if (b.dataset.sp !== S.sport) setSport(b.dataset.sp); S.ligaTab = 'tipps'; location.hash = 'liga'; return; }
@@ -5280,6 +5290,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('touchstart', e => { R.usX = e.target.closest('.cs.us') ? e.touches[0].clientX : null; }, {passive:true});
 document.addEventListener('touchend', e => { if (R.usX == null) return; const dx = e.changedTouches[0].clientX - R.usX; R.usX = null;
   if (Math.abs(dx) > 40){ const b = document.querySelectorAll('[data-act="us-go"]')[dx < 0 ? 1 : 0]; if (b && !b.disabled) b.click(); } });
+document.addEventListener('input', e => { if (!e.target.dataset.dnt || !S.sheet) return; S.sheet.txt = e.target.value; S.sheet.pick = e.target.value.trim() ? 't' : null; const sel = $('#dn-s'); if (sel) sel.value = S.sheet.pick || ''; });
 document.addEventListener('input', e => { const id = e.target.dataset.nxt; if (!id) return; const d = S.duels.find(x => x.id === id); if (!d) return;
   d.txt = e.target.value; d.pick = d.txt.trim() ? 't' : null; const sel = document.getElementById('nx-s-' + id); if (sel) sel.value = d.pick || ''; });
 document.addEventListener('input', e => { if (e.target.id !== 'spon-msg') return; S.sponTxt = e.target.value;
@@ -5289,6 +5300,7 @@ document.addEventListener('change', e => {
     if (!/^image\//.test(f.type)){ toast('Bitte ein Bild wählen'); return; }
     if (S.pf.foto) URL.revokeObjectURL(S.pf.foto); S.pf.foto = URL.createObjectURL(f); S.pf.cov = 'foto'; pfSave(); keepRender(); toast('Titelbild gesetzt. Das Foto bleibt auf deinem Gerät.'); return; }
   if (/^pf-(satz|sp|band)$/.test(e.target.id)){ pfSync(); return; }
+  if (e.target.dataset.dnx && S.sheet){ S.sheet.pick = e.target.value || null; if (S.sheet.pick !== 't') { S.sheet.txt = ''; const t = $('#dn-t'); if (t) t.value = ''; } return; }
   if (e.target.id === 'tm-sel'){ S.team = e.target.value; render(); return; }
   if (e.target.dataset.nx){ const d = S.duels.find(x => x.id === e.target.dataset.nx); d.pick = e.target.value || null; if (d.pick !== 't') d.txt = ''; keepRender(); return; }
   if (e.target.id === 'spon-file' && e.target.files && e.target.files.length){ const f = e.target.files[0];
@@ -5350,5 +5362,5 @@ addEventListener('appinstalled', () => document.getElementById('inst')?.remove()
 if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('stp-ios')) {
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'Als App: unten auf Teilen, dann „Zum Home-Bildschirm“  ✕';
   b.onclick = () => { b.remove(); localStorage.setItem('stp-ios', '1'); }; document.body.append(b); }</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=def4842d13'));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=5e7a766ba3'));</script>
 </body></html>
