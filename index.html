@@ -407,6 +407,7 @@ hr.hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .ar-att{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.ar-att .aa{align-self:stretch}
 .pst-r{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pst{display:inline-flex;align-items:baseline;gap:5px;font:700 13px var(--f-body);color:var(--accent);background:var(--soft);border:1.5px solid transparent;border-radius:999px;padding:6px 12px;cursor:pointer}.pst.on{background:var(--accent);color:var(--accent-ink)}
+.pst{flex-direction:column;align-items:flex-start;gap:1px;border-radius:14px}.pst small{font:500 11.5px var(--f-body);opacity:.85}
 .pst.off{color:var(--mute);background:none;border:1.5px dashed var(--line)}.pst.off.on{color:var(--ink);border-style:solid;border-color:var(--ink)}
 .tagged{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 0;font-size:13.5px;color:var(--mute)}.tagged b{color:var(--ink)}
 .tag-r{margin-top:10px}.tag-r .chip{gap:6px}.tag-r .chip button{background:none;border:0;font:inherit;font-size:16px;line-height:1;color:var(--mute);cursor:pointer;padding:0 2px}
@@ -998,17 +999,9 @@ button:active,.pill:active,.qn:active,.chip:active{transform:scale(.97)}
 .ev .date b svg{vertical-align:-3px}
 .rnd{display:inline-flex;align-items:center;gap:3px;color:var(--accent);font-weight:700}
 .lay .sportbar{padding-inline:0}
-.pitch.handball{background:repeating-linear-gradient(90deg,#D9A462 0 26px,#CF9852 26px 52px)}
-.pitch.handball::after{top:auto;bottom:-70px;width:190px;height:130px;margin:0 0 0 -95px;border-color:rgba(255,255,255,.75);border-style:dashed}
-.pitch.eishockey{background:linear-gradient(transparent calc(50% - 2px),#D92D20 calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px)),linear-gradient(transparent 29%,#2563EB 29% 31%,transparent 31% 69%,#2563EB 69% 71%,transparent 71%),#EEF6FB}
-.pitch.eishockey::before{border-color:rgba(29,30,33,.35);border-radius:34px}
-.pitch.eishockey::after{border-color:rgba(217,45,32,.6)}
-.pitch.basketball{background:repeating-linear-gradient(90deg,#D8A15E 0 22px,#CC9552 22px 44px)}
-.pitch.basketball::after{border-color:rgba(255,255,255,.75)}
-.pitch.tennis{background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.85) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),repeating-linear-gradient(180deg,#C8643B 0 40px,#BF5B33 40px 80px)}
-.pitch.tischtennis{background:linear-gradient(90deg,transparent calc(50% - 1px),#fff calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),#1E5AA8}
-.pitch.tennis::after,.pitch.tischtennis::after{display:none}
-.pitch.hockey{background:repeating-linear-gradient(180deg,#1F5FA8 0 46px,#1A5596 46px 92px)}
+.tm-bar label{display:flex;align-items:center;gap:12px;font-weight:700}
+.tm-bar select{flex:1;font:600 15px/1.4 var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.nx-f{margin-top:10px}
 .tick b.m{width:auto;min-width:34px}
 
 /* Posten und Netzwerk */
@@ -1565,14 +1558,14 @@ const PEOPLE = {
   du:{n:'Alex Rauh', c:'#2B59C3', h:'Fan des SV Frankenhöhe 1920'},
   lena:{n:'Lena Kraus', c:'#B4441B', h:'Vorsängerin Block B · SV Frankenhöhe', f:true},
   tobi:{n:'Tobi Meier', c:'#0F766E', h:'Fährt jede Auswärtsfahrt mit · 31 Stadien', f:true},
-  jonas:{n:'Jonas Wirth', c:'#6D3FC0', h:'Konzerte und Kreisliga · Fürth'},
-  mia:{n:'Mia Seitz', c:'#A3243B', h:'Dauerkarte HSG Rednitztal'},
+  jonas:{n:'Jonas Wirth', c:'#6D3FC0', h:'Kreisliga und Auswärtsfahrten · Fürth'},
+  mia:{n:'Mia Seitz', c:'#A3243B', h:'Dauerkarte TSV Kieferngrund'},
   kai:{n:'Kai Ostermann', c:'#55606E', h:'Platzwart SV Frankenhöhe', f:true},
   flo:{n:'Flo Gruber', c:'#8E1B23', h:'Fanclub ASV Kleinreuth'},
   sven:{n:'Sven Härtl', c:'#C0392B', h:'ASV Kleinreuth seit 1998'},
   nina:{n:'Nina Pfister', c:'#B7791F', h:'Dauerkarte SV Frankenhöhe · Block C'},
-  paul:{n:'Paul Erhard', c:'#2F855A', h:'Fanclub HSG Rednitztal'},
-  ines:{n:'Ines Wagner', c:'#805AD5', h:'Konzerte in Fürth und Erlangen'}
+  paul:{n:'Paul Erhard', c:'#2F855A', h:'Fanclub DJK Wolfsbach'},
+  ines:{n:'Ines Wagner', c:'#805AD5', h:'Trainerteam U13 · Fürth'}
 };
 const TITEL = [[1,'Neuling','Willkommen am Platz'],[5,'Zaungast','Dein Titel steht im Platz-Chat neben deinem Namen'],[10,'Stammgast','Eigener Rahmen ums Profilbild'],
   [25,'Inventar','Dein Name auf der Fan-Tafel im Sportheim'],[50,'Urgestein','Ein Freigetränk je Saison am Stand'],[100,'Vereinslegende','Ehrenplatz beim Saisonabschluss']];
@@ -1624,18 +1617,6 @@ const CLUBS = {
   tsk:{n:'TSV Kieferngrund', s:'TSV Kieferngrund', ab:'TSV', c1:'#1F7A3A', c2:'#FFFFFF'},
   asv:{n:'ASV Kleinreuth', s:'ASV Kleinreuth', ab:'ASV', c1:'#B3202A', c2:'#FFFFFF'},
   djk:{n:'DJK Eintracht Wolfsbach', s:'DJK Wolfsbach', ab:'DJK', c1:'#F2C230', c2:'#1D1E21'},
-  hsg:{n:'HSG Rednitztal', s:'HSG Rednitztal', ab:'HSG', c1:'#5B2C83', c2:'#FFFFFF'},
-  tvz:{n:'TV Zirndorf', s:'TV Zirndorf', ab:'TVZ', c1:'#1D1E21', c2:'#F2C230'},
-  ehc:{n:'EHC Frankenhöhe Falken', s:'EHC Frankenhöhe', ab:'EHC', c1:'#0B2545', c2:'#F2C230'},
-  erc:{n:'ERC Kleinreuth', s:'ERC Kleinreuth', ab:'ERC', c1:'#B3202A', c2:'#FFFFFF'},
-  tsb:{n:'TSV Frankenhöhe Baskets', s:'TSV Baskets', ab:'TSV', c1:'#E8541E', c2:'#FFFFFF'},
-  bbc:{n:'BBC Rednitztal', s:'BBC Rednitztal', ab:'BBC', c1:'#1D1E21', c2:'#F2C230'},
-  hcf:{n:'HC Frankenhöhe', s:'HC Frankenhöhe', ab:'HCF', c1:'#0F766E', c2:'#FFFFFF'},
-  tkh:{n:'TuS Kleinreuth Hockey', s:'TuS Kleinreuth', ab:'TUS', c1:'#6D3FC0', c2:'#FFFFFF'},
-  svt:{n:'SV Frankenhöhe 1920 · Tennis', s:'SV Frankenhöhe', ab:'SVF', c1:'#1B7A3D', c2:'#FFFFFF'},
-  tcz:{n:'TC Rot-Weiß Zirndorf', s:'TC RW Zirndorf', ab:'TCZ', c1:'#C8102E', c2:'#FFFFFF'},
-  svtt:{n:'SV Frankenhöhe 1920 · Tischtennis', s:'SV Frankenhöhe', ab:'SVF', c1:'#1B7A3D', c2:'#FFFFFF'},
-  ttf:{n:'TTC Fürth-Süd', s:'TTC Fürth-Süd', ab:'TTC', c1:'#1F7A3A', c2:'#FFFFFF'}
 };
 // Wappen als Schild: Grundfarbe, innere Kontur in der Zweitfarbe, Kürzel
 const SHIELD = 'M20 1.5L37.5 6.5V21c0 11.4-7.4 19.4-17.5 23.5C9.9 40.4 2.5 32.4 2.5 21V6.5z';
@@ -1655,26 +1636,7 @@ const CREST_ART = {
   djk: c => `<path d="${SHIELD}" fill="${c.c1}"/><path d="${SHIELD_IN}" fill="none" stroke="${c.c2}" stroke-width="1.2"/>
     <rect x="18.4" y="8" width="3.2" height="17" fill="${c.c2}"/><rect x="12.5" y="12.2" width="15" height="3.2" fill="${c.c2}"/>
     <path d="M9 29.5q2.75-2.6 5.5 0t5.5 0 5.5 0 5.5 0M10 34q2.5-2.4 5 0t5 0 5 0 5 0" stroke="${c.c2}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`,
-  hsg: c => `<circle cx="20" cy="23" r="19" fill="${c.c1}"/><circle cx="20" cy="23" r="16" fill="none" stroke="#fff" stroke-width="1.2"/>
-    <circle cx="20" cy="22" r="8.5" fill="#fff"/><path d="M12.2 19.2q7.8 4.4 15.6 0M12.2 25q7.8-4.4 15.6 0M20 13.5v17" stroke="${c.c1}" stroke-width="1.2" fill="none"/>
-    ${CT(20, 36.6, 5.4, 'HSG', '#fff')}`,
-  tvz: c => `<path d="${SHIELD}" fill="${c.c2}"/><path d="M20 1.5L2.5 6.5V21c0 11.4 7.4 19.4 17.5 23.5z" fill="${c.c1}"/>
-    <circle cx="20" cy="21" r="8.6" fill="#fff" stroke="${c.c1}" stroke-width="1.4"/>${CT(20, 25.4, 12, 'Z', c.c1)}${CT(20, 38, 5.2, 'TV', c.c2)}`,
-  ehc: c => `<path d="${SHIELD}" fill="${c.c1}"/><path d="${SHIELD_IN}" fill="none" stroke="${c.c2}" stroke-width="1.2"/>
-    <path d="M11 10l13 17M29 10L16 27" stroke="${c.c2}" stroke-width="2.4" stroke-linecap="round"/><path d="M22.5 27h4M17.5 27h-4" stroke="${c.c2}" stroke-width="2.4" stroke-linecap="round"/>
-    <ellipse cx="20" cy="31.5" rx="4.5" ry="1.8" fill="#fff"/>${CT(20, 39, 5.4, 'EHC', c.c2)}`,
-  erc: c => `<circle cx="20" cy="23" r="19" fill="${c.c1}"/><circle cx="20" cy="23" r="16" fill="none" stroke="#fff" stroke-width="1.2"/>
-    <path d="M12 14l11 14M28 14L17 28" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="20" cy="31" rx="4" ry="1.6" fill="#1D1E21"/>${CT(20, 39.5, 5, 'ERC', '#fff')}`,
-  tsb: c => `<circle cx="20" cy="23" r="19" fill="${c.c1}"/><circle cx="20" cy="22" r="10" fill="none" stroke="#fff" stroke-width="1.6"/>
-    <path d="M10 22h20M20 12v20M13 15c3 3 3 11 0 14M27 15c-3 3-3 11 0 14" stroke="#fff" stroke-width="1.3" fill="none"/>${CT(20, 39, 5.2, 'TSV', '#fff')}`,
-  bbc: c => `<path d="${SHIELD}" fill="${c.c1}"/><path d="${SHIELD_IN}" fill="none" stroke="${c.c2}" stroke-width="1.2"/>
-    <circle cx="20" cy="21" r="9" fill="${c.c2}"/><path d="M11 21h18M20 12v18M14 14.5c2.6 2.6 2.6 10.4 0 13M26 14.5c-2.6 2.6-2.6 10.4 0 13" stroke="${c.c1}" stroke-width="1.2" fill="none"/>${CT(20, 38, 5.2, 'BBC', c.c2)}`,
-  hcf: c => `<path d="${SHIELD}" fill="${c.c1}"/><path d="${SHIELD_IN}" fill="none" stroke="#fff" stroke-width="1.2"/>
-    <path d="M13 9l7 17q1.5 3 4.5 1.5M27 9l-7 17q-1.5 3-4.5 1.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="20" cy="31" r="2.4" fill="#fff"/>${CT(20, 39, 5.2, 'HCF', '#fff')}`,
-  tkh: c => `<circle cx="20" cy="23" r="19" fill="${c.c1}"/><circle cx="20" cy="23" r="16" fill="none" stroke="#fff" stroke-width="1.2"/>
-    <path d="M14 13l6 14q1.2 2.6 3.8 1.3M26 13l-6 14q-1.2 2.6-3.8 1.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="20" cy="31.5" r="2.2" fill="#F2C230"/>${CT(20, 15, 5.6, 'TuS', '#fff')}`
 };
-CREST_ART.svt = CREST_ART.svtt = CREST_ART.svf;
 CREST_ART.gen = c => `<path d="${SHIELD}" fill="${c.c1}"/><path d="${SHIELD_IN}" fill="none" stroke="#fff" stroke-width="1.2"/>${CT(20, 27, c.ab.length > 2 ? 9.5 : 11, c.ab, c.c2)}`;
 const crest = (k, s=28) => `<svg class="crest" width="${s}" height="${Math.round(s*1.15)}" viewBox="0 0 40 46" aria-hidden="true">${(CREST_ART[k] || CREST_ART.gen)(CLUBS[k])}</svg>`;
 
@@ -1732,20 +1694,9 @@ const POSTS = [
    ach:[['bus','Weiteste Auswärtsfahrt deiner Saison'],['trophy','Challenge „Auswärts-Zehner“: 9 von 10']],
    map:11, photos:['ph1'], kudos:41, com:7, likers:['lena','du','mia']},
   {id:'ad', ad:true},
-  {id:'a3', who:'jonas', when:'Freitag, 23:15', place:'Zum Hirschen, Fürth', type:'Konzert', title:'Kellerband, zum dritten Mal dieses Jahr', artist:'keller',
-   desc:'Neues Lied als Zugabe. Saal voll, und der Sound war besser als im Sommer.',
-   match:null, stats:[['Anreise','4,1 km'],['Dauer','2:40 h'],['Zugaben','2']],
-   ach:[['star','Drei Konzerte derselben Band in einem Jahr']],
-   map:7, photos:['ph2'], kudos:18, com:2, likers:['lena','tobi']},
   {id:'e2', ev:{img:'feier', h:'svf', tag:'FAN-EVENT', eyebrow:'SV Frankenhöhe Fans', head:'Weihnachts-<br>feier am Hang',
     d:'Sa, 12. Dez., 18:00 bis 23:00', t:'Weihnachtsfeier der Fans mit Glühwein und Jahresrückblick', org:'SV Frankenhöhe Fans', place:'Sportheim am Hang',
-    int:58, go:41, fr:['lena','tobi','mia'], ctx:['lena','ist interessiert']}},
-  {id:'a4', who:'mia', when:'Samstag, 21:05', place:'Rednitzhalle', type:'Handball', title:'Krimi bis zur letzten Sekunde',
-   desc:'Siebenmeter in der Schlussminute gehalten. Halle stand Kopf.',
-   match:['hsg',29,27,'tvz','Landesliga Nord · 9. Spieltag · 540 Zuschauer'],
-   stats:[['Anreise','8,9 km'],['In der Halle','1:50 h'],['Tore gesehen','56']],
-   ach:[['trophy','Erstes Handballspiel in Stammplatz']],
-   map:19, photos:[], kudos:15, com:1, likers:['jonas']}
+    int:58, go:41, fr:['lena','tobi','mia'], ctx:['lena','ist interessiert']}}
 ];
 const CONVS = [
   {id:'lena', k:'lena', unread:1, msgs:[
@@ -1791,82 +1742,11 @@ const PL = [
   {id:'kraemer', n:'Erik Krämer', club:'tsk', pos:'ST', nr:9, seen:2, pts:45, last:4},
   {id:'arslan', n:'Emre Arslan', club:'asv', pos:'ST', nr:7, seen:3, pts:49, last:6},
   {id:'ziegler', n:'Noah Ziegler', club:'djk', pos:'ST', nr:9, seen:0, pts:58, last:11},
-  {id:'ha0', sp:'handball', n:'Ben Busch', club:'hsg', pos:'AU', nr:84, seen:8, pts:42, last:8},
-  {id:'ha1', sp:'handball', n:'Nico Ritter', club:'hsg', pos:'AU', nr:68, seen:8, pts:35, last:9},
-  {id:'ha2', sp:'handball', n:'Sven Lorenz', club:'tvz', pos:'AU', nr:3, seen:1, pts:47, last:10},
-  {id:'ha3', sp:'handball', n:'Tobias Vogt', club:'tvz', pos:'AU', nr:21, seen:0, pts:38, last:4},
-  {id:'ha4', sp:'handball', n:'Philipp Keller', club:'hsg', pos:'KR', nr:97, seen:8, pts:50, last:10},
-  {id:'ha5', sp:'handball', n:'David Keller', club:'tvz', pos:'KR', nr:72, seen:2, pts:55, last:12},
-  {id:'ha6', sp:'handball', n:'Noah Pfeiffer', club:'tvz', pos:'KR', nr:50, seen:0, pts:25, last:3},
-  {id:'ha7', sp:'handball', n:'Simon Kaiser', club:'hsg', pos:'RU', nr:18, seen:5, pts:25, last:8},
-  {id:'ha8', sp:'handball', n:'Ben Sauer', club:'hsg', pos:'RU', nr:54, seen:7, pts:55, last:3},
-  {id:'ha9', sp:'handball', n:'Ben Voigt', club:'hsg', pos:'RU', nr:63, seen:5, pts:39, last:2},
-  {id:'ha10', sp:'handball', n:'Dominik Ritter', club:'tvz', pos:'RU', nr:89, seen:1, pts:61, last:12},
-  {id:'ha11', sp:'handball', n:'Felix Seidel', club:'tvz', pos:'RU', nr:74, seen:0, pts:54, last:9},
-  {id:'ha12', sp:'handball', n:'Nico Arnold', club:'hsg', pos:'TW', nr:30, seen:6, pts:33, last:9},
-  {id:'ha13', sp:'handball', n:'Tobias Albrecht', club:'tvz', pos:'TW', nr:33, seen:2, pts:56, last:7},
-  {id:'ha14', sp:'handball', n:'Moritz Graf', club:'tvz', pos:'TW', nr:12, seen:0, pts:41, last:1},
-  {id:'ei15', sp:'eishockey', n:'Nico Vogt', club:'ehc', pos:'ST', nr:94, seen:6, pts:55, last:1},
-  {id:'ei16', sp:'eishockey', n:'Marco Vogt', club:'ehc', pos:'ST', nr:79, seen:9, pts:57, last:4},
-  {id:'ei17', sp:'eishockey', n:'Luca Hahn', club:'ehc', pos:'ST', nr:74, seen:7, pts:31, last:3},
-  {id:'ei18', sp:'eishockey', n:'Fabian Kraft', club:'erc', pos:'ST', nr:47, seen:3, pts:45, last:6},
-  {id:'ei19', sp:'eishockey', n:'Dominik Hahn', club:'erc', pos:'ST', nr:42, seen:0, pts:39, last:2},
-  {id:'ei20', sp:'eishockey', n:'Ben Vogt', club:'ehc', pos:'VE', nr:57, seen:6, pts:47, last:3},
-  {id:'ei21', sp:'eishockey', n:'Fabian Keller', club:'ehc', pos:'VE', nr:87, seen:9, pts:39, last:7},
-  {id:'ei22', sp:'eishockey', n:'Ben Winkler', club:'erc', pos:'VE', nr:3, seen:3, pts:46, last:8},
-  {id:'ei23', sp:'eishockey', n:'Sven Arnold', club:'erc', pos:'VE', nr:88, seen:0, pts:39, last:4},
-  {id:'ei24', sp:'eishockey', n:'Felix Haas', club:'ehc', pos:'TW', nr:33, seen:8, pts:27, last:5},
-  {id:'ei25', sp:'eishockey', n:'Jonas Fuchs', club:'erc', pos:'TW', nr:30, seen:2, pts:26, last:7},
-  {id:'ei26', sp:'eishockey', n:'Leon Kraft', club:'erc', pos:'TW', nr:33, seen:0, pts:28, last:6},
-  {id:'ba27', sp:'basketball', n:'Erik Peters', club:'tsb', pos:'FW', nr:22, seen:6, pts:54, last:1},
-  {id:'ba28', sp:'basketball', n:'Finn Brandt', club:'tsb', pos:'FW', nr:96, seen:9, pts:54, last:1},
-  {id:'ba29', sp:'basketball', n:'Paul Peters', club:'bbc', pos:'FW', nr:22, seen:2, pts:47, last:10},
-  {id:'ba30', sp:'basketball', n:'Dominik Busch', club:'bbc', pos:'FW', nr:65, seen:0, pts:61, last:8},
-  {id:'ba31', sp:'basketball', n:'Tim Brandt', club:'tsb', pos:'CE', nr:78, seen:9, pts:41, last:3},
-  {id:'ba32', sp:'basketball', n:'Dominik Winkler', club:'bbc', pos:'CE', nr:51, seen:1, pts:32, last:12},
-  {id:'ba33', sp:'basketball', n:'Lukas Kühn', club:'bbc', pos:'CE', nr:78, seen:0, pts:44, last:11},
-  {id:'ba34', sp:'basketball', n:'Leon Fuchs', club:'tsb', pos:'GU', nr:56, seen:9, pts:40, last:11},
-  {id:'ba35', sp:'basketball', n:'Niklas Möller', club:'tsb', pos:'GU', nr:20, seen:6, pts:33, last:2},
-  {id:'ba36', sp:'basketball', n:'Niklas Seidel', club:'bbc', pos:'GU', nr:5, seen:1, pts:52, last:13},
-  {id:'ba37', sp:'basketball', n:'Elias Vogt', club:'bbc', pos:'GU', nr:18, seen:0, pts:42, last:3},
-  {id:'ho38', sp:'hockey', n:'Tim Sauer', club:'hcf', pos:'ST', nr:53, seen:7, pts:55, last:4},
-  {id:'ho39', sp:'hockey', n:'Max Kraft', club:'hcf', pos:'ST', nr:26, seen:6, pts:48, last:4},
-  {id:'ho40', sp:'hockey', n:'Philipp Winkler', club:'hcf', pos:'ST', nr:7, seen:9, pts:56, last:12},
-  {id:'ho41', sp:'hockey', n:'Dominik Keller', club:'tkh', pos:'ST', nr:52, seen:1, pts:53, last:2},
-  {id:'ho42', sp:'hockey', n:'Luca Kraft', club:'tkh', pos:'ST', nr:94, seen:0, pts:38, last:5},
-  {id:'ho43', sp:'hockey', n:'Philipp Hahn', club:'hcf', pos:'MF', nr:98, seen:7, pts:26, last:4},
-  {id:'ho44', sp:'hockey', n:'Niklas Brandt', club:'hcf', pos:'MF', nr:95, seen:7, pts:42, last:9},
-  {id:'ho45', sp:'hockey', n:'Patrick Sauer', club:'hcf', pos:'MF', nr:76, seen:8, pts:30, last:9},
-  {id:'ho46', sp:'hockey', n:'Max Keller', club:'tkh', pos:'MF', nr:79, seen:3, pts:44, last:9},
-  {id:'ho47', sp:'hockey', n:'Tim Albrecht', club:'tkh', pos:'MF', nr:92, seen:0, pts:57, last:13},
-  {id:'ho48', sp:'hockey', n:'Kevin Ritter', club:'hcf', pos:'ABW', nr:81, seen:5, pts:44, last:4},
-  {id:'ho49', sp:'hockey', n:'Jan Vogt', club:'hcf', pos:'ABW', nr:87, seen:7, pts:50, last:2},
-  {id:'ho50', sp:'hockey', n:'Julian Vogt', club:'hcf', pos:'ABW', nr:83, seen:5, pts:52, last:9},
-  {id:'ho51', sp:'hockey', n:'Max Hofmann', club:'hcf', pos:'ABW', nr:63, seen:8, pts:57, last:9},
-  {id:'ho52', sp:'hockey', n:'Niklas Peters', club:'tkh', pos:'ABW', nr:11, seen:2, pts:38, last:1},
-  {id:'ho53', sp:'hockey', n:'Jonas Voigt', club:'tkh', pos:'ABW', nr:58, seen:0, pts:26, last:4},
-  {id:'ho54', sp:'hockey', n:'Finn Ludwig', club:'hcf', pos:'TW', nr:33, seen:9, pts:51, last:8},
-  {id:'ho55', sp:'hockey', n:'Patrick Lorenz', club:'tkh', pos:'TW', nr:33, seen:2, pts:44, last:8},
-  {id:'ho56', sp:'hockey', n:'Leon Pfeiffer', club:'tkh', pos:'TW', nr:1, seen:0, pts:26, last:8}
 ];
 const PLD = Object.fromEntries(PL.map(x => [x.id, x]));
 const SP = {
   fussball:{n:'Fußball', i:'ball', h:'svf', g:'asv', mid:'m1', lg:'Kreisklasse', venue:'Sportplatz am Hang', time:'Heute · 15:00', ci:'gps', unit:'Tor', pts:1, team:'Elf', def:[2,1], forms:FORM,
     rule:'Wer das Ergebnis genau trifft, bekommt zwei Freikarten fürs nächste Heimspiel.', clock:m => m + "'"},
-  handball:{n:'Handball', i:'hand', h:'hsg', g:'tvz', mid:'m3', lg:'Landesliga Nord', venue:'Rednitzhalle', time:'Heute · 19:30', ci:'qr', unit:'Tor', pts:1, team:'Sieben', def:[28,25], forms:{'6:0':{AU:2, KR:1, RU:3, TW:1}},
-    rule:'Bei 50 Toren ist ein genaues Ergebnis Glückssache: Es zählen Sieger und Tordifferenz.', clock:m => Math.round(m * 2 / 3) + "'"},
-  eishockey:{n:'Eishockey', i:'puck', h:'ehc', g:'erc', mid:'m5', lg:'Bayernliga', venue:'Eisstadion Frankenhöhe', time:'Heute · 19:30', ci:'qr', unit:'Tor', pts:1, team:'Sechs', def:[4,2], forms:{'2-3':{ST:3, VE:2, TW:1}},
-    rule:'Es zählt das Ergebnis nach 60 Minuten, Verlängerung und Penaltys nicht.', clock:m => Math.min(3, 1 + Math.floor(m / 30)) + '. Drittel'},
-  basketball:{n:'Basketball', i:'bball', h:'tsb', g:'bbc', mid:'m6', lg:'Regionalliga Südost', venue:'Dreifachhalle Frankenhöhe', time:'Heute · 18:00', ci:'qr', unit:'Dreier', pts:3, team:'Starting Five', def:[84,79], forms:{'Standard':{FW:2, CE:1, GU:2}},
-    rule:'Genaue Ergebnisse trifft niemand: Es zählen Sieger und Abstand, auf 3 Punkte genau gibt es volle Punktzahl.', clock:m => Math.min(4, 1 + Math.floor(m / 22.5)) + '. Viertel'},
-  hockey:{n:'Hockey', i:'stick', h:'hcf', g:'tkh', mid:'m7', lg:'Oberliga Bayern', venue:'Kunstrasen am Hang', time:'Heute · 14:00', ci:'gps', unit:'Tor', pts:1, team:'Elf', def:[3,2], forms:FORM,
-    rule:'Wer das Ergebnis genau trifft, bekommt einen Hockeyball mit Unterschriften des Teams.', clock:m => Math.min(4, 1 + Math.floor(m / 22.5)) + '. Viertel'},
-  tennis:{n:'Tennis', i:'tennis', h:'svt', g:'tcz', mid:'m8', lg:'Bezirksliga Herren 30', venue:'Tennishalle Frankenhöhe', time:'Heute · 13:00', ci:'qr', unit:'Punkt', pts:1, team:'Mannschaft', def:[5,4], forms:{'Positionen 1–6':{SP:3, BR:3}},
-    rule:'6 Einzel und 3 Doppel, zusammen 9 Punkte. Es zählt der genaue Endstand, zum Beispiel 5:4.', clock:m => m < 60 ? 'Einzel' : 'Doppel',
-    q1:'Ist vor den Doppeln schon ein Einzel entschieden?', q2:'Wer holt den nächsten Punkt?', who:'Wer hat das Match gewonnen?', nob:'Spieler unbekannt'},
-  tischtennis:{n:'Tischtennis', i:'tt', h:'svtt', g:'ttf', mid:'m9', lg:'Bezirksklasse Herren', venue:'Tischtennishalle Frankenhöhe', time:'Heute · 19:45', ci:'qr', unit:'Punkt', pts:1, team:'Sechser', def:[9,6], forms:{'6er':{OP:2, MP:2, UP:2}},
-    rule:'Gespielt wird bis 9 Siege, 8:8 ist ein Unentschieden. Es zählt der genaue Endstand, zum Beispiel 9:6.', clock:m => 'Spiel ' + Math.min(16, 1 + Math.floor(m / 6)),
-    q1:'Fällt in den ersten Spielen ein Punkt?', q2:'Wer holt den nächsten Punkt?', who:'Wer hat das Spiel gewonnen?', nob:'Spieler unbekannt'}
 };
 const sp = () => SP[S.sport];
 const sdsList = () => S.sport === 'fussball' ? [['Wenzel','Sturm, Nr. 9',31],['Brandl','Mittelfeld, Nr. 10',18],['Yilmaz','Abwehr, Nr. 4',12],['Lang','Tor, Nr. 1',9]]
@@ -1878,7 +1758,7 @@ function elfFor(k){
     for (let i = 0; i < f[pos]; i++) if (pool[i] && !(r === 0 && i === f[pos] - 1)) slots[pos + i] = pool[i].id; });
   return {form, cap:Object.values(slots)[0] || null, pick:null, slots};
 }
-const RND = {fussball:[0,3], handball:[22,33], eishockey:[0,5], basketball:[68,96], hockey:[0,4], tennis:[2,7], tischtennis:[4,9]};
+const RND = {fussball:[0,3]};
 // ponytail: gleichverteilt im typischen Bereich; Gewichtung nach Heimvorteil, wenn Zufallstipps zu oft danebenliegen
 const rndTip = (k = S.sport) => { const [a, b] = RND[k], r = () => a + Math.floor(Math.random() * (b - a + 1)), t = [r(), r()];
   if (k === 'basketball' && t[0] === t[1]) t[0]++; return t; };
@@ -1893,36 +1773,19 @@ const GDUEL = {elf:[54,49], tipp:[18,21], tour:[31,24], gesamt:[103,94]};
 const TOUR_14 = [['Check-in Heimspiel am Hang',10],['Derby gegen Kieferngrund',5],['Bei Regen dabei',3],['Mit Kai zusammen eingecheckt',4]];
 const TM = [
   {id:'m1', h:'svf', g:'asv', l:'Kreisklasse · So, 15:00', q:58},
-  {id:'m2', h:'tsk', g:'djk', l:'Kreisklasse · So, 14:30', q:49},
-  {id:'m3', sp:'handball', h:'hsg', g:'tvz', l:'Landesliga Nord · Sa, 19:30', q:61},
-  {id:'m5', sp:'eishockey', h:'ehc', g:'erc', l:'Bayernliga · Fr, 19:30', q:55},
-  {id:'m6', sp:'basketball', h:'tsb', g:'bbc', l:'Regionalliga Südost · Sa, 18:00', q:63},
-  {id:'m7', sp:'hockey', h:'hcf', g:'tkh', l:'Oberliga Bayern · So, 14:00', q:52},
-  {id:'m8', sp:'tennis', h:'svt', g:'tcz', l:'Bezirksliga Herren 30 · Sa, 13:00', q:50},
-  {id:'m9', sp:'tischtennis', h:'svtt', g:'ttf', l:'Bezirksklasse Herren · Fr, 19:45', q:48}];
+  {id:'m2', h:'tsk', g:'djk', l:'Kreisklasse · So, 14:30', q:49}];
 const tmS = () => TM.filter(m => (m.sp || 'fussball') === S.sport);
-const LAST = [['svf','tsk',3,1,[2,0],false],['asv','djk',1,1,[2,1],false],['hsg','tvz',29,27,[26,25],true]];
+const LAST = [['svf','tsk',3,1,[2,0],false],['asv','djk',1,1,[2,1],false]];
 /* ---------- Ligen ---------- */
 // Weitere Vereine je Liga; Kürzel aus den Großbuchstaben des Vorsatzes und dem Ortsanfang
-const LGX = {fussball:'FC Weihersdorf|SpVgg Mooshof|SG Lindenau|TSV Hasenbühl|SV Eichenried|FSV Steinbach',
-  handball:'HC Mühlbach|TS Altenfurt|HG Birkenau|TV Eichenried|SG Weidenau|HSC Lindhof|TuS Hainfeld|MTV Sonnenberg',
-  eishockey:'EV Hohenstein|EC Steinach|ESV Fichtelau|EV Wiesental|ESC Rabenau|EHC Birkenfeld|ERV Tannau|SC Eisgrund',
-  basketball:'TG Weidenau|BC Lindhof|SG Sonnenberg|TB Hainfeld|BBC Altenfurt|TSV Mooshof|MTV Steinbach|Baskets Rabenau',
-  hockey:'HG Grünwalde|THC Auental|TuS Lerchenfeld|SC Hochfeld|HC Rabenau|TG Eichenried|MHC Tannau|ESV Weidenau',
-  tennis:'TC Weihersdorf|TSV Mooshof|TC Lindenau|TV Hasenbühl|TC Eichenried|SC Steinbach|TC Sonnenberg|TSG Altenfurt',
-  tischtennis:'TTC Weihersdorf|TSV Lindenau|TTV Hainfeld|SpVgg Mooshof|TTC Birkenau|DJK Steinbach|TV Sonnenberg|TTF Rabenau'};
+const LGX = {fussball:'FC Weihersdorf|SpVgg Mooshof|SG Lindenau|TSV Hasenbühl|SV Eichenried|FSV Steinbach'};
 const LGC = ['#2E6B30','#C8102E','#1C3F94','#7A1F3D','#0E7C7B','#3B3B3B','#D97706','#5B21B6'];
 Object.entries(LGX).forEach(([k, v]) => v.split('|').forEach((n, i) => { const [pre, town] = n.split(' ');
   CLUBS[k.slice(0, 2) + (i + 1)] = {n, s:n, ab:(pre.replace(/[^A-Z]/g, '') + town[0]).slice(0, 3), c1:LGC[i], c2:'#FFFFFF'}; }));
 // t: Reihenfolge fürs Kreisverfahren, ord: Runde je Spieltag (so gesucht, dass Spieltag 14 und 15 zu den Demo-Spielen passen)
 const LG = {
-  fussball:{t:['asv','djk','fu6','fu4','tsk','fu1','fu2','svf','fu5','fu3'], ord:[0,3,4,5,8,2,1,6,7], rg:[0,4], p:1.15, win:3, day:'So', tm:['15:00','14:30','15:00','15:00','15:00'], lab:'Torjäger', u:'Tore'},
-  handball:{t:['ha6','ha1','ha8','hsg','ha2','tvz','ha7','ha4','ha3','ha5'], ord:[0,1,2,3,4,5,6,7,8], rg:[22,34], p:1, win:2, day:'Sa', tm:['19:30','18:00','19:00','20:00','19:30'], lab:'Torschützen', u:'Tore'},
-  eishockey:{t:['ei2','ei5','ehc','ei3','ei4','ei8','erc','ei1','ei6','ei7'], ord:[0,1,2,3,4,5,6,7,8], rg:[0,6], p:1.3, win:3, day:'Fr', tm:['19:30','20:00','19:30','20:00','19:30'], lab:'Torjäger', u:'Tore'},
-  basketball:{t:['ba1','tsb','ba6','ba4','ba2','ba7','ba3','bbc','ba8','ba5'], ord:[0,1,2,3,4,5,6,7,8], rg:[66,98], p:1, win:2, day:'Sa', tm:['18:00','19:30','18:00','20:00','19:00'], lab:'Topscorer', u:'Punkte'},
-  hockey:{t:['ho4','ho5','hcf','ho6','ho2','ho8','tkh','ho1','ho7','ho3'], ord:[0,1,2,3,4,5,6,7,8], rg:[0,5], p:1.4, win:3, day:'So', tm:['14:00','12:00','14:00','13:00','15:00'], lab:'Torjäger', u:'Tore'},
-  tennis:{t:['te4','te5','svt','te6','te2','te8','tcz','te1','te7','te3'], ord:[0,1,2,3,4,5,6,7,8], rg:[0,9], p:1, win:2, day:'Sa', tm:['13:00','13:00','14:00','13:00','12:00'], lab:'Einzelbilanz', u:'Siege', col:'Matches'},
-  tischtennis:{t:['ti4','ti5','svtt','ti6','ti2','ti8','ttf','ti1','ti7','ti3'], ord:[0,1,2,3,4,5,6,7,8], rg:[0,9], p:1, win:2, day:'Fr', tm:['19:45','20:00','19:30','19:45','20:00'], lab:'Einzelbilanz', u:'Siege', col:'Spiele'}};
+  fussball:{t:['asv','djk','fu6','fu4','tsk','fu1','fu2','svf','fu5','fu3'], ord:[0,3,4,5,8,2,1,6,7], rg:[0,4], p:1.15, win:3, day:'So', tm:['15:00','14:30','15:00','15:00','15:00'], lab:'Torjäger', u:'Tore'}
+};
 const LG_MD = 15, LG_LAST = 18;  // aktueller Spieltag; 10 Vereine, Hin- und Rückrunde
 const LG_ST = {svf:.78, tsk:.7, asv:.6, djk:.45, hsg:.7, tvz:.55, ehc:.62, erc:.55, tsb:.8, bbc:.6, hcf:.66, tkh:.6, svt:.72, tcz:.6, svtt:.72, ttf:.58};
 const hsh = t => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
@@ -1930,7 +1793,7 @@ const lgSt = k => LG_ST[k] ?? .15 + .7 * hsh(k);
 function lgFix(k, m){ const L = LG[k], n = L.t.length, a = L.t.slice(), r0 = L.ord[(m - 1) % (n - 1)], back = m > n - 1;
   for (let i = 0; i < r0; i++) a.splice(1, 0, a.pop());
   return Array.from({length:n / 2}, (_, i) => { let h = a[i], g = a[n - 1 - i]; if (i === 0 && r0 % 2) [h, g] = [g, h]; if (back) [h, g] = [g, h]; return [h, g]; }); }
-const LG_FIX = {fussball:{'14:svf-tsk':[3,1]}, handball:{}};
+const LG_FIX = {fussball:{'14:svf-tsk':[3,1]}};
 function lgRes(k, m, h, g){ const f = LG_FIX[k] && LG_FIX[k][`${m}:${h}-${g}`]; if (f) return f;
   const L = LG[k], [lo, hi] = L.rg, x = (a, b, side) => Math.max(0, Math.min(.999, .45 + .4 * (lgSt(a) - lgSt(b)) + .55 * (hsh(k + m + a + side) - .5) + (side === 'h' ? .06 : 0)));
   let a = Math.min(hi, lo + Math.floor((hi - lo + 1) * x(h, g, 'h') ** L.p)), b = Math.min(hi, lo + Math.floor((hi - lo + 1) * x(g, h, 'g') ** L.p));
@@ -1939,8 +1802,7 @@ function lgRes(k, m, h, g){ const f = LG_FIX[k] && LG_FIX[k][`${m}:${h}-${g}`]; 
   if (k === 'tischtennis'){ if (a === b){ const r = hsh(k + m + h + g); if (r < .15) a = b = 8; else if (r < .6) a++; else b++; } if (a === b) a = b = 8; else if (a > b){ a = 9; b = Math.min(7, b + 2); } else { b = 9; a = Math.min(7, a + 2); } }
   return [a, b]; }
 // Demo-Spiele vom letzten Spieltag (Tipps, Fan-Tour) passen zum Spielplan
-(() => { const f = lgFix('fussball', 14).find(x => x.includes('asv')); LAST[1][0] = f[0]; LAST[1][1] = f[1]; LG_FIX.fussball[`14:${f[0]}-${f[1]}`] = [1,1];
-  const h = lgFix('handball', 14).find(x => x[0] === 'hsg'); LAST[2][1] = h[1]; LG_FIX.handball[`14:hsg-${h[1]}`] = [29,27]; })();
+(() => { const f = lgFix('fussball', 14).find(x => x.includes('asv')); LAST[1][0] = f[0]; LAST[1][1] = f[1]; LG_FIX.fussball[`14:${f[0]}-${f[1]}`] = [1,1]; })();
 function lgTable(k){
   const T = Object.fromEntries(LG[k].t.map(c => [c, {k:c, sp:0, w:0, d:0, l:0, gf:0, ga:0, p:0}]));
   for (let m = 1; m < LG_MD; m++) lgFix(k, m).forEach(([h, g]) => { const [a, b] = lgRes(k, m, h, g);
@@ -1962,36 +1824,27 @@ function lgScorers(k){
       return x ? {n:x.n, id:x.id, c:r.k, g} : {n:nm(r.k + i), c:r.k, g}; }); })
     .sort((a, b) => b.g - a.g).slice(0, 10); }
 const EV_SUGG = [
-  {id:'s1', ev:{img:'halle', h:'hsg', g:'tvz', tag:'HANDBALL', eyebrow:'Landesliga Nord', head:'Derby in der Halle', why:'Mia geht hin',
-    d:'Sa, 28. Nov., 19:30', t:'HSG Rednitztal gegen TV Zirndorf', place:'Rednitzhalle', int:97, go:51, fr:['mia']}},
+  {id:'s1', ev:{img:'sonntag', h:'svf', g:'asv', tag:'2. MANNSCHAFT', eyebrow:'A-Klasse', head:'Vorspiel<br>am Hang', why:'Kai geht hin',
+    d:'So, 29. Nov., 13:00', t:'SV Frankenhöhe II gegen ASV Kleinreuth II', place:'Sportplatz am Hang', int:38, go:22, fr:['kai']}},
   {id:'s2', ev:{img:'sonntag', h:'tsk', g:'djk', tag:'KREISLIGA A', eyebrow:'Kreisklasse', head:'Sonntags-<br>spiel', why:'6,8 km von dir',
     d:'So, 29. Nov., 14:30', t:'TSV Kieferngrund gegen DJK Wolfsbach', place:'Am Kiefernwald', int:42, go:18, fr:[]}},
   {id:'s3', ev:{img:'halle', h:'svf', tag:'JUGEND', eyebrow:'SV Frankenhöhe', head:'Hallen-<br>turnier', why:'Weil du dem SV folgst',
     d:'Sa, 19. Dez., 10:00 bis 17:00', t:'Hallenturnier der D-Jugend mit acht Teams', place:'Schulturnhalle Frankenhöhe', int:33, go:12, fr:['kai']}}
 ];
 const EVENTS = [
-  {d:'SO', n:'29', t:'SV Frankenhöhe – ASV Kleinreuth', s:'Kreisklasse · 15:00 · Sportplatz am Hang', km:'0,4 km', f:'Fußball', fr:['lena','tobi','kai']},
-  {d:'SA', n:'28', t:'HSG Rednitztal – TV Zirndorf', s:'Landesliga Nord · 19:30 · Rednitzhalle', km:'8,9 km', f:'Handball', fr:['mia']},
-  {d:'SA', n:'28', t:'Kellerband, Wintershow', s:'Konzert · 21:00 · Zum Hirschen, Fürth', km:'4,1 km', f:'Konzert', fr:['jonas','lena']},
+  {d:'SO', n:'29', t:'SV Frankenhöhe – ASV Kleinreuth', s:'Kreisklasse · 15:00 · Sportplatz am Hang', km:'0,4 km', f:'Fußball', tm:'1', fr:['lena','tobi','kai']},
+  {d:'SO', n:'29', t:'SV Frankenhöhe II – ASV Kleinreuth II', s:'A-Klasse · 13:00 · Sportplatz am Hang', km:'0,4 km', f:'Fußball', tm:'2', fr:['kai']},
   {d:'SO', n:'29', t:'TSV Kieferngrund – DJK Wolfsbach', s:'Kreisklasse · 14:30 · Am Kiefernwald', km:'6,8 km', f:'Fußball', fr:[]},
+  {d:'SO', n:'29', t:'SV Frankenhöhe U19 – ASV Kleinreuth U19', s:'A-Jugend Kreisliga · 10:30 · Kunstrasen am Hang', km:'0,5 km', f:'Fußball', tm:'a', fr:['nina']},
+  {d:'SA', n:'28', t:'SV Frankenhöhe U15 – TSV Kieferngrund U15', s:'C-Jugend Kreisliga · 11:00 · Kunstrasen am Hang', km:'0,5 km', f:'Fußball', tm:'c', fr:['ines']},
+  {d:'SA', n:'28', t:'DJK Wolfsbach II – TSV Kieferngrund II', s:'A-Klasse · 14:00 · Am Wolfsbach', km:'7,9 km', f:'Fußball', fr:[]},
   {d:'FR', n:'04', t:'ASV Kleinreuth – TSV Kieferngrund', s:'Flutlichtspiel · 19:00 · Waldstadion', km:'31,5 km', f:'Fußball', fr:['tobi']},
-  {d:'FR', n:'27', t:'EHC Frankenhöhe – ERC Kleinreuth', s:'Bayernliga · 19:30 · Eisstadion Frankenhöhe', km:'1,6 km', f:'Eishockey', fr:['kai']},
-  {d:'SA', n:'28', t:'TSV Baskets – BBC Rednitztal', s:'Regionalliga Südost · 18:00 · Dreifachhalle Frankenhöhe', km:'0,9 km', f:'Basketball', fr:[]},
-  {d:'SO', n:'29', t:'HC Frankenhöhe – TuS Kleinreuth', s:'Oberliga Bayern · 14:00 · Kunstrasen am Hang', km:'0,5 km', f:'Hockey', fr:['mia']},
-  {d:'SA', n:'28', t:'SV Frankenhöhe – TC Rot-Weiß Zirndorf', s:'Bezirksliga Herren 30 · 13:00 · Tennishalle Frankenhöhe', km:'0,7 km', f:'Tennis', fr:['kai']},
-  {d:'SO', n:'29', t:'TC Lindenau – TSV Mooshof', s:'Bezirksliga Herren 30 · 12:00 · Tennishalle Lindenau', km:'9,4 km', f:'Tennis', fr:[]},
-  {d:'FR', n:'27', t:'SV Frankenhöhe – TTC Fürth-Süd', s:'Bezirksklasse Herren · 19:45 · Tischtennishalle Frankenhöhe', km:'0,6 km', f:'Tischtennis', fr:['tobi']},
-  {d:'SA', n:'28', t:'TTV Hainfeld – DJK Steinbach', s:'Bezirksklasse Herren · 18:00 · Turnhalle Hainfeld', km:'12,8 km', f:'Tischtennis', fr:[]}
+  {d:'SA', n:'05', t:'SV Frankenhöhe U11 – DJK Wolfsbach U11', s:'E-Jugend Kreisgruppe · 10:00 · Kunstrasen am Hang', km:'0,5 km', f:'Fußball', tm:'e', fr:['kai']},
+  {d:'SA', n:'05', t:'TSV Kieferngrund U15 – SV Frankenhöhe U15', s:'C-Jugend Kreisliga · 11:30 · Am Kiefernwald', km:'6,8 km', f:'Fußball', tm:'c', fr:[]},
+  {d:'SO', n:'06', t:'ASV Kleinreuth II – SV Frankenhöhe II', s:'A-Klasse · 12:45 · Waldstadion', km:'31,5 km', f:'Fußball', tm:'2', fr:['tobi']}
 ];
 
 /* ---------- Zustand ---------- */
-[['tennis','svt','Markus Seidl|Andreas Pohl|Stefan Brückner|Thomas Wirth|Christian Lehner|Matthias Gärtner|Oliver Danzer|Jens Hümmer','SP SP SP BR BR BR BR BR'],
- ['tennis','tcz','Ralf Kestler|Peter Ulrich|Holger Rauscher|Dirk Mayer|Uwe Sperber|Sascha Kolb','SP SP SP BR BR BR'],
- ['tischtennis','svtt','Benedikt Ott|Lars Fröhlich|Robert Hagen|Nico Sauer|Patrick Eder|Timo Lindner|Erik Reuter|Simon Pabst','OP OP MP MP UP UP UP UP'],
- ['tischtennis','ttf','Henrik Bauer|Dennis Wolf|Marcel Huber|Yannick Schell|Volker Endres|Daniel Prell','OP OP MP MP UP UP']]
-  .forEach(([k, c, ns, ps]) => ns.split('|').forEach((n, i) => { const home = c.startsWith('sv'),
-    x = {id:c + i, sp:k, n, club:c, pos:ps.split(' ')[i], nr:i + 1, seen:home ? 3 + Math.floor(hsh(n) * 7) : Math.floor(hsh(n) * 3), pts:30 + Math.floor(hsh(n + 'p') * 30), last:Math.floor(hsh(n + 'l') * 10)};
-    PL.push(x); PLD[x.id] = x; }));
 const VN = 'Moritz|Jakob|Simon|Tobias|Daniel|Florian|Marco|Kilian|Robin|Valentin|Johannes|Matteo'.split('|'),
   NN = 'Brehm|Dietz|Gräf|Kunz|Lutz|Pfister|Rösch|Seitz|Thoma|Wendl|Zink|Heller|Pöhlmann|Schuster'.split('|');
 const AUFST = {};
@@ -2009,13 +1862,13 @@ TM.forEach(m => { const k = m.sp || 'fussball', f = Object.values(SP[k].forms)[0
 const aufstM = id => TM.find(m => Object.values(AUFST[m.id]).some(l => l.includes(id)));
 // Registrierung vorerst aus: Die App startet direkt mit dem Demo-Konto. Auf true setzen, dann kommt wieder zuerst der Startbildschirm.
 const REG_AKTIV = false;
-const DEMO_KONTO = {vorname:'Alex', nachname:'Rauh', handle:'alex.am.hang', email:'alex.rauh@example.test', jahr:'1991', plz:'', ort:'Frankenhöhe', sport:['fussball','handball'], kuenstler:['Kellerband'], rollen:['fan'], sicht:'oeffentlich', eltern:false, standort:true, news:true, agb:'2026-12', angelegt:'2025-08-02T18:00:00.000Z'};
-const LV0 = {spieler:['wenzel','lang'], band:['keller','flut']};
-const PF0 = {cov:'stadion', col:'', satz:'Seit der E-Jugend am Hang. Bratwurst mit Senf, nie mit Ketchup.', sp:'wenzel', band:'keller', vit:['t0','tipp-rank']};
-const S = {ort:null, tips:{}, fc:{}, vg:{}, solo:{}, bud:{}, sda:{}, rate:{}, postTkt:null, postAud:'Alle', tktWeg:{}, vvA:{}, kaTab:'sticker', konto:null, altKonto:null, loginOpen:false, regVia:null, regOpen:false, regEdit:false, regDel:false, cmOpen:{}, kudos:{}, mine:null, sk:null, cAuto:'voll', cAutoOk:false, filter:'Alle', joined:{nov:true, friend:false, away:true}, follow:{hsg:true}, clubSel:'svf', evCi:{}, elfMode:'punkt', leg:[0,1,2,3,4,7], legPick:null, pfAll:{}, albTab:'sticker', sdsOn:true, chatF:'alle', role:'admin', clubFol:false, skDon:true, antrTab:'freunde', fReq:{nina:'in', paul:'in', ines:'in', mia:'out'}, arenaK:null, arenaCat:null, wx:{spieler:{st:'zu', liga:'Kreisliga', km:'30', ab:'Sommer 2027', f:'Mittelfeld'}, trainer:{st:'zu', liga:'Kreisklasse', km:'30', ab:'Sommer 2027', f:'Herren'}}, lfForm:null, erfForm:null, lfN:3,
+const DEMO_KONTO = {vorname:'Alex', nachname:'Rauh', handle:'alex.am.hang', email:'alex.rauh@example.test', jahr:'1991', plz:'', ort:'Frankenhöhe', sport:['fussball'], kuenstler:[], rollen:['fan'], sicht:'oeffentlich', eltern:false, standort:true, news:true, agb:'2026-12', angelegt:'2025-08-02T18:00:00.000Z'};
+const LV0 = {spieler:['wenzel','lang'], band:[]};
+const PF0 = {cov:'stadion', col:'', satz:'Seit der E-Jugend am Hang. Bratwurst mit Senf, nie mit Ketchup.', sp:'wenzel', band:'', vit:['t0','tipp-rank']};
+const S = {ort:null, tips:{}, fc:{}, vg:{}, solo:{}, bud:{}, sda:{}, rate:{}, postTkt:null, postAud:'Alle', tktWeg:{}, vvA:{}, kaTab:'sticker', konto:null, altKonto:null, loginOpen:false, regVia:null, regOpen:false, regEdit:false, regDel:false, cmOpen:{}, kudos:{}, mine:null, sk:null, cAuto:'voll', cAutoOk:false, filter:'Alle', joined:{nov:true, friend:false, away:true}, follow:{}, clubSel:'svf', team:'1', evCi:{}, elfMode:'punkt', leg:[0,1,2,3,4,7], legPick:null, pfAll:{}, albTab:'sticker', sdsOn:true, chatF:'alle', role:'admin', clubFol:false, skDon:true, antrTab:'freunde', fReq:{nina:'in', paul:'in', ines:'in', mia:'out'}, arenaK:null, arenaCat:null, wx:{spieler:{st:'zu', liga:'Kreisliga', km:'30', ab:'Sommer 2027', f:'Mittelfeld'}, trainer:{st:'zu', liga:'Kreisklasse', km:'30', ab:'Sommer 2027', f:'Herren'}}, lfForm:null, erfForm:null, lfN:3,
   lauf:[{id:'l1', r:'spieler', club:'TSV Kieferngrund', team:'Jugend und 1. Mannschaft', von:2007, bis:2015}, {id:'l2', r:'spieler', club:'SV Frankenhöhe 1920', team:'2. Mannschaft', von:2015, bis:2019}],
   erf:[{t:'Meister', st:'l1', y:2012}, {t:'Torschützenkönig', st:'l1', y:2013}, {t:'Aufstieg', st:'l2', y:2017}], kelf:{}, kelfPick:null, kev:null, bingo:{}, tblL:'freunde', usug:{}, usI:0, polls:[], pollTpl:'tor', pollForm:false, spon:'brunner', sponFmt:'anim', sponAt:{spiel:1, wand:1, chat:1, feed:1}, trainer:null, trZu:{}, carTab:'saison', grz:null, tip:null, vote:null, replies:0,
-  evt:{}, sort:'top', sport:'fussball', elfs:{}, reports:[], reporter:0, mode:(() => { try { return localStorage.getItem('stp-mode') || 'gross'; } catch (e){ return 'gross'; } })(), theme:(() => { try { return localStorage.getItem('stp-theme') || 'hell'; } catch (e){ return 'hell'; } })(), clubC:(() => { try { const v = localStorage.getItem('stp-club'); return v == null ? 'svf' : v; } catch (e){ return 'svf'; } })(), auto:{aufst:true, tor:true, grafik:true, sds:false, tipps:true}, chan:{ig:true, fb:true, wa:false, web:true}, heftUp:'', ivq:[], ivv:{}, spAmt:10, donated:0, sheet:null, comments:{}, q:'', qf:'Alles', seenNotif:false, gImg:'fanblock', cart:0, cartSum:0, shopView:'fan', shopProds:{schal:true, shirt:true, tasse:true, muetze:false}, margin:5, shopLive:false, game:'elf', ligaTab:'ligen', ligaL:'freunde', tips:{}, story:null, alb:{}, albPage:'kreis', albTeam:'svf', lastPl:null, helf:{}, pushAud:'alle', pushes:[], claimClub:'svf', duels:[{id:'d1', who:'tobi', kind:'tipp', sp:'fussball', st:'run', stake:1}, {id:'d2', who:'flo', kind:'nx', sp:'fussball', st:'in', stake:1}, {id:'d3', who:'jonas', kind:'nx', sp:'fussball', konz:'keller', cd:'2026-11-28', st:'in', stake:2}], dBil:{tobi:[4,1,2], lena:[2,0,1], flo:[1,0,2]}, nxW:0, duelN:3, ld:null, lgSp:null, lgTab:'tab', lgMd:15, artist:'keller', cTab:'tour', goC:{}, claims:{lang:'ok', brandl:'ok', wenzel:'ok', yilmaz:'ok', frank:'ok', vogel:'ok', dorn:'req', huber:'req'}, away:'a1', rideReq:{}, myRide:{}, seek:{}, rSeats:3, rCost:3, randT:{}, autoTip:false, clubAbt:'alle', joker:null, gInv:{}, grp:null, grpInv:false,
+  evt:{}, sort:'top', sport:'fussball', elfs:{}, reports:[], reporter:0, mode:(() => { try { return localStorage.getItem('stp-mode') || 'gross'; } catch (e){ return 'gross'; } })(), theme:(() => { try { return localStorage.getItem('stp-theme') || 'hell'; } catch (e){ return 'hell'; } })(), clubC:(() => { try { const v = localStorage.getItem('stp-club'); return v == null ? 'svf' : v; } catch (e){ return 'svf'; } })(), auto:{aufst:true, tor:true, grafik:true, sds:false, tipps:true}, chan:{ig:true, fb:true, wa:false, web:true}, heftUp:'', ivq:[], ivv:{}, spAmt:10, donated:0, sheet:null, comments:{}, q:'', qf:'Alles', seenNotif:false, gImg:'fanblock', cart:0, cartSum:0, shopView:'fan', shopProds:{schal:true, shirt:true, tasse:true, muetze:false}, margin:5, shopLive:false, game:'elf', ligaTab:'ligen', ligaL:'freunde', tips:{}, story:null, alb:{}, albPage:'kreis', albTeam:'svf', lastPl:null, helf:{}, pushAud:'alle', pushes:[], claimClub:'svf', duels:[{id:'d1', who:'tobi', kind:'tipp', sp:'fussball', st:'run', stake:1}, {id:'d2', who:'flo', kind:'nx', sp:'fussball', st:'in', stake:1}], dBil:{tobi:[4,1,2], lena:[2,0,1], flo:[1,0,2]}, nxW:0, duelN:3, ld:null, lgSp:null, lgTab:'tab', lgMd:15, artist:'keller', cTab:'tour', goC:{}, claims:{lang:'ok', brandl:'ok', wenzel:'ok', yilmaz:'ok', frank:'ok', vogel:'ok', dorn:'req', huber:'req'}, away:'a1', rideReq:{}, myRide:{}, seek:{}, rSeats:3, rCost:3, randT:{}, autoTip:false, clubAbt:'alle', joker:null, gInv:{}, grp:null, grpInv:false,
   elf:{form:'4-3-3', cap:'wenzel', pick:null, slots:{TW0:'lang', ABW0:'yilmaz', ABW1:'becker', ABW2:'vogel', MF0:'brandl', MF1:'wolf', MF2:'simon', ST0:'wenzel', ST1:'arslan'}}, conv:null, inboxF:'Alle', inboxQ:'', typing:null, profTab:'fan', player:null, playerForm:false, playerOk:false,
   posts:[], tvMd:14, live:(() => { try { return {...LV0, ...JSON.parse(localStorage.getItem('stp-live') || '{}')}; } catch (e){ return {...LV0}; } })(), asks:{}, pf:(() => { try { return {...PF0, ...JSON.parse(localStorage.getItem('stp-pf') || '{}')}; } catch (e){ return {...PF0}; } })(), postTags:[], postPoll:false, postArena:null, asked:{}, rlSel:[],
   hst:[{id:'h1', d:'So, 8. Nov.', g:'gegen DJK Wolfsbach', n:'Kasse', h:2, st:'ok', by:'lena'}, {id:'h2', d:'So, 22. Nov.', g:'gegen ASV Kleinreuth', n:'Grill', h:3, st:'ok', by:'tobi'},
@@ -2030,6 +1883,7 @@ const S = {ort:null, tips:{}, fc:{}, vg:{}, solo:{}, bud:{}, sda:{}, rate:{}, po
     ['flo','asv',false,'Abwarten. Am Ende zählt das Ergebnis, nicht die Zahl der Bratwürste.','14:49'],
     ['$','lena',5,'bier',.57,'14:50']
   ], csug:{}, csTxt:{}, csEdit:null, csChat:{}, wandI:0, csDest:{tipps:{feed:1, social:1, wand:1, chat:1}, tor:{feed:1, social:1, wand:1, chat:1}, foto:{feed:1, social:1, wand:1}, sds:{feed:1, social:1, wand:1, chat:1}, duell:{wand:1, chat:1}, kasse:{wand:1, chat:1}}, kasse:'bier', kHave:{bier:34, kasse:120, jugend:40}, kBy:{bier:7, kasse:18, jugend:6}, kGives:0};
+try { const x = JSON.parse(localStorage.getItem('stp-duel')); if (x){ S.dBil = x.bil; S.nxW = x.nxW; S.duelN = Math.max(S.duelN, x.n); x.done.forEach(d => { const i = S.duels.findIndex(y => y.id === d.id); if (i >= 0) S.duels[i] = d; else S.duels.push(d); }); } } catch (e){}
 const REPLIES = [['flo','asv',false,'Mal sehen, ob ihr nach dem Spiel auch noch so laut seid.'],['lena','svf',true,'Genau so! Komm rüber zu Block B.'],['sven','asv',false,'Bus ist angekommen. Jetzt wird das Duell spannend.']];
 const PLAYERS = [['Wenzel','Sturm, Nr. 9',31],['Brandl','Mittelfeld, Nr. 10',18],['Yilmaz','Abwehr, Nr. 4',12],['Hoffmann','Tor, Nr. 1',9]];
 const R = {st:'idle', min:0, h:0, g:0, ev:[], ph:0, iv:null};
@@ -2202,17 +2056,14 @@ function beitraegeScreen(){
   return `<div class="stack"><p class="sub pad" style="margin-top:4px">Beiträge von Fans, Vereinen und Gruppen, die neuesten zuerst</p>${S.posts.map(textCard).join('')}${own}${POSTS.filter(p => !p.ev && !p.ad).map(postCard).join('')}</div>`;
 }
 /* ---------- Gruppen ---------- */
-const GIMG = [['fanblock','Fanblock'],['bus','Auswärtsbus'],['flutlicht','Flutlicht'],['sonntag','Sportplatz'],['halle','Halle'],['feier','Feier'],['regen','Regenspiel'],['konzert','Konzert']];
+const GIMG = [['fanblock','Fanblock'],['bus','Auswärtsbus'],['flutlicht','Flutlicht'],['sonntag','Sportplatz'],['halle','Halle'],['feier','Feier'],['regen','Regenspiel']];
 const TYPEIMG = {'Fans eines Vereins':'fanblock', 'Auswärtsfahrten':'bus', 'Tipprunde':'flutlicht', 'Groundhopping':'sonntag', 'Sonstiges':'feier'};
 const grpImg = g => g.img || TYPEIMG[g.type] || 'fanblock';
 const gthumb = g => `<span class="gpic ph-g scn-${grpImg(g)}" aria-hidden="true"></span>`;
 const kDates = () => Object.entries(ARTISTS).flatMap(([k, a]) => a.dates.filter(d => d[0] >= C_TODAY).map(d => ({k, a, d, id:k + '|' + d[0]})));
 const tktOf = t => kDates().find(x => x.id === t.id);
 // Demo-Beiträge in Gruppen
-const GRP_POSTS = [
-  {id:'gt1', grp:'g:konzert', who:'ines', when:'Vor 2 Std.', text:'Ich schaffe es am 12. Dezember doch nicht. Mein Ticket geht zum Originalpreis weg, Übergabe gern in Fürth.', tkt:{art:'biete', id:'keller|2026-12-12', n:1}},
-  {id:'gt2', grp:'g:konzert', who:'jonas', when:'Gestern', text:'München ist ausverkauft. Falls jemand doch nicht kann: Ich suche zwei Karten.', tkt:{art:'suche', id:'keller|2027-01-22', n:2}},
-  {id:'gt3', grp:'g:konzert', who:'nina', when:'Vor 3 Tagen', text:'Wer fährt am 13. Februar nach Erlangen? Ich hätte noch zwei Plätze im Auto.'}];
+const GRP_POSTS = [];
 function tktBox(t, who, pid){
   const x = tktOf(t); if (!x) return '';
   const weg = S.tktWeg[pid];
@@ -2325,10 +2176,9 @@ function rankCard(){
   const G = [...(big() ? [[topSpiel() + ' · Fußball', s_.elf, 'elf']] : []), ['Tippspiel', s_.tipp, 'tipp']];
   return `<section class="card pad"><p class="eyebrow">Punkte und Ranking · Saison 2026/27</p>
     <div class="tot">${R.map(([l, r, n]) => `<div><span>${l}</span><b>${de(r)}.</b><span>von ${de(n)}</span></div>`).join('')}<div><span>Punkte gesamt</span><b>${de(gval(s_, 'gesamt', 0))}</b><span>+${gval(s_, 'gesamt', 1)} am 14. Spieltag</span></div></div>
-    <div class="rk-l">${[...G.map(([l, v, g]) => [l, de(v[0]), `Platz ${de(KREIS_DU[g])} im Kreis Franken`]),
-      ['Konzert-Top-Elf', kElfN() ? de(kElfPts()) : '–', kElfN() ? `Platz ${de(kElfRank())} von ${de(kFans())} Konzertfans` : 'Noch keine Elf aufgestellt']]
+    <div class="rk-l">${[...G.map(([l, v, g]) => [l, de(v[0]), `Platz ${de(KREIS_DU[g])} im Kreis Franken`])]
       .map(([l, pt, r]) => `<div class="rk-r"><div><b>${l}</b><small>${r}</small></div><b class="rk-p">${pt}</b></div>`).join('')}</div>
-    <div class="gbtns"><a class="btn sm ghost" href="#liga" style="text-decoration:none">Zur Fan-Liga</a><button class="btn sm ghost" data-act="go-kelf">${kElfN() ? 'Konzert-Top-Elf' : 'Konzert-Top-Elf aufstellen'}</button></div></section>`;
+    <div class="gbtns"><a class="btn sm ghost" href="#liga" style="text-decoration:none">Zur Fan-Liga</a></div></section>`;
 }
 function ligenTab(){
   const L = ligaList(), id = S.ligaL, g = curGame(), gn = GAMES.find(x => x[0] === g)[1], {rows, size} = ligaRows(id), name = (L.find(l => l[0] === id) || [0,'Liga'])[1];
@@ -2419,9 +2269,7 @@ function ligaScreen(){
 const GIF_SVG = `<svg class="gifsvg" viewBox="0 0 400 240" role="img" aria-label="GIF: Wenzel trifft zum 2:1"><defs><linearGradient id="gk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081028"/><stop offset="1" stop-color="#22406F"/></linearGradient><radialGradient id="gk2"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6D6" stop-opacity="0"/></radialGradient></defs><rect width="400" height="240" fill="url(#gk1)"/><circle cx="50" cy="16" r="70" fill="url(#gk2)"/><circle cx="350" cy="16" r="70" fill="url(#gk2)"/><rect x="34" y="8" width="32" height="12" rx="2" fill="#FFF8DD"/><rect x="334" y="8" width="32" height="12" rx="2" fill="#FFF8DD"/><rect x="0" y="68" width="400" height="56" fill="#0E1626"/><g><circle cx="249" cy="102" r="3.4" fill="#1F7A3A"/><circle cx="12" cy="92" r="3.4" fill="#fff"/><circle cx="260" cy="108" r="3.4" fill="#1B7A3D"/><circle cx="149" cy="107" r="3.4" fill="#E8C98C"/><circle cx="218" cy="96" r="3.4" fill="#1B7A3D"/><circle cx="292" cy="90" r="3.4" fill="#fff"/><circle cx="367" cy="103" r="3.4" fill="#fff"/><circle cx="305" cy="77" r="3.4" fill="#1F7A3A"/><circle cx="247" cy="79" r="3.4" fill="#1B7A3D"/><circle cx="389" cy="74" r="3.4" fill="#fff"/><circle cx="384" cy="80" r="3.4" fill="#fff"/><circle cx="116" cy="111" r="3.4" fill="#1F7A3A"/><circle cx="350" cy="98" r="3.4" fill="#fff"/><circle cx="376" cy="100" r="3.4" fill="#E8C98C"/><circle cx="120" cy="88" r="3.4" fill="#fff"/><circle cx="374" cy="84" r="3.4" fill="#1B7A3D"/><circle cx="121" cy="97" r="3.4" fill="#1B7A3D"/><circle cx="238" cy="101" r="3.4" fill="#1B7A3D"/><circle cx="124" cy="105" r="3.4" fill="#E8C98C"/><circle cx="279" cy="81" r="3.4" fill="#E8C98C"/><circle cx="282" cy="76" r="3.4" fill="#1B7A3D"/><circle cx="380" cy="88" r="3.4" fill="#E8C98C"/><circle cx="7" cy="104" r="3.4" fill="#1B7A3D"/><circle cx="151" cy="106" r="3.4" fill="#E8C98C"/><circle cx="19" cy="81" r="3.4" fill="#fff"/><circle cx="48" cy="83" r="3.4" fill="#E8C98C"/><circle cx="138" cy="87" r="3.4" fill="#1F7A3A"/><circle cx="100" cy="92" r="3.4" fill="#1F7A3A"/><circle cx="299" cy="104" r="3.4" fill="#1B7A3D"/><circle cx="15" cy="110" r="3.4" fill="#1B7A3D"/><circle cx="83" cy="93" r="3.4" fill="#1B7A3D"/><circle cx="367" cy="87" r="3.4" fill="#1F7A3A"/><circle cx="37" cy="100" r="3.4" fill="#1B7A3D"/><circle cx="71" cy="77" r="3.4" fill="#fff"/><circle cx="288" cy="86" r="3.4" fill="#E8C98C"/><circle cx="65" cy="76" r="3.4" fill="#1F7A3A"/><circle cx="213" cy="89" r="3.4" fill="#fff"/><circle cx="296" cy="87" r="3.4" fill="#1B7A3D"/><circle cx="182" cy="90" r="3.4" fill="#1B7A3D"/><circle cx="392" cy="98" r="3.4" fill="#E8C98C"/><circle cx="134" cy="82" r="3.4" fill="#1F7A3A"/><circle cx="380" cy="98" r="3.4" fill="#E8C98C"/><circle cx="43" cy="91" r="3.4" fill="#fff"/><circle cx="24" cy="90" r="3.4" fill="#fff"/><circle cx="181" cy="112" r="3.4" fill="#fff"/><circle cx="390" cy="91" r="3.4" fill="#E8C98C"/><circle cx="276" cy="86" r="3.4" fill="#1B7A3D"/><circle cx="116" cy="89" r="3.4" fill="#fff"/><circle cx="45" cy="105" r="3.4" fill="#1F7A3A"/><circle cx="384" cy="98" r="3.4" fill="#E8C98C"/><circle cx="347" cy="81" r="3.4" fill="#E8C98C"/><circle cx="109" cy="104" r="3.4" fill="#1F7A3A"/><circle cx="145" cy="104" r="3.4" fill="#1B7A3D"/><circle cx="278" cy="99" r="3.4" fill="#1B7A3D"/><circle cx="145" cy="101" r="3.4" fill="#1B7A3D"/><circle cx="334" cy="84" r="3.4" fill="#1B7A3D"/><circle cx="383" cy="87" r="3.4" fill="#fff"/><circle cx="232" cy="74" r="3.4" fill="#1F7A3A"/><circle cx="309" cy="86" r="3.4" fill="#1B7A3D"/><circle cx="185" cy="105" r="3.4" fill="#1B7A3D"/><circle cx="139" cy="98" r="3.4" fill="#E8C98C"/><circle cx="140" cy="106" r="3.4" fill="#E8C98C"/><circle cx="390" cy="110" r="3.4" fill="#1F7A3A"/><circle cx="57" cy="111" r="3.4" fill="#fff"/><circle cx="335" cy="110" r="3.4" fill="#E8C98C"/><circle cx="113" cy="77" r="3.4" fill="#E8C98C"/><circle cx="69" cy="104" r="3.4" fill="#1F7A3A"/><circle cx="207" cy="110" r="3.4" fill="#1B7A3D"/><circle cx="249" cy="103" r="3.4" fill="#1B7A3D"/><circle cx="288" cy="75" r="3.4" fill="#fff"/><circle cx="235" cy="98" r="3.4" fill="#fff"/><circle cx="88" cy="100" r="3.4" fill="#1B7A3D"/><circle cx="395" cy="111" r="3.4" fill="#fff"/><circle cx="22" cy="79" r="3.4" fill="#1B7A3D"/><circle cx="387" cy="92" r="3.4" fill="#1F7A3A"/><circle cx="14" cy="92" r="3.4" fill="#E8C98C"/><circle cx="265" cy="77" r="3.4" fill="#fff"/><circle cx="95" cy="108" r="3.4" fill="#1B7A3D"/><circle cx="140" cy="110" r="3.4" fill="#E8C98C"/><circle cx="347" cy="100" r="3.4" fill="#1F7A3A"/><circle cx="150" cy="75" r="3.4" fill="#1F7A3A"/><circle cx="121" cy="85" r="3.4" fill="#1F7A3A"/><circle cx="136" cy="96" r="3.4" fill="#1B7A3D"/><circle cx="327" cy="90" r="3.4" fill="#1F7A3A"/><circle cx="257" cy="88" r="3.4" fill="#fff"/><circle cx="63" cy="89" r="3.4" fill="#E8C98C"/><circle cx="383" cy="111" r="3.4" fill="#1F7A3A"/><circle cx="36" cy="105" r="3.4" fill="#1B7A3D"/><circle cx="153" cy="86" r="3.4" fill="#1F7A3A"/><circle cx="216" cy="86" r="3.4" fill="#1F7A3A"/><circle cx="150" cy="90" r="3.4" fill="#fff"/><circle cx="197" cy="92" r="3.4" fill="#E8C98C"/><circle cx="154" cy="106" r="3.4" fill="#fff"/><circle cx="238" cy="84" r="3.4" fill="#1B7A3D"/><circle cx="199" cy="90" r="3.4" fill="#1B7A3D"/><circle cx="378" cy="86" r="3.4" fill="#1B7A3D"/><circle cx="57" cy="75" r="3.4" fill="#1F7A3A"/><circle cx="384" cy="83" r="3.4" fill="#1B7A3D"/><circle cx="313" cy="105" r="3.4" fill="#1B7A3D"/><circle cx="192" cy="95" r="3.4" fill="#fff"/><circle cx="374" cy="104" r="3.4" fill="#fff"/><circle cx="196" cy="106" r="3.4" fill="#1B7A3D"/><circle cx="117" cy="97" r="3.4" fill="#E8C98C"/><circle cx="207" cy="107" r="3.4" fill="#1B7A3D"/><circle cx="6" cy="79" r="3.4" fill="#1B7A3D"/><circle cx="213" cy="87" r="3.4" fill="#1B7A3D"/><circle cx="293" cy="75" r="3.4" fill="#1B7A3D"/><circle cx="144" cy="102" r="3.4" fill="#1F7A3A"/><circle cx="53" cy="74" r="3.4" fill="#1F7A3A"/><circle cx="182" cy="109" r="3.4" fill="#1F7A3A"/><circle cx="76" cy="90" r="3.4" fill="#E8C98C"/><circle cx="238" cy="100" r="3.4" fill="#E8C98C"/><circle cx="343" cy="106" r="3.4" fill="#E8C98C"/><circle cx="157" cy="106" r="3.4" fill="#fff"/><circle cx="360" cy="92" r="3.4" fill="#1B7A3D"/><circle cx="121" cy="74" r="3.4" fill="#E8C98C"/><circle cx="233" cy="99" r="3.4" fill="#E8C98C"/><circle cx="364" cy="79" r="3.4" fill="#E8C98C"/><circle cx="278" cy="108" r="3.4" fill="#1B7A3D"/><circle cx="215" cy="90" r="3.4" fill="#1F7A3A"/><circle cx="325" cy="77" r="3.4" fill="#fff"/><circle cx="107" cy="77" r="3.4" fill="#1B7A3D"/><circle cx="265" cy="75" r="3.4" fill="#E8C98C"/><circle cx="391" cy="112" r="3.4" fill="#E8C98C"/><circle cx="20" cy="106" r="3.4" fill="#fff"/><circle cx="246" cy="105" r="3.4" fill="#1B7A3D"/><circle cx="285" cy="79" r="3.4" fill="#1B7A3D"/><circle cx="282" cy="91" r="3.4" fill="#fff"/><circle cx="244" cy="90" r="3.4" fill="#fff"/><circle cx="27" cy="82" r="3.4" fill="#1F7A3A"/><circle cx="43" cy="88" r="3.4" fill="#1B7A3D"/><circle cx="112" cy="96" r="3.4" fill="#1B7A3D"/><circle cx="297" cy="107" r="3.4" fill="#fff"/><circle cx="4" cy="77" r="3.4" fill="#1F7A3A"/><circle cx="196" cy="87" r="3.4" fill="#1B7A3D"/><circle cx="366" cy="79" r="3.4" fill="#1B7A3D"/><circle cx="60" cy="98" r="3.4" fill="#1F7A3A"/><circle cx="116" cy="110" r="3.4" fill="#1F7A3A"/><circle cx="248" cy="84" r="3.4" fill="#1F7A3A"/><circle cx="94" cy="106" r="3.4" fill="#1B7A3D"/><circle cx="207" cy="79" r="3.4" fill="#fff"/><circle cx="345" cy="91" r="3.4" fill="#E8C98C"/><circle cx="72" cy="101" r="3.4" fill="#1B7A3D"/><circle cx="34" cy="99" r="3.4" fill="#1B7A3D"/><circle cx="345" cy="93" r="3.4" fill="#E8C98C"/><circle cx="95" cy="107" r="3.4" fill="#E8C98C"/><circle cx="385" cy="78" r="3.4" fill="#1F7A3A"/><circle cx="12" cy="102" r="3.4" fill="#1B7A3D"/><circle cx="339" cy="110" r="3.4" fill="#E8C98C"/><circle cx="272" cy="82" r="3.4" fill="#1B7A3D"/><path d="M34 107l-0 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M85 100l-1 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M334 87l3 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M282 103l-1 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M289 89l-2 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M253 109l-1 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M15 110l-2 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M72 80l-4 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M75 84l-0 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M375 99l-1 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M171 88l3 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M369 88l-0 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M77 99l-3 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M348 106l-0 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M221 82l3 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M300 100l-4 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M359 89l2 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M126 80l-4 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M183 105l-3 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M314 88l-0 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M96 110l-4 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M286 96l1 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M247 107l2 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M272 84l-1 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M27 110l-0 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M310 84l-2 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M18 97l2 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M108 93l-0 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M273 83l-4 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M334 105l1 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M376 101l-2 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M321 81l-0 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M273 99l-0 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M313 80l3 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M178 98l3 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M380 84l2 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M256 84l-2 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M371 103l-3 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M394 83l-3 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><path d="M292 98l-0 -9" stroke="#0E1626" stroke-width="2.4" stroke-linecap="round"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -7;0 0;0 -7;0 0;0 -5;0 0;0 0" keyTimes="0;.33;.4;.48;.56;.64;.72;.8;1" dur="3s" repeatCount="indefinite"/></g><rect x="0" y="124" width="400" height="116" fill="#2E8B4A"/><rect x="0" y="124" width="40" height="116" fill="#2A7F43"/><rect x="80" y="124" width="40" height="116" fill="#2A7F43"/><rect x="160" y="124" width="40" height="116" fill="#2A7F43"/><rect x="240" y="124" width="40" height="116" fill="#2A7F43"/><rect x="320" y="124" width="40" height="116" fill="#2A7F43"/><path d="M0 126H400" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M250 240L272 150H400" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><g><path d="M292 104H392V190" fill="none"/><path d="M300 104V190" stroke="#fff" stroke-opacity=".45"/><path d="M309 104V190" stroke="#fff" stroke-opacity=".45"/><path d="M318 104V190" stroke="#fff" stroke-opacity=".45"/><path d="M327 104V190" stroke="#fff" stroke-opacity=".45"/><path d="M336 104V190" stroke="#fff" stroke-opacity=".45"/><path d="M345 104V190" stroke="#fff" stroke-opacity=".45"/><path d="M354 104V190" stroke="#fff" stroke-opacity=".45"/><path d="M363 104V190" stroke="#fff" stroke-opacity=".45"/><path d="M372 104V190" stroke="#fff" stroke-opacity=".45"/><path d="M381 104V190" stroke="#fff" stroke-opacity=".45"/><path d="M390 104V190" stroke="#fff" stroke-opacity=".45"/><path d="M296 110H392" stroke="#fff" stroke-opacity=".45"/><path d="M296 119H392" stroke="#fff" stroke-opacity=".45"/><path d="M296 128H392" stroke="#fff" stroke-opacity=".45"/><path d="M296 137H392" stroke="#fff" stroke-opacity=".45"/><path d="M296 146H392" stroke="#fff" stroke-opacity=".45"/><path d="M296 155H392" stroke="#fff" stroke-opacity=".45"/><path d="M296 164H392" stroke="#fff" stroke-opacity=".45"/><path d="M296 173H392" stroke="#fff" stroke-opacity=".45"/><path d="M296 182H392" stroke="#fff" stroke-opacity=".45"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;6 -2;0 0;0 0" keyTimes="0;.31;.36;.5;1" dur="3s" repeatCount="indefinite"/></g><path d="M292 190V102H394V190" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><g><g>  <circle cx="330" cy="140" r="6.5" fill="#E9B996"/><rect x="322" y="147" width="16" height="22" rx="5" fill="#1F7A3A"/>  <path d="M324 151l-12-8M336 151l12-8" stroke="#1F7A3A" stroke-width="5" stroke-linecap="round"/>  <path d="M326 168l-3 18M334 168l3 18" stroke="#1D1E21" stroke-width="5" stroke-linecap="round"/>  <animateTransform attributeName="transform" type="rotate" values="0 330 160;0 330 160;-62 330 160;-62 330 160;0 330 160" keyTimes="0;.16;.3;.82;1" dur="3s" repeatCount="indefinite"/></g>  <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-8 -26;-8 -10;0 0" keyTimes="0;.16;.3;.82;1" dur="3s" repeatCount="indefinite"/></g><g>  <circle cx="108" cy="150" r="7" fill="#E9B996"/><path d="M101 147c1-6 13-6 14 0" fill="#5A3A22"/>  <rect x="99" y="157" width="18" height="24" rx="5" fill="#1B7A3D"/><text x="108" y="174" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="10" fill="#fff">9</text>  <path d="M100 162l-12 8M116 162l10 10" stroke="#1B7A3D" stroke-width="5" stroke-linecap="round"/>  <path d="M104 180l-4 26" stroke="#fff" stroke-width="6" stroke-linecap="round"/>  <g><path d="M112 180l4 26" stroke="#fff" stroke-width="6" stroke-linecap="round"/>    <animateTransform attributeName="transform" type="rotate" values="25 112 181;25 112 181;-70 112 181;-20 112 181;25 112 181" keyTimes="0;.06;.12;.3;1" dur="3s" repeatCount="indefinite"/></g>  <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 0;0 -10;0 0;0 -10;0 0;0 0" keyTimes="0;.33;.4;.48;.56;.64;.72;1" dur="3s" repeatCount="indefinite"/></g><g><circle r="7.5" fill="#fff" stroke="#1D1E21" stroke-width="1"/><path d="M0 -3l2.9 2.1-1.1 3.4h-3.6l-1.1-3.4z" fill="#1D1E21"/>  <animateMotion path="M124 206Q236 60 362 128" keyPoints="0;0;1;1;0" keyTimes="0;.12;.32;.9;1" calcMode="linear" dur="3s" repeatCount="indefinite"/>  <animate attributeName="opacity" values="1;0;1" keyTimes="0;.9;.995" calcMode="discrete" dur="3s" repeatCount="indefinite"/></g><g opacity="0"><rect x="146" y="-23" width="6" height="3" fill="#FFD45C" transform="rotate(94 200 0)"/><rect x="60" y="-69" width="6" height="3" fill="#fff" transform="rotate(124 200 0)"/><rect x="349" y="40" width="6" height="3" fill="#E8541E" transform="rotate(25 200 0)"/><rect x="194" y="16" width="6" height="3" fill="#fff" transform="rotate(147 200 0)"/><rect x="129" y="-56" width="6" height="3" fill="#E8541E" transform="rotate(85 200 0)"/><rect x="275" y="18" width="6" height="3" fill="#1B7A3D" transform="rotate(50 200 0)"/><rect x="197" y="-43" width="6" height="3" fill="#1B7A3D" transform="rotate(143 200 0)"/><rect x="345" y="27" width="6" height="3" fill="#E8541E" transform="rotate(76 200 0)"/><rect x="129" y="13" width="6" height="3" fill="#E8541E" transform="rotate(161 200 0)"/><rect x="259" y="14" width="6" height="3" fill="#E8541E" transform="rotate(80 200 0)"/><rect x="320" y="2" width="6" height="3" fill="#E8541E" transform="rotate(131 200 0)"/><rect x="276" y="-41" width="6" height="3" fill="#FFD45C" transform="rotate(101 200 0)"/><rect x="132" y="-36" width="6" height="3" fill="#1B7A3D" transform="rotate(47 200 0)"/><rect x="267" y="-39" width="6" height="3" fill="#E8541E" transform="rotate(98 200 0)"/><rect x="291" y="-67" width="6" height="3" fill="#E8541E" transform="rotate(9 200 0)"/><rect x="59" y="-31" width="6" height="3" fill="#fff" transform="rotate(171 200 0)"/><rect x="243" y="-45" width="6" height="3" fill="#FFD45C" transform="rotate(23 200 0)"/><rect x="86" y="-31" width="6" height="3" fill="#1B7A3D" transform="rotate(105 200 0)"/><rect x="324" y="10" width="6" height="3" fill="#E8541E" transform="rotate(48 200 0)"/><rect x="240" y="-1" width="6" height="3" fill="#1B7A3D" transform="rotate(80 200 0)"/><rect x="367" y="17" width="6" height="3" fill="#E8541E" transform="rotate(60 200 0)"/><rect x="179" y="-45" width="6" height="3" fill="#FFD45C" transform="rotate(31 200 0)"/><rect x="28" y="3" width="6" height="3" fill="#1B7A3D" transform="rotate(96 200 0)"/><rect x="378" y="-4" width="6" height="3" fill="#E8541E" transform="rotate(23 200 0)"/><rect x="333" y="5" width="6" height="3" fill="#1B7A3D" transform="rotate(176 200 0)"/><rect x="22" y="-7" width="6" height="3" fill="#FFD45C" transform="rotate(127 200 0)"/><rect x="145" y="-19" width="6" height="3" fill="#1B7A3D" transform="rotate(50 200 0)"/><rect x="86" y="-8" width="6" height="3" fill="#fff" transform="rotate(138 200 0)"/><rect x="308" y="-30" width="6" height="3" fill="#1B7A3D" transform="rotate(147 200 0)"/><rect x="262" y="30" width="6" height="3" fill="#E8541E" transform="rotate(111 200 0)"/><rect x="162" y="-54" width="6" height="3" fill="#1B7A3D" transform="rotate(88 200 0)"/><rect x="24" y="-51" width="6" height="3" fill="#E8541E" transform="rotate(136 200 0)"/><rect x="117" y="31" width="6" height="3" fill="#fff" transform="rotate(86 200 0)"/><rect x="189" y="-11" width="6" height="3" fill="#E8541E" transform="rotate(144 200 0)"/><rect x="153" y="-69" width="6" height="3" fill="#1B7A3D" transform="rotate(146 200 0)"/><rect x="18" y="5" width="6" height="3" fill="#fff" transform="rotate(92 200 0)"/><rect x="200" y="-10" width="6" height="3" fill="#FFD45C" transform="rotate(81 200 0)"/><rect x="309" y="-6" width="6" height="3" fill="#E8541E" transform="rotate(97 200 0)"/><rect x="313" y="-30" width="6" height="3" fill="#E8541E" transform="rotate(122 200 0)"/><rect x="208" y="-39" width="6" height="3" fill="#E8541E" transform="rotate(5 200 0)"/><rect x="304" y="-3" width="6" height="3" fill="#FFD45C" transform="rotate(55 200 0)"/><rect x="363" y="-40" width="6" height="3" fill="#1B7A3D" transform="rotate(13 200 0)"/><rect x="296" y="4" width="6" height="3" fill="#fff" transform="rotate(161 200 0)"/><rect x="271" y="22" width="6" height="3" fill="#1B7A3D" transform="rotate(87 200 0)"/><rect x="45" y="-57" width="6" height="3" fill="#fff" transform="rotate(175 200 0)"/><rect x="217" y="-27" width="6" height="3" fill="#E8541E" transform="rotate(121 200 0)"/>  <animateTransform attributeName="transform" type="translate" values="0 -40;0 -40;0 210" keyTimes="0;.34;1" dur="3s" repeatCount="indefinite"/>  <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.34;.37;.85;.95" dur="3s" repeatCount="indefinite"/></g><g transform="translate(200 86)"><g opacity="0">  <text x="0" y="20" text-anchor="middle" font-family="Archivo, Arial Black, sans-serif" font-weight="900" font-size="64" fill="#fff" stroke="#E8541E" stroke-width="3" paint-order="stroke">TOR!</text>  <animateTransform attributeName="transform" type="scale" values=".2;.2;1.18;1;1;1" keyTimes="0;.33;.4;.46;.9;1" dur="3s" repeatCount="indefinite"/>  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.33;.38;.84;.9;1" dur="3s" repeatCount="indefinite"/></g></g><g><rect x="10" y="200" width="138" height="30" rx="6" fill="#0B1620" opacity=".85"/>  <text x="20" y="220" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="13" fill="#fff">SVF  2:1  TSV</text>  <text x="138" y="220" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="11" fill="#FFD45C">58'</text></g></svg>`;
 /* ---------- Mitfahren zu Auswärtsspielen ---------- */
 const AWAY = [
-  {id:'a1', sp:'fussball', h:'asv', g:'svf', d:'So, 6. Dez.', t:'14:30', place:'Waldstadion Kleinreuth', km:31.5, bus:{free:12, of:50, pr:8, dep:'12:45 ab Sportheim'}},
-  {id:'a2', sp:'eishockey', h:'erc', g:'ehc', d:'Fr, 11. Dez.', t:'20:00', place:'Eishalle Kleinreuth', km:30.9, bus:{free:4, of:50, pr:10, dep:'18:30 ab Eisstadion'}},
-  {id:'a3', sp:'basketball', h:'bbc', g:'tsb', d:'Sa, 12. Dez.', t:'18:00', place:'Rednitztal-Arena', km:9.4, bus:null}];
+  {id:'a1', sp:'fussball', h:'asv', g:'svf', d:'So, 6. Dez.', t:'14:30', place:'Waldstadion Kleinreuth', km:31.5, bus:{free:12, of:50, pr:8, dep:'12:45 ab Sportheim'}}];
 const RIDES = [
   {id:'r1', a:'a1', who:'tobi', from:'Marktplatz Frankenhöhe', at:'13:20', seats:4, taken:['kai'], cost:3, tags:['Rückfahrt nach Abpfiff','Platz für Fahnen']},
   {id:'r2', a:'a1', who:'lena', from:'Bahnhof Frankenhöhe', at:'13:30', seats:2, taken:['jonas'], cost:3, tags:['Rückfahrt nach dem Bier im Sportheim','Nichtraucher']},
@@ -2481,19 +2329,12 @@ const ALB = [
     ['Sportpark Zirndorf',null,'sonntag',1,11.0], ['Am Rednitzufer',null,'regen',1,7.3], ['Bibertgrund',null,'auswaerts',2,15.6], ['Seewiese Weiherhof',null,'sonntag',1,9.1],
     ['Kirchwiese Ammerndorf',null,'fanblock',1,21.4], ['Hainberg-Arena',null,'flutlicht',1,13.9], ['Sportplatz Cadolzburg',null,'auswaerts',1,17.8], ['Mühlwiese Roßtal',null,'sonntag',1,19.5],
     ['Am Galgenberg',null,'regen',1,24.0], ['Bahnhofstraße Langenzenn',null,'sonntag',1,26.3], ['Schwabach Süd',null,'flutlicht',0,28.7], ['Stadtwald Oberasbach',null,'sonntag',0,12.2]]},
-  {id:'halle', n:'Hallen', d:'Handball und Basketball in Franken.', prize:'ein Hallenschal nach Wahl', st:[
-    ['Rednitzhalle','hsg','halle',2,8.9], ['Hans-Sachs-Halle Zirndorf','tvz','halle',1,11.0], ['Dreifachhalle Frankenhöhe','tsb','halle',0,0.8], ['Rednitztal-Arena','bbc','halle',0,9.4],
-    ['Schulturnhalle Frankenhöhe',null,'halle',3,0.6], ['Sporthalle Stein',null,'halle',0,14.1], ['Kreissporthalle Fürth',null,'halle',1,16.0], ['Turnhalle Roßtal',null,'halle',0,19.2]]},
-  {id:'eis', n:'Eis und Hockey', d:'Eisstadien und Hockeyplätze.', prize:'Eintritt für zwei beim EHC Frankenhöhe', st:[
-    ['Eisstadion Frankenhöhe','ehc','flutlicht',3,1.2], ['Eishalle Kleinreuth','erc','flutlicht',0,30.9], ['Kunstrasen am Hang','hcf','sonntag',0,0.5], ['Hockeyplatz Kleinreuth','tkh','sonntag',0,31.2]]},
-  {id:'schlaeger', n:'Tennis und Tischtennis', d:'Tennishallen und Tischtennis-Hallen.', prize:'eine Trainerstunde beim SV Frankenhöhe', st:[
-    ['Tennishalle Frankenhöhe','svt','halle',2,0.7], ['Tennishalle Zirndorf','tcz','halle',0,11.2], ['Tischtennishalle Frankenhöhe','svtt','halle',1,0.6], ['Sporthalle Fürth-Süd','ttf','halle',0,15.4]]},
   {id:'glitzer', g:true, n:'Glitzer', d:'Seltene Sticker für besondere Momente. Es gibt sie nur, wenn du genau dann eingecheckt bist.', prize:'ein goldener Rahmen für dein Profilbild', st:[
     ['Flutlicht','flutlicht',1,'Ein Spiel unter Flutlicht'], ['Regenschlacht','regen',1,'Bei Dauerregen eingecheckt'], ['Schneespiel','regen',1,'Ein Spiel bei Schnee'], ['Derby','fanblock',1,'Ein Derby gegen den Nachbarort'],
-    ['Fanbus','bus',1,'Mit dem Fanbus auswärts'], ['Pokalabend','flutlicht',0,'Ein Pokalspiel live sehen'], ['Aufstieg','feier',0,'Beim Aufstieg dabei sein'], ['Doppelpack','konzert',0,'Spiel und Konzert am selben Tag']]},
-  {id:'hang', n:'Hangbräu-Tour', sp:'Hangbräu', d:'Sechs Plätze, an denen Hangbräu ausgeschenkt wird.', prize:'ein Kasten Hangbräu nach Wahl, auch alkoholfrei', st:[
+    ['Fanbus','bus',1,'Mit dem Fanbus auswärts'], ['Pokalabend','flutlicht',0,'Ein Pokalspiel live sehen'], ['Aufstieg','feier',0,'Beim Aufstieg dabei sein']]},
+  {id:'hang', n:'Hangbräu-Tour', sp:'Hangbräu', d:'Fünf Plätze, an denen Hangbräu ausgeschenkt wird.', prize:'ein Kasten Hangbräu nach Wahl, auch alkoholfrei', st:[
     ['Sportplatz am Hang','svf','fanblock',1,0.4], ['Am Kiefernwald','tsk','sonntag',1,6.8], ['Waldstadion','asv','flutlicht',1,31.5], ['Seewiese Weiherhof',null,'sonntag',1,9.1],
-    ['Schwabach Süd',null,'flutlicht',0,28.7], ['Eisstadion Frankenhöhe','ehc','flutlicht',0,1.2]]}];
+    ['Schwabach Süd',null,'flutlicht',0,28.7]]}];
 const STK = {};
 { let no = 0; ALB.forEach(pg => { pg.st = pg.st.map((a, i) => {
   const x = pg.g ? {n:a[0], sc:a[1], v:a[2], c:a[3], g:true} : {n:a[0], k:a[1], sc:a[2], v:a[3], km:a[4]};
@@ -2580,8 +2421,7 @@ function albumAward(){
 const FOTO = [
   {t:'SV Frankenhöhe – ASV Kleinreuth', d:'Heute', s:'Sportplatz am Hang', today:true, fr:[]},
   {t:'SV Frankenhöhe – TSV Kieferngrund', d:'So, 22.11.', s:'Derby · 3:1', ph:['ph0','ph1','ph0','ph1','ph0'], fr:['lena','tobi']},
-  {t:'HSG Rednitztal – TV Zirndorf', d:'Sa, 07.11.', s:'Handball · 29:27', ph:['ph3','ph1'], fr:['mia']},
-  {t:'Kellerband im Kulturbahnhof', d:'Fr, 18.09.', s:'Konzert · Erlangen', ph:['ph2','ph2','ph2'], fr:['jonas']}];
+  {t:'HSG Rednitztal – TV Zirndorf', d:'Sa, 07.11.', s:'Handball · 29:27', ph:['ph3','ph1'], fr:['mia']}];
 function fotoAlb(konz){
   const nToday = R.ph + S.posts.filter(x => x.photo).length, L = FOTO.filter(a => !konz || /Konzert/.test(a.s)).map(a => a.today ? {...a, ph:Array.from({length:nToday}, (_, i) => 'ph' + (i % 2))} : a), n = L.reduce((k, a) => k + a.ph.length, 0);
   return `<section class="card pad"><p class="eyebrow">Deine Fotoalben</p><h2 class="sec-t">${L.length} ${L.length === 1 ? 'Event' : 'Events'} · ${n} Fotos</h2>
@@ -2605,7 +2445,7 @@ function stickerAlbum(){
       <p class="note">Jeder geteilte Spieltag wird eine Karte. Applaus macht sie wertvoller: ab 10 Silber, ab 25 Gold.</p></section>` : ''}
     <div class="sportbar" role="group" aria-label="Albumseite wählen">${ALB.map(x => `<button class="chip" data-act="alb-pg" data-id="${x.id}" aria-pressed="${S.albPage === x.id}">${x.g ? ic('star',14) : ''}${x.n} ${x.st.filter(vis).length}/${x.st.length}</button>`).join('')}<button class="chip" data-act="alb-pg" data-id="spieler" aria-pressed="${S.albPage === 'spieler'}">${ic('shield',14)}Vereine ${PL_CLUBS.filter(clubSeen).length}/${PL_CLUBS.length}</button></div>
     ${pg ? `<section class="card pad"><h2 class="sec-t">${pg.n}</h2><p class="sub">${pg.d}</p>
-      ${pg.sp ? `<div class="ad" style="margin-top:12px"><span class="logo">H</span><div><small>PRÄSENTIERT VON ${pg.sp.toUpperCase()}</small><p>Wer alle sechs Plätze schafft, holt sich die Belohnung am Ausschank.</p></div></div>` : ''}
+      ${pg.sp ? `<div class="ad" style="margin-top:12px"><span class="logo">H</span><div><small>PRÄSENTIERT VON ${pg.sp.toUpperCase()}</small><p>Wer alle fünf Plätze schafft, holt sich die Belohnung am Ausschank.</p></div></div>` : ''}
       <div class="alb-grid">${pg.st.map(x => stkHTML(x)).join('')}</div>
       <p class="note">${pgot === pg.st.length ? `Seite voll! Deine Belohnung: ${pg.prize}.` : `${pgot} von ${pg.st.length} eingeklebt. Für die volle Seite gibt es ${pg.prize}.`}</p></section>` : plSection()}
   </div>`;
@@ -2614,7 +2454,7 @@ function stickerAlbum(){
 const kmR = () => Math.round(P.km).toLocaleString('de-DE');
 const RB = () => [
   {c:['#E8541E','#5B1A08'], k:'Saison 2026', big:'Dein Jahr', t:`${PEOPLE.du.n.split(' ')[0]}, das war deine Saison am Platz.`, s:'Tippe rechts für weiter, links für zurück.'},
-  {c:['#1B7A3D','#071E3D'], k:'Dabei', big:`${P.games}-mal`, t:'warst du live dabei.', s:'19-mal Fußball, 3-mal Eishockey, einmal Handball. Damit gehörst du zu den treuesten 9 % der Fans in Franken.'},
+  {c:['#1B7A3D','#071E3D'], k:'Dabei', big:`${P.games}-mal`, t:'warst du live dabei.', s:'Fast jedes Heimspiel am Hang und dazu auswärts. Damit gehörst du zu den treuesten 9 % der Fans in Franken.'},
   {c:['#1C9A57','#0A3B22'], k:'Unterwegs', big:`${kmR()} km`, t:'bist du zu Spielen gefahren.', s:`Im Schnitt ${km(P.km / P.games)} km pro Spiel. Die weiteste Fahrt: 312 km zum Pokalspiel nach Hof.`},
   {c:['#5B2C83','#1E0F2E'], k:'Dein Stammplatz', big:'14 Besuche', t:'Sportplatz am Hang, Block B.', s:`Insgesamt ${P.grounds} Plätze und Hallen, 9 davon zum ersten Mal.`},
   {c:['#F2C230','#A86B00'], ink:'#1D1E21', k:'Glücksbringer', big:'61 %', t:'So oft gewinnt der SV, wenn du da bist.', s:'Ohne dich sind es 44 %. Eigentlich müsste dir der Verein die Dauerkarte schenken.'},
@@ -2667,6 +2507,7 @@ function sheetHTML(){
   if (s.t === 'pstk') return pstkSheet(s);
   if (s.t === 'pokal') return pokalSheet(s);
   if (s.t === 'rollen') return rollenSheet(s);
+  if (s.t === 'spl') return splSheet();
   if (s.t === 'tv') return tvSheet();
   if (s.t === 'pf') return pfSheet();
   if (s.t === 'lv') return lvSheet(s.k);
@@ -2700,7 +2541,7 @@ function searchScreen(){
   const body = !q ? `<p class="sr-h">Zuletzt gesucht</p><div class="recent">${['Frankenhöhe','Flutlicht','Groundhopper','Lena'].map(t => `<button class="chip" data-act="q-set" data-q="${t}">${ic('search',14)} ${t}</button>`).join('')}</div>
       <p class="sr-h">Beliebt in Franken</p>${NET.gruppen.slice(0,3).map(g => `<div class="sr">${gthumb(g)}<div class="tx"><b><button class="lnk" data-act="open-grp" data-id="${g.id}">${esc(g.n)}</button></b><span>${g.sub.split(' · ')[0]}</span></div></div>`).join('')}`
     : sec('Personen', 'Personen', people.map(k => `<div class="sr">${av(k,44)}<div class="tx"><b>${mark(PEOPLE[k].n)}</b><span>${esc(PEOPLE[k].h)}</span></div>${folBtn('p:' + k)}</div>`))
-    + sec('Vereine', 'Vereine', clubs.map(k => `<div class="sr">${crest(k,38)}<div class="tx"><b>${k === 'svf' ? `<a class="lnk" href="#club">${mark(CLUBS[k].n)}</a>` : mark(CLUBS[k].n)}</b><span>${k === 'svf' ? 'Mehrspartenverein · 4 Abteilungen' : 'Verein'}</span></div>${folBtn(k)}</div>`))
+    + sec('Vereine', 'Vereine', clubs.map(k => `<div class="sr">${crest(k,38)}<div class="tx"><b><button class="lnk" data-act="open-club" data-k="${k}">${mark(CLUBS[k].n)}</button></b><span>${k === 'svf' ? 'Fußballverein · 9 Mannschaften' : 'Fußballverein'}</span></div>${folBtn(k)}</div>`))
     + sec('Gruppen', 'Gruppen', groups.map(g => `<div class="sr">${gthumb(g)}<div class="tx"><b><button class="lnk" data-act="open-grp" data-id="${g.id}">${mark(g.n)}</button></b><span>${g.sub.split(' · ')[0]}</span></div></div>`))
     + sec('Events', 'Events', evs.map(x => `<a class="sr" href="#events" style="text-decoration:none;color:inherit">${crest(x.ev.h,34)}<div class="tx"><b>${mark(x.ev.t)}</b><span>${x.ev.d} · ${esc(x.ev.place)}</span></div></a>`));
   return `<div class="stack"><section class="card pad">
@@ -2794,7 +2635,7 @@ function clubGoal(side, n){
 }
 // Leinwand am Platz: zeigt, was der Verein dorthin schickt
 const TICKETS = [
-  {id:'dk', kind:'Dauerkarte', t:'Dauerkarte 2026/27', club:'svf', sub:'Alle Heimspiele aller Abteilungen', seat:'Stehplatz · Block B', valid:'gültig bis 30. Juni 2027', nr:'SVF-2026-0412'},
+  {id:'dk', kind:'Dauerkarte', t:'Dauerkarte 2026/27', club:'svf', sub:'Alle Heimspiele der Herren', seat:'Stehplatz · Block B', valid:'gültig bis 30. Juni 2027', nr:'SVF-2026-0412'},
   {id:'tk1', kind:'Tageskarte', t:'ASV Kleinreuth – SV Frankenhöhe', club:'asv', sub:'So, 13. Dez., 14:30 · Waldstadion', seat:'Gästeblock', valid:'8,00 € · online gekauft', nr:'ASV-1312-0087'}];
 const SEATS = ['Stehplatz · Block B', 'Stehplatz · Block C', 'Sitzplatz · Tribüne', 'Sitzplatz · Haupttribüne Reihe 4'];
 function fclubSheet(s){
@@ -2954,8 +2795,7 @@ function spendeCard(club){
 // Was Fans am Platz melden können; die Spielminute trägt die App ein
 const EVK = () => [['tor', sp().unit + ' melden', sp().unit === 'Tor' ? 'Torschütze' : 'Spieler'],
   ...(EVN[S.sport] || []).map(([k, l]) => [k, l, k === 'elf' ? 'Schütze' : 'Spieler'])];
-const EVN = {fussball:[['gelb','Gelbe Karte'], ['rot','Rote Karte'], ['elf','Elfmeter']], hockey:[['gelb','Gelbe Karte'], ['rot','Rote Karte'], ['elf','Siebenmeter']],
-  handball:[['gelb','Gelbe Karte'], ['rot','Rote Karte'], ['elf','7-Meter']], eishockey:[['rot','Matchstrafe'], ['elf','Penalty']], basketball:[['rot','Disqualifikation'], ['elf','Freiwurf']]};
+const EVN = {fussball:[['gelb','Gelbe Karte'], ['rot','Rote Karte'], ['elf','Elfmeter']]};
 const evIc = k => k === 'gelb' ? '<span class="cd y"></span>' : k === 'rot' ? '<span class="cd r"></span>' : ic(k === 'tor' ? 'goal' : 'flag', 18);
 const evBtns = () => `<div class="evr">${R.kick ? `<p class="hint">Melden kannst du jederzeit über die Leiste unten, auch beim Lesen im Chat.</p>`
     : `<button class="btn" data-act="kick">${ic('flag',18)} Anpfiff melden</button><p class="hint">Mit dem Anpfiff startet die Spielminute. Danach erscheinen unten die Knöpfe für ${EVK().map(x => x[1].replace(' melden', '')).join(', ')}.</p>`}
@@ -3205,19 +3045,15 @@ function qrSVG(seed, px = 96){
 }
 const ANSAGE = 'Liebe Fans, checkt euch heute in Stammplatz ein. Ihr wählt den Spieler des Spiels. Den QR-Code findet ihr an der Kasse und am Grill.';
 /* ---------- Gesamtverein mit mehreren Abteilungen ---------- */
+const TEAMS = [['1','1. Mannschaft','Kreisklasse'], ['2','2. Mannschaft','A-Klasse'], ['a','A-Jugend · U19','Kreisliga'], ['c','C-Jugend · U15','Kreisliga'], ['e','E-Jugend · U11','Kreisgruppe']];
 const ABT = [
-  {s:'fussball', k:'svf', m:'m1', pl:'3.', fans:412, ci:186, last:'3:1 gegen TSV Kieferngrund', since:1920},
-  {s:'eishockey', k:'ehc', m:'m5', pl:'5.', fans:640, ci:233, last:'4:2 gegen EV Pegnitz', since:1978},
-  {s:'basketball', k:'tsb', m:'m6', pl:'2.', fans:298, ci:121, last:'88:81 gegen TV Lauf', since:1994},
-  {s:'hockey', k:'hcf', m:'m7', pl:'4.', fans:154, ci:58, last:'2:2 gegen HG Nürnberg', since:2003},
-  {s:'tennis', k:'svt', m:'m8', fans:96, ci:44, since:1952},
-  {s:'tischtennis', k:'svtt', m:'m9', fans:71, ci:31, since:1961}];
+  {s:'fussball', k:'svf', m:'m1', pl:'3.', fans:412, ci:186, last:'3:1 gegen TSV Kieferngrund', since:1920}];
 const resRows = () => ABT.map(x => ({n:SP[x.s].n, i:SP[x.s].i, team:CLUBS[x.k].s, lg:SP[x.s].lg, pl:x.pl, last:x.last}));
 function resBlock(){
   const rows = resRows().map(x => { const sc = x.last.split(' ')[0], [a, b] = sc.split(':').map(Number), r = a > b ? 'w' : a < b ? 'l' : 'd';
     return {r, h:`<div class="res-r"><span class="res-i">${ic(x.i,18)}</span><div class="tx"><b>${x.n} · ${x.team}</b><span>${x.last.slice(sc.length + 1)} · ${x.lg}, ${x.pl} Platz</span></div><b class="res-s ${r}">${sc}</b></div>`}; });
   const c = r => rows.filter(x => x.r === r).length;
-  return `<p class="act-d" style="margin-top:12px">Das Wochenende beim SV: alle Ergebnisse aus ${rows.length} Abteilungen.</p><div class="res-l">${rows.map(x => x.h).join('')}</div>
+  return `<p class="act-d" style="margin-top:12px">Das Wochenende beim SV: alle Ergebnisse von ${rows.length === 1 ? 'der 1. Mannschaft' : rows.length + ' Mannschaften'}.</p><div class="res-l">${rows.map(x => x.h).join('')}</div>
     <p class="sub" style="margin-top:8px">${c('w')} ${c('w') === 1 ? 'Sieg' : 'Siege'} · ${c('d')} Unentschieden · ${c('l')} ${c('l') === 1 ? 'Niederlage' : 'Niederlagen'}</p>`;
 }
 const CAUTO_P = {id:'cauto', kudos:47, com:5, likers:['kai','lena','mia']};
@@ -3228,8 +3064,8 @@ function clubAuto(){
 }
 function cAutoAdmin(){
   const prev = S.cAuto === 'frei' && !S.cAutoOk;
-  return `<section class="card pad"><p class="eyebrow">Ergebnisse in der App</p><h2 class="sec-t">Alle Abteilungen, ein Beitrag</h2>
-    <p class="sub">Nach dem letzten Spiel des Wochenendes sammelt die App die Ergebnisse aller Abteilungen und postet sie für alle Fans des Vereins. So erfährt der Fußballfan auch, wie Tennis und Tischtennis gespielt haben.</p>
+  return `<section class="card pad"><p class="eyebrow">Ergebnisse in der App</p><h2 class="sec-t">Alle Mannschaften, ein Beitrag</h2>
+    <p class="sub">Nach dem letzten Spiel des Wochenendes sammelt die App die Ergebnisse aller Mannschaften und postet sie für alle Fans des Vereins. So erfährt der Fan der Ersten auch, wie die Zweite und die Jugend gespielt haben.</p>
     <div class="chips" role="group" aria-label="Automatik" style="margin-top:12px">${[['voll','Vollautomatisch'],['frei','Mit Freigabe'],['aus','Aus']].map(([v, l]) => `<button class="chip" data-act="cauto" data-v="${v}" aria-pressed="${S.cAuto === v}">${l}</button>`).join('')}</div>
     ${prev ? `<div class="auto-prev">${resBlock()}</div><button class="btn" data-act="cauto-ok" style="margin-top:12px">Freigeben und posten</button>`
       : `<p class="note">${S.cAuto === 'aus' ? 'Aus. Ergebnisse postet der Verein dann von Hand.' : S.cAuto === 'frei' ? 'Freigegeben. Der Beitrag steht im Feed.' : 'Läuft. Der letzte Beitrag ging am Sonntag um 21:00 raus.'}</p>`}</section>`;
@@ -3276,7 +3112,7 @@ const clubSp = c => Object.keys(LG).find(k => LG[k].t.includes(c));
 const myClubs = () => ['svf', ...NET.vereine.map(x => x.k).filter(k => S.follow[k])];
 function myBar(){
   const L = [...new Set([...myClubs(), S.clubSel])];
-  return `<div class="sportbar" role="group" aria-label="Deine Vereine und Künstler">${L.map(k => `<button class="chip" data-act="my-club" data-k="${k}" aria-pressed="${S.clubSel === k}">${crest(k,18)}${CLUBS[k].s}</button>`).join('')}
+  return `<div class="sportbar" role="group" aria-label="Deine Vereine">${L.map(k => `<button class="chip" data-act="my-club" data-k="${k}" aria-pressed="${S.clubSel === k}">${crest(k,18)}${CLUBS[k].s}</button>`).join('')}
     ${Object.keys(ARTISTS).filter(artFol).map(k => `<a class="chip" href="#kuenstler" data-act="art-go" data-k="${k}"><span class="art-dot" style="background:${ARTISTS[k].c}">${ic('music',11)}</span>${ARTISTS[k].n}</a>`).join('')}
     <a class="chip" href="#netzwerk" data-act="netcat" data-c="vereine">${ic('plus',15)}Mehr folgen</a></div>`;
 }
@@ -3298,26 +3134,21 @@ function otherClub(k){
 }
 function clubScreen(){
   if (S.clubSel !== 'svf') return otherClub(S.clubSel);
-  const f = S.clubAbt, A = ABT.find(x => x.s === f), list = A ? [A] : ABT, sk = A ? A.s : 'fussball', key = A ? A.k : 'svf', c = CLUBS[key];
+  const f = 'alle', A = null, T = TEAMS.find(t => t[0] === S.team) || TEAMS[0], list = A ? [A] : ABT, sk = A ? A.s : 'fussball', key = A ? A.k : 'svf', c = CLUBS[key];
   const day = m => m.l.split(' · ')[1], fol = A ? A.fans : ABT.reduce((n, x) => n + x.fans, 0);
   const helf = !A || A.s === 'fussball';
-  const disc = [...ABT.filter(x => !S.follow[x.k]).map(x => [x.k, `${SP[x.s].n} · ${CLUBS[x.k].s}`, `Abteilung · ${SP[x.s].lg} · ${x.fans} Follower`]),
-    ...NET.vereine.filter(v => !S.follow[v.k]).map(v => [v.k, CLUBS[v.k].n, v.sub])];
   const frs = Object.keys(PEOPLE).filter(k => PEOPLE[k].f);
   return `<div class="stack">${myBar()}
     <section class="card" style="padding-top:0;overflow:hidden"><div class="gband${A ? '' : ' club-band'}"${A ? ` style="background:linear-gradient(120deg, ${c.c1} 0 58%, ${c.c2 === '#FFFFFF' ? `color-mix(in srgb, ${c.c1} 60%, #000)` : c.c2} 58.2%)"` : ''}></div>
-      <div class="pad"><div class="ghead">${crest(key,64)}<div><h2>${A ? c.n : 'SV Frankenhöhe 1920 e.V.'}</h2><p class="sub">${A ? `${SP[sk].n} · ${SP[sk].lg} · Abteilung seit ${A.since}` : 'Mehrspartenverein · 1.240 Mitglieder · 8 Abteilungen'} · ${fol.toLocaleString('de-DE')} Follower</p></div></div>
+      <div class="pad"><div class="ghead">${crest(key,64)}<div><h2>${A ? c.n : 'SV Frankenhöhe 1920 e.V.'}</h2><p class="sub">${A ? `${SP[sk].n} · ${SP[sk].lg} · Abteilung seit ${A.since}` : 'Fußballverein · 640 Mitglieder · 9 Mannschaften'} · ${fol.toLocaleString('de-DE')} Follower</p></div></div>
       <div class="gbtns"><a class="btn sm ghost" href="#shop">${ic('bag',16)} Vereinsshop</a><button class="btn sm ghost" data-act="spende">${ic('star',16)} Spenden</button><button class="btn sm ghost" data-act="club-fol" aria-expanded="${!!S.clubFol}">${ic('users',16)} Follower</button>
         ${S.role === 'admin' ? `<a class="btn sm ghost ck" href="#verein" aria-label="Vereins-Cockpit" title="Vereins-Cockpit (nur Admins)">${ic('cog',18)}</a>` : ''}</div>
       ${S.clubFol ? `<div class="fol-p"><span class="avs">${frs.map(k => av(k,26)).join('')}</span><p class="sub">${frs.map(first).join(', ')} und ${(fol - frs.length).toLocaleString('de-DE')} weitere folgen ${A ? 'der Abteilung' : 'dem Verein'}.</p>${folBtn(key)}</div>` : ''}</div></section>
-    <div class="sportbar" role="group" aria-label="Abteilung wählen">${[['alle','Alle Abteilungen','shield'], ...ABT.map(x => [x.s, SP[x.s].n, SP[x.s].i])].map(([k,l,i]) => `<button class="chip" data-act="club-abt" data-s="${k}" aria-pressed="${f === k}">${ic(i,15)}${l}</button>`).join('')}</div>
-    ${clubStats(sk, key)}
-    <section class="card pad"><p class="eyebrow">Events · dieses Wochenende</p><h2 class="sec-t">${list.length === 1 ? 'Ein Heimspiel' : list.length + ' Heimspiele, ein Verein'}</h2>
-      ${list.map(x => { const m = TM.find(t => t.id === x.m), s_ = SP[x.s];
-        return `<div class="ev"><div class="date"><small>${day(m).split(',')[0].toUpperCase()}</small><b>${ic(s_.i,20)}</b></div><div class="tx"><b>${CLUBS[x.k].s} – ${CLUBS[m.g].s}</b><span>${s_.n} · ${day(m)} · ${s_.venue}</span></div><button class="fol" data-act="club-go" data-s="${x.s}">Spieltag</button></div>`; }).join('')}
-      ${A ? '' : `<div class="ev"><div class="date"><small>12. DEZ</small><b>${ic('calendar',20)}</b></div><div class="tx"><b>Jahreshauptversammlung</b><span>Sportheim am Hang · 19:30 · für alle Abteilungen</span></div></div>`}</section>
-    ${disc.length ? `<section class="card pad"><p class="eyebrow">Entdecken</p><h2 class="sec-t">Abteilungen und Vereine, denen du noch nicht folgst</h2>
-      ${disc.map(([k, n, sub]) => `<div class="sugg">${crest(k,40)}<div class="tx"><b>${n}</b><span class="mut">${sub}</span></div>${folBtn(k)}</div>`).join('')}</section>` : ''}
+    <section class="card pad tm-bar"><label for="tm-sel">Mannschaft<select id="tm-sel">${TEAMS.map(([k, n, l]) => `<option value="${k}"${S.team === k ? ' selected' : ''}>${n} · ${l}</option>`).join('')}</select></label></section>
+    ${S.team === '1' ? clubStats(sk, key) : ''}
+    <section class="card pad"><p class="eyebrow">Spiele · ${T[1]}</p><h2 class="sec-t">${T[2]}</h2>
+      ${EVENTS.map((e, i) => [e, i]).filter(([e]) => e.tm === T[0]).map(([e, i]) => `<div class="ev"><div class="date"><small>${e.d}</small><b>${e.n}</b></div><div class="tx"><b>${e.t}</b><span>${e.s} · ${e.km}</span></div>${evBtn(e, i)}</div>`).join('')}
+      <div class="ev"><div class="date"><small>DEZ</small><b>12</b></div><div class="tx"><b>Jahreshauptversammlung</b><span>Sportheim am Hang · 19:30 · für alle Mitglieder</span></div></div></section>
     ${helf ? `<section class="card pad"><p class="eyebrow">Helfer gesucht · ${HELF_SPIEL}</p><p class="sub">Jede Schicht zählt als Helferstunden, sobald jemand aus derselben Schicht oder der Verein sie bestätigt. Dazu gibt es eine Bratwurst.</p>${helferRows(false)}
       <button class="lnk-r" data-act="pf-all" data-k="helfC" aria-expanded="${!!S.pfAll.helfC}">${ic('check',16)} Deine Helferstunden: ${hstSum('ok')} Std. bestätigt${S.hstReq.length ? ` · ${S.hstReq.length} Anfrage zum Bestätigen` : ''}</button></section>${S.pfAll.helfC ? helfCard() : ''}` : ''}
   </div>`;
@@ -3399,9 +3230,7 @@ const NET = {
   vereine:[
     {id:'asv', k:'asv', sub:'Fußball, Kreisklasse · 1.120 Follower', mut:'Tobi und 8 weitere Freunde folgen'},
     {id:'tsk', k:'tsk', sub:'Fußball, Kreisklasse · 940 Follower', mut:'Derby-Gegner deines Vereins'},
-    {id:'djk', k:'djk', sub:'Fußball, Kreisklasse · 540 Follower', mut:'Kai folgt'},
-    {id:'hsg', k:'hsg', sub:'Handball, Landesliga · 860 Follower', mut:'Mia und 4 weitere folgen'},
-    {id:'tvz', k:'tvz', sub:'Handball, Landesliga · 610 Follower', mut:'Spielt am Samstag in deiner Nähe'}
+    {id:'djk', k:'djk', sub:'Fußball, Kreisklasse · 540 Follower', mut:'Kai folgt'}
   ],
   sportler:[
     {id:'p:wenzel', n:'Max Wenzel', c:'#1B7A3D', sub:'Stürmer, SV Frankenhöhe · 14 Saisontore', mut:`Du hast ${PLD.wenzel.seen} Spiele von ihm gesehen`},
@@ -3415,7 +3244,6 @@ const NET = {
     {id:'g:hopper', img:'sonntag', n:'Groundhopper Franken', c:'#55606E', sub:'1.208 Mitglieder · 31 Plätze diese Saison', mut:'Tobi ist Mitglied', desc:'Wir sammeln Sportplätze in Franken, vom Dorfplatz bis zum Flutlichtstadion. Jeden Freitag Tipps fürs Wochenende, einmal im Monat eine gemeinsame Tour.', mem:['tobi','jonas','flo'], invited:[]},
     {id:'g:tipp', img:'flutlicht', n:'Kreisliga-Tipper', c:'#E8541E', sub:'41 Mitglieder · Tipprunde mit Preisen', mut:'Lena ist Mitglied', desc:'Tipprunde für die Kreisklasse, ohne Einsatz. Wer am Saisonende vorn liegt, bekommt ein Trikot seines Lieblingsvereins.', mem:['lena','kai'], invited:[]},
     {id:'g:auswaerts', img:'bus', n:'Auswärtsbus SVF', c:'#1B7A3D', sub:'88 Mitglieder · Fahrten und Plätze im Bus', mut:'Organisiert von Tobi Meier', desc:'Gemeinsame Busfahrten zu den Auswärtsspielen des SV Frankenhöhe. Plätze werden hier vergeben, Abfahrt immer am Sportheim.', mem:['tobi','lena','kai','mia'], invited:[]},
-    {id:'g:konzert', img:'konzert', n:'Konzertgänger Franken', c:'#6D3FC0', sub:'2.317 Mitglieder · Tickets, Begleitung, Fahrten', mut:'Jonas ist Mitglied', desc:'Wer geht wohin? Hier geben Fans Tickets weiter, die sie nicht brauchen, immer zum Originalpreis. Dazu Begleitung finden und Fahrten zu Konzerten in Franken verabreden.', mem:['jonas','ines','nina'], invited:[]},
     {id:'g:halle', img:'halle', n:'Hallenturniere Winter', c:'#6D3FC0', sub:'63 Mitglieder · Termine Januar bis März', mut:'Neu in deiner Region', desc:'Alle Hallenturniere der Region von Januar bis März: Termine, Ergebnisse und Fahrgemeinschaften.', mem:['jonas'], invited:[]}
   ],
   fans:['jonas','mia','flo','sven'].map(k => ({id:k, p:k, n:PEOPLE[k].n, sub:PEOPLE[k].h, mut:{jonas:'War bei 6 deiner Spiele dabei', mia:'Folgt 3 Vereinen wie du', flo:'Fan des nächsten Gegners', sven:'Fan des nächsten Gegners'}[k]}))
@@ -3459,7 +3287,7 @@ function exploreHTML(){
   const row = ([e, i]) => `<div class="ev"><div class="date"><small>${e.d}</small><b>${e.n}</b></div><div class="tx"><b>${e.t}</b><span>${e.f} · ${e.s} · ${e.km}</span>${e.fr.length ? `<span style="display:flex;align-items:center;gap:6px;margin-top:4px"><span class="kudos" style="margin:0"><span class="avs">${e.fr.map(k => av(k,22)).join('')}</span></span>${e.fr.length} ${e.fr.length === 1 ? 'Freund geht' : 'Freunde gehen'} hin</span>` : ''}</div>
         ${evBtn(e, i)}</div>`;
   return `<div class="stack"><section class="card pad"><p class="eyebrow">Alle Events in deiner Nähe</p><h2 class="sec-t">${up.length} Events bis 35 km</h2>
-      <p class="sub">Spiele aller Sportarten und Konzerte. Einchecken kannst du am Ort, frühestens 30 Minuten vor Beginn.</p>
+      <p class="sub">Spiele der Herren und der Jugend. Einchecken kannst du am Ort, frühestens 30 Minuten vor Beginn.</p>
       ${up.map(row).join('')}
       ${old.length ? `<details class="ev-old"><summary>${ic('chev',16)} Vorbei (${old.length})</summary>${old.map(row).join('')}</details>` : ''}</section></div>`;
 }
@@ -3492,8 +3320,8 @@ const nxOpts = d => { if (d.konz) return ARTISTS[d.konz].set.map((x, i) => ['s' 
 const nxRes = d => { const L = nxOpts(d); return L[Math.floor(hsh(d.id + 'nx') * L.length)]; };   // Demo-Ergebnis
 const nxOpp = d => { const L = nxOpts(d); return (!d.konz && DUEL_RIV.includes(d.who) ? L[3] : L[(d.who.charCodeAt(0) + d.who.length) % L.length])[0]; };
 const nxPts = (d, pick) => { const r = nxRes(d), o = nxOpts(d).find(x => x[0] === pick); return !o ? 0 : o[0] === r[0] ? 10 : o[2] && o[2] === r[2] ? 5 : 0; };
-const nxName = (d, id) => { const o = nxOpts(d).find(x => x[0] === id); return !o ? '–' : o[2] ? `${o[1]} (${CLUBS[o[2]].ab})` : o[1]; };
-const nxSay = (d, id) => { const o = nxOpts(d).find(x => x[0] === id); if (!o) return '–';
+const nxName = (d, id) => { if (id === 't') return d.txt || '–'; const o = nxOpts(d).find(x => x[0] === id); return !o ? '–' : o[2] ? `${o[1]} (${CLUBS[o[2]].ab})` : o[1]; };
+const nxSay = (d, id) => { if (id === 't') return d.txt || '–'; const o = nxOpts(d).find(x => x[0] === id); if (!o) return '–';
   if (d.konz) return `Als Nächstes spielt ${ARTISTS[d.konz].n} „${o[1]}“.`;
   if (!o[2]) return `Als Nächstes gibt es ${/Karte|strafe|ation$/.test(o[1]) ? 'eine' : 'einen'} ${o[1]}.`;
   return `${d.sp === 'basketball' ? 'Den nächsten Dreier' : 'Das nächste Tor'} ${['handball','basketball'].includes(d.sp) ? 'wirft' : 'schießt'} ${o[1]} (${CLUBS[o[2]].ab}).`; };
@@ -3507,6 +3335,13 @@ const oppTip = (d, m) => { const df = SP[m.sp || 'fussball'].def;
   const r = (d.who.charCodeAt(0) + d.who.length + +m.id.slice(1)) % 3; return r === 0 ? [df[0], df[1]] : r === 1 ? [df[0] + 1, df[1] + 1] : [df[1], df[1] + (m.sp === 'basketball' ? 3 : 0)]; };
 const duelScore = d => d.kind === 'nx' ? [nxPts(d, d.pick), nxPts(d, nxOpp(d))] : d.kind === 'elf' ? [elfPoints().st, PSTAT[d.who].elf[1]] : duelMs(d).reduce(([a, b], m) => { const r = RES15[m.id]; return [a + tipPts(getTipM(m.id), r[0], r[1]) * (S.joker === m.id ? 2 : 1), b + tipPts(oppTip(d, m), r[0], r[1])]; }, [0, 0]);
 // Einladungen an dich zählen nicht mit, sonst blockieren fremde Anfragen das eigene Herausfordern
+// Sieg/Niederlage bleiben auf dem Gerät gespeichert (Bilanz und abgeschlossene Duelle)
+const duelSave = () => { try { localStorage.setItem('stp-duel', JSON.stringify({bil:S.dBil, nxW:S.nxW, n:S.duelN, done:S.duels.filter(d => d.st === 'done')})); } catch (e){} };
+function duelDone(d){
+  d.st = 'done'; const [x, y] = d.res, bl = S.dBil[d.who] || (S.dBil[d.who] = [0,0,0]); bl[x > y ? 0 : x < y ? 2 : 1]++;
+  if (d.kind === 'nx' && x > y) S.nxW++;
+  duelSave(); render(); toast(x > y ? `${x}:${y} gegen ${first(d.who)} gewonnen` : x < y ? `${x}:${y} gegen ${first(d.who)} verloren` : `${x}:${y}, unentschieden`); if (x > y) askShare('duel-' + d.id);
+}
 const duelOpen = () => S.duels.filter(d => d.st === 'out' || d.st === 'run').length;
 const bil = k => { const b = S.dBil[k] || [0,0,0]; return `${b[0]} ${b[0] === 1 ? 'Sieg' : 'Siege'}, ${b[1]} Remis, ${b[2]} ${b[2] === 1 ? 'Niederlage' : 'Niederlagen'}`; };
 const duelTitle = d => `${d.konz ? 'Nächstes Lied' : DKIND[d.kind]} gegen ${first(d.who)}`;
@@ -3521,18 +3356,18 @@ function duelCard(d){
   else if (d.st === 'out') body = `<p class="note">Wartet auf ${first(d.who)}.</p><div class="pick-a"><button class="btn ghost" data-act="duel-no" data-id="${d.id}">Zurückziehen</button></div>`;
   else if (d.st === 'run' && d.kind === 'elf') body = `<p class="sub" style="margin-top:8px">Eure Top-Elf sammelt am Spieltag 15 Punkte. Die Aufstellung von ${first(d.who)} siehst du ab dem Anpfiff.</p>
     <div class="pick-a"><button class="btn" data-act="arena" data-t="elf">Top-Elf ansehen</button><button class="btn ghost" data-act="duel-eval" data-id="${d.id}" title="Demo: wertet den Spieltag aus">Auswerten</button></div>`;
-  else if (d.st === 'run' && d.kind === 'nx'){ const L = nxOpts(d), m = !d.konz && nxM(d);
-    const op = nxOpp(d), chip = o => `<button class="chip" data-act="nx-pick" data-id="${d.id}" data-p="${o[0]}" aria-pressed="${d.pick === o[0]}"${o[0] === op ? ` disabled title="Tipp von ${first(d.who)}"` : ''}>${o[2] ? crest(o[2],16) + ' ' : ''}${esc(o[1])}${o[0] === op ? ' · ' + first(d.who) : ''}</button>`;
-    const grp = (l, xs) => xs.length ? `<div class="chips wrap" style="margin-top:8px" role="group" aria-label="${esc(l)}">${xs.map(chip).join('')}</div>` : '';
-    body = `<p class="sub" style="margin-top:8px">${first(d.who)}: <b>${esc(nxSay(d, op))}</b><br>${d.pick ? `Du: <b>${esc(nxSay(d, d.pick))}</b>` : 'Und du? Wähl einen anderen Tipp.'}</p>
-    ${d.konz ? grp('Lieder', L) : grp(CLUBS[m.h].s, L.filter(o => o[2] === m.h)) + grp(CLUBS[m.g].s, L.filter(o => o[2] === m.g)) + grp('Ereignisse', L.filter(o => !o[2]))}
-    <div class="pick-a"><button class="btn ghost" data-act="duel-eval" data-id="${d.id}"${d.pick ? '' : ' disabled'} title="Demo: wertet aus">Auswerten</button></div>`; }
+  else if (d.st === 'run' && d.kind === 'nx'){ const op = nxOpp(d), L = nxOpts(d).filter(o => o[0] !== op);
+    body = `<p class="sub" style="margin-top:8px">${first(d.who)} tippt: <b>${esc(nxSay(d, op))}</b></p>
+    <div class="form nx-f"><label for="nx-s-${d.id}">Dein Tipp<select id="nx-s-${d.id}" data-nx="${d.id}"><option value="">Vorschlag wählen …</option>${L.map(o => `<option value="${o[0]}"${d.pick === o[0] ? ' selected' : ''}>${esc(nxSay(d, o[0]))}</option>`).join('')}<option value="t"${d.pick === 't' ? ' selected' : ''}>Eigener Satz (unten eintragen)</option></select></label>
+      <label for="nx-t-${d.id}">Oder selbst formulieren<input id="nx-t-${d.id}" data-nxt="${d.id}" maxlength="80" placeholder="z. B. Wenzel trifft per Kopf" value="${esc(d.txt || '')}"></label></div>
+    <p class="sub" style="margin-top:12px">Was ist als Nächstes passiert?</p>
+    <div class="pick-a"><button class="btn" data-act="nx-out" data-id="${d.id}" data-o="du">Mein Tipp</button><button class="btn ghost" data-act="nx-out" data-id="${d.id}" data-o="opp">Tipp von ${first(d.who)}</button><button class="btn ghost" data-act="nx-out" data-id="${d.id}" data-o="none">Keiner</button></div>`; }
   else if (d.st === 'run'){ const miss = ms.filter(m => !getTipM(m.id)).length;
     body = `<table class="dt"><thead><tr><th>Spiel</th><th>Du</th><th>${first(d.who)}</th></tr></thead><tbody>${ms.map(m => `<tr><td>${crest(m.h,20)} ${CLUBS[m.h].ab} – ${CLUBS[m.g].ab} ${crest(m.g,20)}</td><td>${tipTxt(getTipM(m.id))}</td><td class="mut">verdeckt</td></tr>`).join('')}</tbody></table>
     <p class="sub" style="margin-top:8px">${miss ? `Dir ${miss === 1 ? 'fehlt noch ein Tipp' : `fehlen noch ${miss} Tipps`}. ` : ''}Die Tipps von ${first(d.who)} siehst du ab dem Anpfiff, damit niemand abschreibt.</p>
     <div class="pick-a">${miss ? `<button class="btn" data-act="duel-tips" data-sp="${d.sp}">Tipps abgeben</button>` : ''}<button class="btn ghost" data-act="duel-eval" data-id="${d.id}" title="Demo: wertet den Spieltag mit Beispielergebnissen aus">Auswerten</button></div>`; }
   else { const [a, b] = d.res, w = a > b ? 'win' : a < b ? 'loss' : 'draw';
-    body = `${d.kind === 'nx' ? (r => `<p class="sub" style="margin-top:8px">${d.konz ? 'Nächstes Lied' : 'Nächstes Ereignis'}: <b>${esc(nxName(d, r[0]))}</b></p><p class="sub">Du: ${esc(nxName(d, d.pick))} · ${a} Punkte<br>${first(d.who)}: ${esc(nxName(d, nxOpp(d)))} · ${b} Punkte</p>`)(nxRes(d)) : d.kind === 'elf' ? `<p class="sub" style="margin-top:8px">Top-Elf-Punkte am Spieltag 15: du ${a}, ${first(d.who)} ${b}.</p>` : `<table class="dt"><thead><tr><th>Spiel</th><th>Ergebnis</th><th>Du</th><th>${first(d.who)}</th></tr></thead><tbody>${ms.map(m => { const r = RES15[m.id], t1 = getTipM(m.id), t2 = oppTip(d, m);
+    body = `${d.kind === 'nx' ? `<p class="sub" style="margin-top:8px">Du: ${esc(nxSay(d, d.pick))}<br>${first(d.who)}: ${esc(nxSay(d, nxOpp(d)))}</p><p class="sub">${d.out === 'du' ? 'Dein Tipp ist eingetreten.' : d.out === 'opp' ? `Der Tipp von ${first(d.who)} ist eingetreten.` : 'Keiner lag richtig.'}</p>` : d.kind === 'elf' ? `<p class="sub" style="margin-top:8px">Top-Elf-Punkte am Spieltag 15: du ${a}, ${first(d.who)} ${b}.</p>` : `<table class="dt"><thead><tr><th>Spiel</th><th>Ergebnis</th><th>Du</th><th>${first(d.who)}</th></tr></thead><tbody>${ms.map(m => { const r = RES15[m.id], t1 = getTipM(m.id), t2 = oppTip(d, m);
       return `<tr><td>${CLUBS[m.h].ab} – ${CLUBS[m.g].ab}</td><td><b>${r[0]}:${r[1]}</b></td><td>${tipTxt(t1)} <small>${tipPts(t1, r[0], r[1]) * (S.joker === m.id ? 2 : 1)}</small></td><td>${tipTxt(t2)} <small>${tipPts(t2, r[0], r[1])}</small></td></tr>`; }).join('')}</tbody></table>`}
     <div class="duel-res ${w}"><b>${a} : ${b}</b><span>${w === 'win' ? (d.kind === 'nx' ? 'Gewonnen! Abzeichen „Hellseher“' : 'Gewonnen!') : w === 'loss' ? 'Verloren' : 'Unentschieden'}</span></div>
     ${d.stake && w !== 'draw' ? `<p class="note">${STAKES[d.stake][w === 'win' ? 1 : 2](first(d.who))}</p>` : ''}
@@ -3540,7 +3375,7 @@ function duelCard(d){
   return `<div class="dcard">${head}${body}<p class="sub" style="margin-top:10px">Bilanz gegen ${first(d.who)}: ${bil(d.who)}</p></div>`;
 }
 // Freundschaftsanträge: in = an dich, out = von dir, ok = angenommen
-const FREQ = {nina:{mu:['lena','kai'], when:'vor 2 Std.', via:'Beim Derby am Hang eingecheckt'}, paul:{mu:['tobi'], when:'gestern', via:'Aus deiner Gruppe „Auswärtsfahrer“'}, ines:{mu:['jonas'], when:'vor 3 Tagen', via:'War beim Konzert der Kellerband'}, mia:{mu:['lena'], when:'vor 1 Tag', via:''}};
+const FREQ = {nina:{mu:['lena','kai'], when:'vor 2 Std.', via:'Beim Derby am Hang eingecheckt'}, paul:{mu:['tobi'], when:'gestern', via:'Aus deiner Gruppe „Auswärtsfahrer“'}, ines:{mu:['jonas'], when:'vor 3 Tagen', via:'War beim Jugendturnier am Hang'}, mia:{mu:['lena'], when:'vor 1 Tag', via:''}};
 const antrN = () => Object.values(S.fReq).filter(v => v === 'in').length + S.duels.filter(d => d.st === 'in').length;
 const antrBtn = () => { const n = antrN(); return `<button class="ib" data-act="antraege" aria-label="Anträge${n ? `, ${n} offen` : ''}">${ic('uplus')}${n ? `<span class="cnt">${n}</span>` : ''}</button>`; };
 function antrScreen(){
@@ -3568,7 +3403,7 @@ const duelScreen = () => `<div class="stack">${arenaSel(false)}${duelSection(aCa
 function duelSection(konz){
   const ord = {in:0, run:1, out:2, done:3}, D = S.duels.filter(d => !!d.konz === !!konz), list = D.slice().sort((a, b) => ord[a.st] - ord[b.st]), n = D.filter(d => d.st === 'run').length, nd = konz && nextDate(ARTISTS[konz]);
   return `<section class="card pad"><p class="eyebrow">Duelle</p><div class="side-h"><h2 class="sec-t">${n ? `${n} ${n === 1 ? 'Duell läuft' : 'Duelle laufen'}` : 'Fordere jemanden heraus'}</h2></div>
-    <p class="sub">${konz ? 'Welches Lied kommt als Nächstes? Fordere einen Fan heraus, der auch hingeht.' : 'Tipp-Duell, Top-Elf-Duell oder Nächstes Ereignis: Was passiert als Nächstes?'} Ohne Geld: Es geht um Ehre, Bratwurst oder Bier.</p>
+    <p class="sub">${konz ? 'Welches Lied kommt als Nächstes? Fordere einen Fan heraus, der auch hingeht.' : 'Tipp-Duell, Top-Elf-Duell oder Nächstes Ereignis: Was passiert als Nächstes?'} Ohne Geld: Es geht um Ehre, Bratwurst oder Bier.</p>${(t => `<p class="sub" style="margin-top:6px"><b>Deine Bilanz:</b> ${t[0]} ${t[0] === 1 ? 'Sieg' : 'Siege'}, ${t[1]} Remis, ${t[2]} ${t[2] === 1 ? 'Niederlage' : 'Niederlagen'} · auf diesem Gerät gespeichert</p>`)(Object.values(S.dBil).reduce((a, b) => a.map((v, i) => v + b[i]), [0,0,0]))}
     ${list.map(duelCard).join('')}
     <button class="btn" style="margin-top:14px" data-act="duel-new" data-konz="${konz || ''}"${konz && !nd ? ' disabled' : ''}>${ic('plus',18)} ${konz && !nd ? 'Gerade keine Konzerte' : 'Herausfordern'}</button></section>`;
 }
@@ -4018,7 +3853,7 @@ function ligaTable(g){
     <p class="sub" style="margin-top:8px">${size.toLocaleString('de-DE')} Mitspieler${q === 'freunde' ? ' · deine Freunde' : q === 'verein' ? ` · Fans von ${esc(aName(k))}` : ` · ganze ${esc(lg)}`}</p></section>`;
 }
 // Erfolge, die die App zum Posten vorschlägt
-const ALB_RANK = [[10, 'Einsteiger'], [25, 'Sammler'], [40, 'Kenner'], [46, 'Vollständig']];
+const ALB_RANK = [[5, 'Einsteiger'], [12, 'Sammler'], [20, 'Kenner'], [27, 'Vollständig']];
 const USUG = () => { const got = Object.values(STK).filter(vis).length, rk = ALB_RANK.filter(r => got >= r[0]).pop(), nx = ALB_RANK.find(r => r[0] > got), right = LAST.filter(([,, a, b, t]) => tipPts(t, a, b) > 0).length;
   return [
     big() && {k:'elf', l:topName(), big:'+10', lbl:'PLÄTZE GUTGEMACHT', sub:`Platz ${KREIS_DU.elf} im Kreis Franken · ${elfPoints().st} Punkte am 14. Spieltag`, t:`Meine ${topName()} hat am 14. Spieltag 10 Plätze gutgemacht. Jetzt Platz ${KREIS_DU.elf} im Kreis Franken!`},
@@ -4102,7 +3937,7 @@ function kElfCard(){
 const cDate = iso => { const d = new Date(iso + 'T12:00'); return [['SO','MO','DI','MI','DO','FR','SA'][d.getDay()], d.getDate(), `${['So','Mo','Di','Mi','Do','Fr','Sa'][d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]}${d.getFullYear() > 2026 ? ' ' + d.getFullYear() : ''}`]; };
 const frTxt = (fr, past) => fr.length ? `${fr.map(first).join(' und ')} ${past ? (fr.length > 1 ? 'waren' : 'war') : (fr.length > 1 ? 'gehen' : 'geht')} hin` : '';
 const lgChips = k => `<div class="sportbar" role="group" aria-label="Liga wählen">${Object.entries(SP).map(([q, x]) => [q, x.n, x.i]).map(([q, l, i]) => `<button class="chip" data-act="lg-sp" data-s="${q}" aria-pressed="${k === q}">${ic(i,15)}${l}</button>`).join('')}</div>`;
-const artFol = k => S.follow['a:' + k] !== false;
+const artFol = k => false;   // Fußball-App: Künstler ausgeblendet; Konzertcode bleibt bis zum Aufräumen
 const artLink = k => `<a class="art-l" href="#kuenstler" data-act="art-go" data-k="${k}"><span class="art-dot" style="background:${ARTISTS[k].c}">${ic('music',11)}</span>${ARTISTS[k].n} · Tourdaten${ic('chev',14)}</a>`;
 function concertScreen(){
   const a = ARTISTS[S.artist], t = S.cTab, up = a.dates.filter(d => d[0] >= C_TODAY), past = a.dates.filter(d => d[0] < C_TODAY), seen = past.filter(d => d[3] === 'war').length;
@@ -4128,7 +3963,7 @@ function concertScreen(){
     <section class="card pad"><p class="eyebrow">${a.tour}</p>${seg}${body}</section></div>`;
 }
 // Zuschauer im Schnitt je Heimspiel: aus Einlass-Zählung und Check-ins (Beispielzahlen, fest je Verein)
-const ZUS_B = {fussball:230, handball:340, eishockey:520, basketball:280, hockey:110, tennis:45, tischtennis:38}, ZUS_FIX = {svf:[348, 412]};
+const ZUS_B = {fussball:230}, ZUS_FIX = {svf:[348, 412]};
 const lgZus = k => lgTable(k).map(r => { if (k === 'fussball' && ZUS_FIX[r.k]) return {k:r.k, avg:ZUS_FIX[r.k][0], max:ZUS_FIX[r.k][1]};
   let h = 0; for (const c of r.k + k) h = (h * 31 + c.charCodeAt(0)) % 997;
   const avg = Math.round(ZUS_B[k] * (.55 + h % 90 / 100)); return {k:r.k, avg, max:Math.round(avg * (1.2 + h % 30 / 100))}; }).sort((a, b) => b.avg - a.avg);
@@ -4246,7 +4081,7 @@ function kontoScreen(){
   const k = S.konto, f = S.regEdit || !k;
   if (!f) return `<div class="stack"><section class="card pad"><p class="eyebrow">Dein Konto</p><h2 class="sec-t">${esc(k.vorname)} ${esc(k.nachname)}</h2>
       <p class="sub">@${esc(k.handle)} · ${SICHT.find(x => x[0] === k.sicht)[1]} · seit ${new Date(k.angelegt).toLocaleDateString('de-DE')}</p>
-      <dl class="kto">${[['E-Mail', esc(k.email)], ['Geburtsjahr', esc(k.jahr) || '–'], ['Wohnort', esc([k.plz, k.ort].filter(Boolean).join(' ')) || '–'], ['Sportarten', (k.sport || []).map(x => SP[x] ? SP[x].n : '').filter(Boolean).join(', ') || '–'], ['Künstler', (k.kuenstler || []).map(x => esc(ARTISTS[x] ? ARTISTS[x].n : x)).join(', ') || '–'],
+      <dl class="kto">${[['E-Mail', esc(k.email)], ['Geburtsjahr', esc(k.jahr) || '–'], ['Wohnort', esc([k.plz, k.ort].filter(Boolean).join(' ')) || '–'],
         ['Anmeldung', k.via && k.via !== 'email' ? 'über ' + VIA[k.via][0] : 'E-Mail und Passwort'], ['Ich bin', k.rollen.map(r => ROLLEN.find(x => x[0] === r)[1]).join(', ')], ['Standort für Check-in', k.standort ? 'erlaubt' : 'nicht erlaubt'], ['Neuigkeiten vom Verein', k.news ? 'ja' : 'nein'],
         ['Einwilligung', `Nutzungsbedingungen und Datenschutz, Fassung ${esc(k.agb)}`]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
       <p class="note">${DBX ? 'Gespeichert in deinem privaten Bereich der Datenbank. Nur du kannst ihn lesen.' : 'Im Prototyp nur in dieser Sitzung gespeichert. In der veröffentlichten App landet es in der Datenbank.'}${k.sicht === 'privat' ? '' : ' Anzeigename, Verein und Rollen sehen andere Fans.'}</p>
@@ -4267,12 +4102,6 @@ function kontoScreen(){
         <label for="reg-plz">PLZ (optional)<input id="reg-plz" pattern="\\d{5}" maxlength="5" inputmode="numeric" autocomplete="postal-code" value="${esc(v.plz || '')}"></label></div>
       <label for="reg-ort">Wohnort (optional)<input id="reg-ort" maxlength="60" autocomplete="address-level2" value="${esc(v.ort || '')}"></label>
       <label class="chk reg-eltern" ${v.jahr && alter(v.jahr) < 16 ? '' : 'hidden'}><input type="checkbox" id="reg-eltern" ${v.eltern ? 'checked' : ''}> Ein Elternteil ist einverstanden (unter 16 Jahren nötig). Dein Profil bleibt dann privat.</label>
-      <fieldset class="reg-f"><legend>Welche Sportarten interessieren dich?</legend><div class="chips wrap">${Object.entries(SP).map(([x, o]) => `<label class="chip"><input type="checkbox" name="reg-sp" value="${x}"${(v.sport || []).includes(x) ? ' checked' : ''}> ${o.n}</label>`).join('')}</div></fieldset>
-      <fieldset class="reg-f"><legend>Welche Künstler interessieren dich?</legend>
-        <div class="ku-in"><input id="reg-ku-in" list="reg-ku-l" placeholder="z. B. Kellerband" maxlength="60" autocomplete="off" aria-label="Künstler eingeben"><button type="button" class="btn sm" data-act="ku-add">Hinzufügen</button></div>
-        <datalist id="reg-ku-l">${KU_LIST.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-        <div class="chips wrap" id="reg-ku">${(v.kuenstler || []).map(n => kuChip(ARTISTS[n] ? ARTISTS[n].n : n)).join('')}</div>
-        <small>Tippe los, die Liste schlägt Künstler vor. Wen wir nicht kennen, kannst du trotzdem eintragen. Wir zeigen dir dann Spiele und Konzerte in deiner Nähe.</small></fieldset>
       <fieldset class="reg-f"><legend>Ich bin</legend><div class="chips wrap">${ROLLEN.map(([r, l]) => `<label class="chip"><input type="checkbox" name="reg-r" value="${r}"${v.rollen.includes(r) ? ' checked' : ''}> ${l}</label>`).join('')}</div>
         <small>Spieler, Trainer und Vereinsadmin bestätigt der Verein, bevor es im Profil steht.</small></fieldset>
       <label class="chk"><input type="checkbox" id="reg-geo" ${v.standort ? 'checked' : ''}> Standort für den Check-in am Platz nutzen</label>
@@ -4374,11 +4203,8 @@ const SCREENS = {
   verein:{title:'Vereins-Cockpit', render: vereinScreen},
   club:{title:'Fan', render: clubScreen},
   tabelle:{title:'Tabelle', render: tabelleScreen},
-  kuenstler:{title:'Künstler', render: concertScreen},
   album:{title:'Stadion-Album', render: albumScreen},
-  konzalbum:{title:'Konzert-Album', render: konzAlbum},
   duelle:{title:'Duelle', render: duelScreen},
-  konzert:{title:'Konzert', render: konzEvScreen},
   platz:{title:'Steckbrief', render: platzScreen},
   fahrten:{title:'Mitfahren', render: rideScreen},
   posten:{title:'Beitrag erstellen', render: postScreen},
@@ -4413,25 +4239,24 @@ const SCREENS = {
     </div>`;
   }},
   du:{title:'Du', render(){
-    const tro = [['star','Hellseher',S.nxW ? 1 : 0],['check','Ehrenamt',hstSum('ok') >= 10 ? 1 : 0],['rain','Wetterfest',1],['bus','Auswärtsfahrer',1],['crown','Platzhirsch',0],['ball','25 Spiele',S.mine?0:0],['star','Erstes Konzert',1],['flag','10 Stadien',1]];
+    const tro = [['star','Hellseher',S.nxW ? 1 : 0],['check','Ehrenamt',hstSum('ok') >= 10 ? 1 : 0],['rain','Wetterfest',1],['bus','Auswärtsfahrer',1],['crown','Platzhirsch',0],['ball','25 Spiele',S.mine?0:0],['flag','10 Stadien',1]];
     const pl = S.player;
     const cv = pfCov(), dk = TICKETS.find(t => t.id === 'dk');
     const head = `<section class="card" style="padding-top:0"><div class="cover cv-${cv}"${cv === 'foto' ? ` style="background-image:url(${S.pf.foto})"` : ''}></div>
       <div class="pad">
         <div class="ph-row"><span class="${besuche('du') >= 10 ? 'ttl-rim' : ''}">${av('du',88)}</span><div class="ph-b">${dk ? `<button class="btn sm dk-btn" data-act="ticket" data-id="dk" style="--c1:${CLUBS[dk.club].c1}">${ic('ticket',16)} Dauerkarte</button>` : ''}<button class="btn ghost sm pf-ed" data-act="pf-open" aria-label="Profil gestalten" title="Profil gestalten">${ic('cog',18)}</button></div></div>
         <h2 class="pname">${PEOPLE.du.n}</h2>
-        <p class="phl">${pl ? `Fan und Spieler des ${CLUBS[pl.club].n} · ${pl.pos}, ${pl.team}` : PEOPLE.du.h}</p>
+        <p class="phl">${pl ? `Fan und Spieler des ${CLUBS[pl.club].n} · ${pl.team}${pl.pos ? ', ' + pl.pos : ''}` : PEOPLE.du.h}</p>
         <div class="pst-r" role="tablist" aria-label="Profilbereich: Fan, Spieler oder Trainer">${profStatus()}</div>
         <div class="follow"><span><b>112</b> Follower</span><span><b>87</b> folgt</span><span><b>${P.grounds}</b> Stadien</span></div>
       </div></section>`;
-    if (S.profTab === 'spieler') return `<div class="stack" style="${pfStyle()}">${head}${laufCard('spieler')}${pokaleRow('spieler')}${playerTab()}${wxCard('spieler')}</div>`;
+    if (S.profTab === 'spieler') return `<div class="stack" style="${pfStyle()}">${head}${laufCard('spieler')}${pokaleRow('spieler')}${wxCard('spieler')}${S.player ? `<button class="lnk-r" data-act="spl-rm" style="margin:4px auto 0">Als Spieler austragen</button>` : ''}</div>`;
     if (S.profTab === 'trainer') return `<div class="stack" style="${pfStyle()}">${head}${laufCard('trainer')}${pokaleRow('trainer')}${trainerTab()}${wxCard('trainer')}</div>`;
     const pfx = (x => x ? `<button data-act="pstk" data-id="${x.id}">${ini(x.n, CLUBS[x.club].c1, 24)} ${esc(x.n)}</button>` : '')(PLD[S.pf.sp]), pfb = (a => a ? `<button data-act="go-art" data-k="${S.pf.band}">${ini(a.n, a.c, 24)} ${esc(a.n)}</button>` : '')(ARTISTS[S.pf.band]);
     const info = `<section class="card pad"><div class="side-h"><h2 class="sec-t">Über mich</h2><button class="ib" data-act="pf-open" aria-label="Über mich bearbeiten" title="Bearbeiten">${ic('cog',18)}</button></div>
       ${S.pf.satz ? `<p class="pf-bio">${esc(S.pf.satz)}</p>` : ''}
       <div class="inf-r"><span>Vereine</span><div class="fav">${myClubs().map(k => `<button data-act="fav-club" data-k="${k}">${crest(k,20)} ${k === 'svf' ? CLUBS.svf.n : CLUBS[k].s}${TICKETS[0].club === k ? ic('ticket',14) : ''}</button>`).join('')}</div></div>
-      ${pfx ? `<div class="inf-r"><span>Lieblingsspieler</span><div class="fav">${pfx}</div></div>` : ''}
-      ${pfb ? `<div class="inf-r"><span>Lieblingsband</span><div class="fav">${pfb}</div></div>` : ''}</section>`;
+      ${pfx ? `<div class="inf-r"><span>Lieblingsspieler</span><div class="fav">${pfx}</div></div>` : ''}</section>`;
     const more = (k, l) => `<button class="pf-more" data-act="pf-all" data-k="${k}" aria-expanded="${!!S.pfAll[k]}">${S.pfAll[k] ? 'Weniger anzeigen' : l}</button>`;
     const LF = S.lauf.slice().sort((a, b) => (b.bis || 9999) - (a.bis || 9999) || b.von - a.von);
     const laufTeaser = `<section class="card pad"><div class="side-h"><h2 class="sec-t">Sportliche Laufbahn</h2><button class="ib" data-act="lf-open" data-r="spieler" aria-label="Station hinzufügen" title="Station hinzufügen">${ic('plus',20)}</button></div>
@@ -4548,7 +4373,7 @@ const lfSt = id => S.lauf.find(l => l.id === id);
 const lfSeas = l => Array.from({length:Math.max(1, (l.bis || 2027) - l.von)}, (_, i) => l.von + i);
 const lfRole = r => r === 'trainer' ? 'Trainer' : 'Spieler';
 // Profil gestalten: Titelbild, Akzentfarbe, Steckbrief und Vitrine (bleibt auf dem Gerät, das eigene Foto nur bis zum Neuladen)
-const COVERS = [['stadion','Stadion'], ['flut','Flutlicht'], ['farbe','Akzentfarbe'], ['rasen','Rasen'], ['konzert','Konzert']];
+const COVERS = [['stadion','Stadion'], ['flut','Flutlicht'], ['farbe','Akzentfarbe'], ['rasen','Rasen']];
 const ACC = [['','Vereinsfarbe'], ['#2563EB','Blau'], ['#1B7A3D','Grün'], ['#B3202A','Rot'], ['#6D3FC0','Lila'], ['#0F766E','Petrol'], ['#C2410C','Orange'], ['#A16207','Gold']];
 const pfCov = () => S.pf.cov === 'foto' && !S.pf.foto ? 'stadion' : S.pf.cov;
 const pfSave = () => { try { localStorage.setItem('stp-pf', JSON.stringify({...S.pf, foto:undefined})); } catch (e){} };
@@ -4576,8 +4401,7 @@ function pfSheet(){
     <p class="eyebrow" style="margin-top:16px">Steckbrief</p>
     <div class="form">
       <label for="pf-satz">Über dich<input id="pf-satz" maxlength="120" value="${esc(f.satz)}" placeholder="Ein Satz, der zu dir passt"></label>
-      <label for="pf-sp">Lieblingsspieler<select id="pf-sp"><option value="">Keiner</option>${sp.map(x => `<option value="${x.id}"${f.sp === x.id ? ' selected' : ''}>${esc(x.n)} · ${esc(CLUBS[x.club].s)}</option>`).join('')}</select></label>
-      <label for="pf-band">Lieblingsband<select id="pf-band"><option value="">Keine</option>${Object.entries(ARTISTS).map(([k, a]) => `<option value="${k}"${f.band === k ? ' selected' : ''}>${esc(a.n)}</option>`).join('')}</select></label></div>
+      <label for="pf-sp">Lieblingsspieler<select id="pf-sp"><option value="">Keiner</option>${sp.map(x => `<option value="${x.id}"${f.sp === x.id ? ' selected' : ''}>${esc(x.n)} · ${esc(CLUBS[x.club].s)}</option>`).join('')}</select></label></div>
     <p class="eyebrow" style="margin-top:16px">Vitrine · ${n} von 3</p><p class="sub">Bis zu drei Pokale oder Arena-Erfolge stehen oben in deinem Profil.</p>
     ${V.map(x => { const on = f.vit.includes(x.id); return `<div class="sugg"><span class="vt-i" style="--c:${x.c}">${ic(x.i,18)}</span><div class="tx"><b>${esc(x.t)}</b><span class="mut">${esc(x.d)}</span></div><button class="fol" data-act="pf-vit" data-id="${x.id}" aria-pressed="${on}">${on ? ic('check',14) + 'Drin' : 'Zeigen'}</button></div>`; }).join('')}
     <div class="gbtns" style="margin-top:16px"><button class="btn" data-act="pf-save">Fertig</button><button class="btn ghost" data-act="edit-prof">Kontodaten ändern</button></div></div>`;
@@ -4591,9 +4415,8 @@ function liveCard(){
   const P_ = S.live.spieler, B = S.live.band;
   const row = t => `<div class="lv">${S.live[t].map(k => `<div class="lv-c">${lvPic(t, k)}<b>${esc(lvName(t, k))}</b>${lvSub(t, k) ? `<small>${esc(lvSub(t, k))}</small>` : ''}<button class="lv-x" data-act="lv-rm" data-t="${t}" data-k="${esc(k)}" aria-label="${esc(lvName(t, k))} entfernen">×</button></div>`).join('')}
     <button class="lv-c lv-add" data-act="lv-add" data-t="${t}">${ic('plus',22)}<b>${t === 'spieler' ? 'Spieler' : 'Band'}</b></button></div>`;
-  return `<section class="card pad"><p class="eyebrow">Live gesehen</p><h2 class="sec-t">${P_.length} Spieler und ${B.length} ${B.length === 1 ? 'Band' : 'Bands'}</h2>
+  return `<section class="card pad"><p class="eyebrow">Live gesehen</p><h2 class="sec-t">${P_.length} Spieler</h2>
     <p class="lv-h">${ic('ball',16)} Spieler</p>${row('spieler')}
-    <p class="lv-h">${ic('star',16)} Bands</p>${row('band')}
     <p class="note">Freiwillig: Hier steht nur, was du selbst einträgst. Andere sehen es in deinem Profil.</p></section>`;
 }
 function lvSheet(t){
@@ -4608,12 +4431,27 @@ function lvSheet(t){
 }
 const lvAdd = (t, k) => { if (S.live[t].includes(k)){ toast('Steht schon bei „Live gesehen“'); return; }
   S.live[t] = [...S.live[t], k]; lvSave(); S.sheet = null; render(); toast(`${lvName(t, k)} steht jetzt bei „Live gesehen“`); };
+const POSN = ['Tor', 'Abwehr', 'Mittelfeld', 'Sturm'];
+function splSheet(){
+  const opt = (L, v) => L.map(([k, l]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join('');
+  return `<div class="sheet" role="dialog" aria-modal="true" aria-label="Als Spieler eintragen"><div class="grab"></div><h3>Wo spielst du?</h3>
+    <div class="form">
+      <label for="spl-club">Verein<select id="spl-club">${opt([...new Set(['svf', ...myClubs(), ...NET.vereine.map(v => v.k)])].map(k => [k, CLUBS[k].n]), 'svf')}</select></label>
+      <label for="spl-team">Mannschaft<select id="spl-team">${opt(TEAMS.map(t => [t[1], t[1]]), '1. Mannschaft')}</select></label>
+      <label for="spl-pos">Position<select id="spl-pos">${opt(POSN.map(x => [x, x]), 'Mittelfeld')}</select></label>
+      <label for="spl-wx">Wechsel<select id="spl-wx">${opt([['zu','Kein Wechsel geplant'], ['offen','Offen für Gespräche'], ['sucht','Suche neue Herausforderung']], S.wx.spieler.st)}</select></label>
+      <button class="btn" data-act="spl-save">Eintragen</button>
+      ${S.lauf.some(l => l.r === 'spieler') ? '<button class="btn ghost" data-act="spl-lauf">Nur meine Laufbahn ansehen</button>' : ''}</div>
+    <p class="note">Den Wechselstatus sehen nur bestätigte Admins anderer Vereine.</p></div>`;
+}
 // Fan, Spieler und Trainer stehen als Status nebeneinander; der gewählte öffnet seinen Bereich mit der Laufbahn
 function profStatus(){
   const st = r => (r === 'trainer' ? S.trainer : S.player) || S.lauf.some(l => l.r === r && !l.bis) ? 'aktiv' : S.lauf.some(l => l.r === r) ? 'ehem' : '';
-  return ['fan', 'spieler', 'trainer'].map(r => { const x = r === 'fan' ? 'fan' : st(r), on = S.profTab === r;
-    const t = r === 'fan' ? titel('du')[1] : r === 'spieler' ? {aktiv:'Aktiver Spieler', ehem:'Ehemaliger Spieler'}[x] || 'Spieler' : {aktiv:'Aktiver Coach', ehem:'Ehemaliger Coach'}[x] || 'Trainer';
-    return `<button class="pst${on ? ' on' : ''}${x ? '' : ' off'}" role="tab" aria-selected="${on}" data-act="proftab" data-t="${r}"${x ? '' : ` title="${r === 'spieler' ? 'Spielerlaufbahn' : 'Trainerlaufbahn'} eintragen"`}>${x ? '' : '+ '}${t}</button>`; }).join('');
+  const WX_ICH = {zu:'Kein Wechsel geplant', offen:'Offen für Gespräche', sucht:'Suche neue Herausforderung'};
+  return ['fan', 'spieler', 'trainer'].map(r => { const x = r === 'fan' ? 'fan' : r === 'spieler' ? (S.player ? 'aktiv' : '') : st(r), on = S.profTab === r;
+    const t = r === 'fan' ? 'Fan' : r === 'spieler' ? 'Spieler' : 'Trainer';
+    const sub = r === 'fan' ? titel('du')[1] : x === 'aktiv' ? WX_ICH[S.wx[r].st] : x === 'ehem' ? 'Ehemalig' : '';
+    return `<button class="pst${on ? ' on' : ''}${x ? '' : ' off'}" role="tab" aria-selected="${on}" data-act="proftab" data-t="${r}"${x ? '' : ` title="${r === 'spieler' ? 'Mannschaft und Position eintragen' : 'Trainerlaufbahn eintragen'}"`}><b>${x ? '' : '+ '}${t}</b>${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
 }
 // Helferstunden: zählen erst, wenn ein anderer Nutzer aus derselben Schicht oder ein Vereinsadmin bestätigt
 const hstSum = st => S.hst.filter(x => x.st === st).reduce((n, x) => n + x.h, 0);
@@ -4827,9 +4665,8 @@ function voCard(){
   return `<div class="vo-m"><section class="card pad"><div class="live-top">${m.live ? '<span class="pulse"></span>' : ''}${m.st} · ${sp().lg}</div>${sc}
     <p class="eyebrow" style="margin-top:14px">Zuschauer</p>${zusHTML()}
     <p class="eyebrow" style="margin-top:14px">Fan-Duell · Check-ins heute</p>${duelBar(fansSvf(), 41, sp().h, sp().g)}
-    <p class="sub" style="margin-top:8px">${ci ? 'Du bist eingecheckt.' : `Check-in ab ${m2hm(hm2m(t) - 30)}, also 30 Minuten vor Anpfiff. ${sp().ci === 'qr' ? 'In der Halle per QR-Code am Eingang.' : 'Dein Standort bestätigt, dass du da bist.'}`}
-      <a href="#spiel" style="color:var(--you);font-weight:600;text-decoration:none">Spielseite mit Tipp und Umfragen</a></p>
-    ${S.kasse ? `<a class="k-go" href="#spiel" data-act="go-kasse">${kasseViz(KASSE_P[S.kasse].v, kpc(S.kasse), 40)}<span><b>${KASSE_P[S.kasse].t}</b><small>${eur(S.kHave[S.kasse])} von ${eur(KASSE_P[S.kasse].goal)} · jetzt mitspenden</small></span>${ic('chev',18)}</a>` : ''}
+    <p class="sub" style="margin-top:8px">${ci ? 'Du bist eingecheckt.' : `Check-in ab ${m2hm(hm2m(t) - 30)}, also 30 Minuten vor Anpfiff. ${sp().ci === 'qr' ? 'In der Halle per QR-Code am Eingang.' : 'Dein Standort bestätigt, dass du da bist.'}`}</p>
+    ${ci && S.kasse ? `<a class="k-go" href="#spiel" data-act="go-kasse">${kasseViz(KASSE_P[S.kasse].v, kpc(S.kasse), 40)}<span><b>${KASSE_P[S.kasse].t}</b><small>${eur(S.kHave[S.kasse])} von ${eur(KASSE_P[S.kasse].goal)} · jetzt mitspenden</small></span>${ic('chev',18)}</a>` : ''}
     <div class="gbtns">${ortBtn(sp().venue, 'Platz-Steckbrief: Anfahrt, Parken, Kiosk')}</div></section></div>`;
 }
 function recScreen(){
@@ -4839,7 +4676,7 @@ function recScreen(){
       ${evBtns()}${repList()}${R.kick ? evDock() : ''}
     </div><div class="vo-chat">${chatCard()}</div><div class="rec-panel pad">
       <button class="pill photo-btn" data-act="photo" style="margin-inline:auto">${ic('camera',18)} Foto (${R.ph})</button>
-      <a class="pill photo-btn" href="#spiel">${ic('star',18)} Spieler des Spiels und Tipp</a>
+      <a class="pill photo-btn" href="#spiel">${ic('star',18)} Spieler des Spiels</a>
       ${R.ev.length ? `<ul class="log">${R.ev.slice().reverse().map(([m,t]) => `<li><b>${m}'</b>${t}</li>`).join('')}</ul>` : '<p class="hint">Demo: eine Spielminute dauert hier eine Drittelsekunde.</p>'}
     </div>`;
   const def = R.h > R.g ? 'Heimsieg am Hang' : R.h < R.g ? 'Bitterer Sonntag am Hang' : 'Punkteteilung am Hang';
@@ -4889,7 +4726,7 @@ function render(){
   $('#nav').innerHTML = (big() ? TABS : TABS.filter(t => t[0] !== 'netzwerk')).map(([id,l,i]) => `<a href="#${id}"${id===({album:'arena', konzalbum:'arena', duelle:'arena', konzert:'arena', platz:'aufzeichnen', fahrten:big() ? 'netzwerk' : 'feed', gruppen:'netzwerk', verein:'club', spiel:'feed', posten:'feed', 'top-events':'feed', 'top-gruppen':'feed', events:'feed', beitraege:'feed', live:'feed', liga:'arena', shop:'club', tabelle:'club', kuenstler:'club', gruppe:'netzwerk', 'gruppe-neu':'netzwerk'}[k] || k)?' aria-current="page"':''}>${i==='rec' ? `<span class="recdot">${ic('pin',18)}</span>` : ic(i)}${l}</a>`).join('');
 }
 /* ---------- Vereinsfarben ---------- */
-const CLUBC = ['svf','asv','tsk','djk','hsg','ehc'];
+const CLUBC = ['svf','asv','tsk','djk'];
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const hex = c => '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
 const mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
@@ -5025,10 +4862,10 @@ document.addEventListener('click', e => {
   if (a === 'duel-no'){ const d = S.duels.find(x => x.id === b.dataset.id); S.duels = S.duels.filter(x => x !== d); render(); toast(d.st === 'in' ? 'Abgelehnt' : 'Herausforderung zurückgezogen'); return; }
   if (a === 'nx-pick'){ const d = S.duels.find(x => x.id === b.dataset.id); if (b.dataset.p !== nxOpp(d)) d.pick = b.dataset.p; render(); return; }
   if (a === 'duel-tips'){ if (b.dataset.sp !== S.sport) setSport(b.dataset.sp); S.ligaTab = 'tipps'; location.hash = 'liga'; return; }
-  if (a === 'duel-eval'){ const d = S.duels.find(x => x.id === b.dataset.id); d.res = duelScore(d); d.st = 'done';
-    const [x, y] = d.res, bl = S.dBil[d.who] || (S.dBil[d.who] = [0,0,0]); bl[x > y ? 0 : x < y ? 2 : 1]++;
-    if (d.kind === 'nx' && x > y) S.nxW++;
-    render(); toast(x > y ? `${x}:${y} gegen ${first(d.who)} gewonnen` : x < y ? `${x}:${y} gegen ${first(d.who)} verloren` : `${x}:${y}, unentschieden`); if (x > y) askShare('duel-' + d.id); return; }
+  if (a === 'nx-out'){ const d = S.duels.find(x => x.id === b.dataset.id);
+    if (!d.pick || (d.pick === 't' && !(d.txt || '').trim())){ toast('Wähl erst einen Vorschlag oder schreib deinen Tipp hin'); return; }
+    d.out = b.dataset.o; d.res = d.out === 'du' ? [10, 0] : d.out === 'opp' ? [0, 10] : [0, 0]; duelDone(d); return; }
+  if (a === 'duel-eval'){ const d = S.duels.find(x => x.id === b.dataset.id); d.res = duelScore(d); duelDone(d); return; }
   if (a === 'arena'){ const t = b.dataset.t; if (t === 'album' || t === 'duelle') location.hash = t; else if (t === 'fc'){ S.sheet = {t:'fc'}; render(); } else { S.ligaTab = t; S.elf.pick = null; location.hash = 'liga'; } return; }
   if (a === 'claim-club'){ S.claimClub = b.dataset.id; render(); return; }
   if (a === 'claim'){ const x = PLD[b.dataset.id];
@@ -5080,7 +4917,7 @@ document.addEventListener('click', e => {
   else if (a === 'tips') toast('Tippen ist im Prototyp nicht ausgebaut');
   else if (a === 'rec-start'){ if (ciOpen(sp().time.split(' · ')[1])) ciStart(); }
   else if (a === 'ev-ci'){ if (!evOpen(EVENTS[+b.dataset.i])) return; const i = +b.dataset.i, e = EVENTS[i], k = Object.keys(SP).find(x => SP[x].n === e.f);
-    if (k && e.t.startsWith(CLUBS[SP[k].h].s)){ S.evCi[i] = true; setSport(k); ciStart(); } else { S.evCi[i] = true; render(); toast(`Eingecheckt: ${e.t}`); } }
+    if (k && e.tm === '1'){ S.evCi[i] = true; setSport(k); ciStart(); } else { S.evCi[i] = true; render(); toast(`Eingecheckt: ${e.t}`); } }
   else if (a === 'kick'){ R.kick = true; R.ev.push(['0', 'Anpfiff, gemeldet von dir']); R.iv = setInterval(tick, 333); render(); toast('Anpfiff gemeldet. Die Spielminute läuft.'); }
   else if (a === 'evrep'){ S.sheet = {t:'ev', id:b.dataset.k + R.min, k:b.dataset.k, side:'h', min:R.min}; render(); }
   else if (a === 'ev-side'){ S.sheet.side = b.dataset.s; keepRender(); }
@@ -5220,6 +5057,7 @@ document.addEventListener('click', e => {
   else if (a === 'us-post'){ S.usug[b.dataset.k] = 'posted'; render(); toast('Gepostet. Deine Freunde sehen es im Feed.'); }
   else if (a === 'us-go'){ S.usI = Math.max(0, S.usI + +b.dataset.d); render(); }
   else if (a === 'us-x'){ S.usug[b.dataset.k] = 'gone'; render(); }
+  else if (a === 'open-club'){ S.clubSel = b.dataset.k; location.hash = 'club'; }
   else if (a === 'my-club'){ S.clubSel = b.dataset.k; render(); }
   else if (a === 'club-abt'){ S.clubAbt = b.dataset.s; render(); }
   else if (a === 'sk-don'){ S.skDon = !S.skDon; keepRender(); }
@@ -5240,13 +5078,17 @@ document.addEventListener('click', e => {
   else if (a === 'fav-club'){ S.sheet = {t:'fclub', id:b.dataset.k}; render(); }
   else if (a === 'fc-open'){ S.sheet = null; S.clubSel = b.dataset.k; if (current() === 'club') render(); else location.hash = 'club'; }
   else if (a === 'dk-seat'){ TICKETS[0].seat = b.dataset.v; render(); toast('Platz auf der Dauerkarte geändert'); }
-  else if (a === 'dk-club'){ const k = b.dataset.k, T = TICKETS[0]; Object.assign(T, {club:k, nr:CLUBS[k].ab + '-2026-0412', sub:k === 'svf' ? 'Alle Heimspiele aller Abteilungen' : 'Alle Heimspiele der Saison', seat:SEATS[0]}); render(); toast(`Dauerkarte gilt jetzt für ${CLUBS[k].s}`); }
+  else if (a === 'dk-club'){ const k = b.dataset.k, T = TICKETS[0]; Object.assign(T, {club:k, nr:CLUBS[k].ab + '-2026-0412', sub:k === 'svf' ? 'Alle Heimspiele der Herren' : 'Alle Heimspiele der Saison', seat:SEATS[0]}); render(); toast(`Dauerkarte gilt jetzt für ${CLUBS[k].s}`); }
   else if (a === 'club-fol'){ S.clubFol = !S.clubFol; render(); }
   else if (a === 'tr-save'){ S.trainer = {club:$('#tr-club').value, team:$('#tr-team').value, ok:false}; render();
     setTimeout(() => { if (!S.trainer) return; S.trainer.ok = true; if (current() === 'du') keepRender(); toast('Der Verein hat dich als Trainer bestätigt'); }, 2500); }
   else if (a === 'tr-rem'){ S.trZu[b.dataset.k] = true; render(); toast('Erinnerung an alle Offenen verschickt (Beispiel)'); }
   else if (a === 'tr-msg'){ toast('Die Nachricht geht an die Mannschaftsgruppe (Beispiel)'); }
-  else if (a === 'proftab'){ S.profTab = b.dataset.t; render(); }
+  else if (a === 'proftab'){ if (b.dataset.t === 'spieler' && !S.player){ S.sheet = {t:'spl'}; render(); return; } S.profTab = b.dataset.t; render(); }
+  else if (a === 'spl-save'){ S.player = {club:$('#spl-club').value, team:$('#spl-team').value, pos:$('#spl-pos').value}; S.wx.spieler.st = $('#spl-wx').value;
+    S.profTab = 'spieler'; S.sheet = null; render(); toast(`Eingetragen: ${S.player.team} bei ${CLUBS[S.player.club].s}, ${S.player.pos}`); }
+  else if (a === 'spl-lauf'){ S.profTab = 'spieler'; S.sheet = null; render(); }
+  else if (a === 'spl-rm'){ S.player = null; S.profTab = 'fan'; render(); toast('Du bist nicht mehr als Spieler eingetragen'); }
   else if (a === 'edit-prof'){ if (S.sheet && S.sheet.t === 'pf'){ pfSync(); S.sheet = null; } S.regDel = false; S.regEdit = true; if (current() === 'konto') render(); else location.hash = 'konto'; }
   else if (a === 'ort'){ S.ort = b.dataset.n; S.sheet = null; if (current() === 'platz') render(); else location.hash = 'platz'; scrollTo(0, 0); }
   else if (a === 'ort-fix') toast('Danke! Der Verein bekommt deine Meldung und prüft sie.');
@@ -5426,6 +5268,8 @@ document.addEventListener('keydown', e => {
 document.addEventListener('touchstart', e => { R.usX = e.target.closest('.cs.us') ? e.touches[0].clientX : null; }, {passive:true});
 document.addEventListener('touchend', e => { if (R.usX == null) return; const dx = e.changedTouches[0].clientX - R.usX; R.usX = null;
   if (Math.abs(dx) > 40){ const b = document.querySelectorAll('[data-act="us-go"]')[dx < 0 ? 1 : 0]; if (b && !b.disabled) b.click(); } });
+document.addEventListener('input', e => { const id = e.target.dataset.nxt; if (!id) return; const d = S.duels.find(x => x.id === id); if (!d) return;
+  d.txt = e.target.value; d.pick = d.txt.trim() ? 't' : null; const sel = document.getElementById('nx-s-' + id); if (sel) sel.value = d.pick || ''; });
 document.addEventListener('input', e => { if (e.target.id !== 'spon-msg') return; S.sponTxt = e.target.value;
   document.querySelectorAll('.spv-t').forEach(t => t.textContent = e.target.value); });
 document.addEventListener('change', e => {
@@ -5433,6 +5277,8 @@ document.addEventListener('change', e => {
     if (!/^image\//.test(f.type)){ toast('Bitte ein Bild wählen'); return; }
     if (S.pf.foto) URL.revokeObjectURL(S.pf.foto); S.pf.foto = URL.createObjectURL(f); S.pf.cov = 'foto'; pfSave(); keepRender(); toast('Titelbild gesetzt. Das Foto bleibt auf deinem Gerät.'); return; }
   if (/^pf-(satz|sp|band)$/.test(e.target.id)){ pfSync(); return; }
+  if (e.target.id === 'tm-sel'){ S.team = e.target.value; render(); return; }
+  if (e.target.dataset.nx){ const d = S.duels.find(x => x.id === e.target.dataset.nx); d.pick = e.target.value || null; if (d.pick !== 't') d.txt = ''; keepRender(); return; }
   if (e.target.id === 'spon-file' && e.target.files && e.target.files.length){ const f = e.target.files[0];
     if (!/^video\//.test(f.type)){ toast('Bitte eine Videodatei wählen'); return; }
     if (R.vidUrl) URL.revokeObjectURL(R.vidUrl); R.vidUrl = URL.createObjectURL(f); S.sponFile = f.name; render(); toast('Video geladen. Es bleibt auf deinem Gerät, bis du speicherst.'); return; }
@@ -5492,5 +5338,5 @@ addEventListener('appinstalled', () => document.getElementById('inst')?.remove()
 if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('stp-ios')) {
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'Als App: unten auf Teilen, dann „Zum Home-Bildschirm“  ✕';
   b.onclick = () => { b.remove(); localStorage.setItem('stp-ios', '1'); }; document.body.append(b); }</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=a8a1d5c241'));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=599d906a28'));</script>
 </body></html>
