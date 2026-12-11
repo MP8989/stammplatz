@@ -181,7 +181,8 @@ body:has(.ev-dock) .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   .top .srch span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
 .ci-b{flex:none;min-width:0;padding:10px 12px;font-size:15px !important;border:0;border-radius:26px;background:var(--accent);color:var(--accent-ink,#fff);font:800 16px/1.1 var(--f-head);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 35%,transparent)}
-.ci-b small{font:600 11.5px var(--f-body);opacity:.85}
+.ci-b small{font:600 11.5px var(--f-body);opacity:.85;display:block}
+.kick-cd{font-variant-numeric:tabular-nums}
 .ci-b:disabled{background:var(--line);color:var(--mute);box-shadow:none;cursor:not-allowed}
 .fol.ci-wait{font-size:12px;opacity:.7}
 .dk-c{display:block;width:100%;text-align:left;border:0;padding:16px;border-radius:14px;color:#fff;font:inherit;cursor:pointer;background:linear-gradient(135deg,var(--c1),color-mix(in srgb,var(--c1) 50%,#000));box-shadow:0 6px 18px rgba(0,0,0,.18)}
@@ -3791,7 +3792,7 @@ function konzAlbum(){
 }
 function arenaSport(){
   const k = aK(), x = tourX(k), s_ = stat('du'), all = Object.values(STK), got = all.filter(vis).length, open = tmS().filter(m => !getTipM(m.id)).length, club = !x.art;
-  const tiles = [big() && ['elf', topSpiel(), 'users', club ? `${s_.elf[1]} Punkte am Spieltag · aufstellen bis Anpfiff` : `Für ${CLUBS.svf.s} · ${s_.elf[1]} Punkte am Spieltag`],
+  const tiles = [big() && ['elf', topSpiel(), 'users', club ? `${s_.elf[1]} Punkte am Spieltag · aufstellen bis Anpfiff<br><b class="kick-cd">${cdTxt()}</b>` : `Für ${CLUBS.svf.s} · ${s_.elf[1]} Punkte am Spieltag`],
     ['tipps', 'Tippspiel', 'dice', (club ? '' : `Für ${CLUBS.svf.s} · `) + (open ? `${open} ${open === 1 ? 'Tipp' : 'Tipps'} offen` : 'Alle Tipps abgegeben')],
     ['duelle', 'Duelle', 'duel', duelTile()],
     ['fc', 'Foto-Challenge', 'camera', `${(S.fc['sp-' + S.sport] || []).length} von 5 Motiven · ${R.st === 'live' ? 'läuft jetzt' : 'startet mit deinem Check-in'}`],
@@ -4657,11 +4658,17 @@ const NOW_HM = '14:50';
 const hm2m = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const m2hm = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
 const ciOpen = t => { const d = hm2m(NOW_HM) - hm2m(t); return d >= -30 && d <= 150; };
+// Countdown: Demo-Uhr startet bei NOW_HM und läuft ab Seitenaufruf in Echtzeit weiter
+const T0 = Date.now();
+const kickLeft = () => Math.max(0, (hm2m(sp().time.split(' · ')[1]) - hm2m(NOW_HM)) * 60 - Math.floor((Date.now() - T0) / 1000));
+const cdTxt = () => { const n = kickLeft(), h = Math.floor(n / 3600), m = Math.floor(n % 3600 / 60), z = x => String(x).padStart(2, '0');
+  return n ? `Anpfiff in ${h ? h + ':' : ''}${z(m)}:${z(n % 60)}` : 'Anpfiff!'; };
+setInterval(() => document.querySelectorAll('.kick-cd').forEach(x => { x.textContent = cdTxt(); }), 1000);
 const ciFrom = t => hm2m(NOW_HM) - hm2m(t) > 150 ? 'vorbei' : 'ab ' + m2hm(hm2m(t) - 30);
 function voCard(){
   const t = sp().time.split(' · ')[1], ci = checkedIn(), m = matchState(), open = ciOpen(t);
   let sc = scoreline([sp().h, m.h, m.g, sp().g, sp().venue + ' · 350 m entfernt']);
-  if (!ci) sc = sc.replace(/<div class="res">[\s\S]*?<\/div>/, `<button class="ci-b" data-act="rec-start"${open ? '' : ' disabled'}>${sp().ci === 'qr' ? 'QR-Check-in' : 'Check-in'}${open ? '' : `<small>${ciFrom(t)}</small>`}</button>`);
+  if (!ci) sc = sc.replace(/<div class="res">[\s\S]*?<\/div>/, `<button class="ci-b" data-act="rec-start"${open ? '' : ' disabled'}>${sp().ci === 'qr' ? 'QR-Check-in' : 'Check-in'}${open ? '' : `<small>${ciFrom(t)}</small>`}<small class="kick-cd" aria-live="off">${cdTxt()}</small></button>`);
   return `<div class="vo-m"><section class="card pad"><div class="live-top">${m.live ? '<span class="pulse"></span>' : ''}${m.st} · ${sp().lg}</div>${sc}
     <p class="eyebrow" style="margin-top:14px">Zuschauer</p>${zusHTML()}
     <p class="eyebrow" style="margin-top:14px">Fan-Duell · Check-ins heute</p>${duelBar(fansSvf(), 41, sp().h, sp().g)}
@@ -5338,5 +5345,5 @@ addEventListener('appinstalled', () => document.getElementById('inst')?.remove()
 if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('stp-ios')) {
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'Als App: unten auf Teilen, dann „Zum Home-Bildschirm“  ✕';
   b.onclick = () => { b.remove(); localStorage.setItem('stp-ios', '1'); }; document.body.append(b); }</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=599d906a28'));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=153259cba0'));</script>
 </body></html>
