@@ -1840,6 +1840,8 @@ const EVENTS = [
   {d:'SA', n:'28', t:'SV Frankenhöhe U15 – TSV Kieferngrund U15', s:'C-Jugend Kreisliga · 11:00 · Kunstrasen am Hang', km:'0,5 km', f:'Fußball', tm:'c', fr:['ines']},
   {d:'SA', n:'28', t:'DJK Wolfsbach II – TSV Kieferngrund II', s:'A-Klasse · 14:00 · Am Wolfsbach', km:'7,9 km', f:'Fußball', fr:[]},
   {d:'FR', n:'04', t:'ASV Kleinreuth – TSV Kieferngrund', s:'Flutlichtspiel · 19:00 · Waldstadion', km:'31,5 km', f:'Fußball', fr:['tobi']},
+  {d:'SA', n:'28', t:'DJK Wolfsbach U11 – SV Frankenhöhe U11', s:'E-Jugend Kreisgruppe · 10:00 · Am Wolfsbach', km:'7,9 km', f:'Fußball', tm:'e', fr:[]},
+  {d:'SO', n:'06', t:'TSV Kieferngrund U19 – SV Frankenhöhe U19', s:'A-Jugend Kreisliga · 10:30 · Am Kiefernwald', km:'6,8 km', f:'Fußball', tm:'a', fr:['nina']},
   {d:'SA', n:'05', t:'SV Frankenhöhe U11 – DJK Wolfsbach U11', s:'E-Jugend Kreisgruppe · 10:00 · Kunstrasen am Hang', km:'0,5 km', f:'Fußball', tm:'e', fr:['kai']},
   {d:'SA', n:'05', t:'TSV Kieferngrund U15 – SV Frankenhöhe U15', s:'C-Jugend Kreisliga · 11:30 · Am Kiefernwald', km:'6,8 km', f:'Fußball', tm:'c', fr:[]},
   {d:'SO', n:'06', t:'ASV Kleinreuth II – SV Frankenhöhe II', s:'A-Klasse · 12:45 · Waldstadion', km:'31,5 km', f:'Fußball', tm:'2', fr:['tobi']}
@@ -3148,7 +3150,9 @@ function clubScreen(){
     <section class="card pad tm-bar"><label for="tm-sel">Mannschaft<select id="tm-sel">${TEAMS.map(([k, n, l]) => `<option value="${k}"${S.team === k ? ' selected' : ''}>${n} · ${l}</option>`).join('')}</select></label></section>
     ${S.team === '1' ? clubStats(sk, key) : ''}
     <section class="card pad"><p class="eyebrow">Spiele · ${T[1]}</p><h2 class="sec-t">${T[2]}</h2>
-      ${EVENTS.map((e, i) => [e, i]).filter(([e]) => e.tm === T[0]).map(([e, i]) => `<div class="ev"><div class="date"><small>${e.d}</small><b>${e.n}</b></div><div class="tx"><b>${e.t}</b><span>${e.s} · ${e.km}</span></div>${evBtn(e, i)}</div>`).join('')}
+      ${(() => { const L = EVENTS.map((e, i) => [e, i]).filter(([e]) => e.tm).sort(([a], [b]) => evDay(a) - evDay(b)),
+        row = ([e, i]) => `<div class="ev"><div class="date"><small>${e.d}</small><b>${e.n}</b></div><div class="tx"><b>${e.t}</b><span>${TEAMS.find(t => t[0] === e.tm)[1]} · ${e.s} · ${e.km}</span></div>${evBtn(e, i)}</div>`;
+        return L.filter(([e]) => e.tm === T[0]).map(row).join('') + `<p class="eyebrow" style="margin-top:16px">Weitere Spiele im Verein</p>` + L.filter(([e]) => e.tm !== T[0]).map(row).join(''); })()}
       <div class="ev"><div class="date"><small>DEZ</small><b>12</b></div><div class="tx"><b>Jahreshauptversammlung</b><span>Sportheim am Hang · 19:30 · für alle Mitglieder</span></div></div></section>
     ${helf ? `<section class="card pad"><p class="eyebrow">Helfer gesucht · ${HELF_SPIEL}</p><p class="sub">Jede Schicht zählt als Helferstunden, sobald jemand aus derselben Schicht oder der Verein sie bestätigt. Dazu gibt es eine Bratwurst.</p>${helferRows(false)}
       <button class="lnk-r" data-act="pf-all" data-k="helfC" aria-expanded="${!!S.pfAll.helfC}">${ic('check',16)} Deine Helferstunden: ${hstSum('ok')} Std. bestätigt${S.hstReq.length ? ` · ${S.hstReq.length} Anfrage zum Bestätigen` : ''}</button></section>${S.pfAll.helfC ? helfCard() : ''}` : ''}
@@ -3278,6 +3282,7 @@ function netzScreen(){
 }
 
 const evTime = e => (e.s.match(/\d{1,2}:\d{2}/) || ['00:00'])[0];
+const evDay = e => (+e.n < 15 ? 100 : 0) + +e.n + hm2m(evTime(e)) / 1440;   // November-Tage vor Dezember
 const evOpen = e => e.n === '29' && ciOpen(evTime(e));
 const evBtn = (e, i) => S.evCi[i] ? `<button class="fol" aria-pressed="true" disabled>${ic('check',14)}Da</button>`
   : evOpen(e) ? `<button class="fol" data-act="ev-ci" data-i="${i}">Check-in</button>`
@@ -4202,7 +4207,7 @@ const SCREENS = {
   arena:{title:'Arena', render: arenaScreen},
   spiel:{title:'Spieltag', render: spielScreen},
   verein:{title:'Vereins-Cockpit', render: vereinScreen},
-  club:{title:'Fan', render: clubScreen},
+  club:{title:'Team', render: clubScreen},
   tabelle:{title:'Tabelle', render: tabelleScreen},
   album:{title:'Stadion-Album', render: albumScreen},
   duelle:{title:'Duelle', render: duelScreen},
@@ -4700,7 +4705,7 @@ function recScreen(){
 }
 
 /* ---------- Ablauf ---------- */
-const TABS = [['feed','Start','home'],['arena','Arena','trophy'],['aufzeichnen','Vor Ort','rec'],['netzwerk','Netzwerk','users'],['club','Fan','shield']];
+const TABS = [['feed','Start','home'],['arena','Arena','trophy'],['aufzeichnen','Vor Ort','rec'],['netzwerk','Netzwerk','users'],['club','Team','shield']];
 const BIGONLY = ['live','netzwerk','gruppen','gruppe','gruppe-neu','nachrichten','top-events','top-gruppen','events','beitraege'];
 const big = () => S.mode === 'gross';
 const current = () => { const h = location.hash.slice(1); return SCREENS[h] && (big() || !BIGONLY.includes(h)) ? h : 'feed'; };
@@ -5345,5 +5350,5 @@ addEventListener('appinstalled', () => document.getElementById('inst')?.remove()
 if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('stp-ios')) {
   const b = document.createElement('button'); b.id = 'inst'; b.textContent = 'Als App: unten auf Teilen, dann „Zum Home-Bildschirm“  ✕';
   b.onclick = () => { b.remove(); localStorage.setItem('stp-ios', '1'); }; document.body.append(b); }</script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=153259cba0'));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js?v=def4842d13'));</script>
 </body></html>
